@@ -10,6 +10,7 @@ import {
   CLOUDS,
   HEIGHT,
   LANDMARKS,
+  LIGHTS,
   MIDDLE,
   REFLECTIONS,
   ROAD,
@@ -88,7 +89,7 @@ function snow() {
 }
 
 const drawing = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}" viewBox="${LEFT} ${TOP} ${CARD.width} ${CARD.height}" shape-rendering="crispEdges">
-${layer(CITIES)}${layer(CLOUDS)}${layer(REFLECTIONS)}${layer(LANDMARKS)}
+${layer(CITIES)}${LIGHTS.map(layer).join("")}${layer(CLOUDS)}${layer(REFLECTIONS)}${layer(LANDMARKS)}
 <g fill="${RAIN}">${rain()}</g>
 ${layer(BRIDGE)}
 <g transform="translate(${TAXI})">${layer(CABS.newYork)}</g>

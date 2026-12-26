@@ -112,6 +112,20 @@
     )
   );
 }
+/* After dark the city switches its lights on, a few windows at a time. */
+.light .lights {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lights {
+    animation: lights-on 0s calc(0.5s + var(--wave) * 0.45s) backwards;
+  }
+}
+@keyframes lights-on {
+  from {
+    visibility: hidden;
+  }
+}
 .bridge-again {
   transform: translateX(calc(var(--taxi-to) * var(--px)));
 }
@@ -213,6 +227,51 @@
   }
   .cat:not([data-eyes]) .me-blink {
     animation: eyes-shut 5.3s 1s steps(1) infinite;
+  }
+}
+/* Left alone, it nods off, and so do I. */
+.cat[data-asleep] > .breath {
+  animation: breathe 3.6s steps(1) infinite;
+}
+@keyframes breathe {
+  50% {
+    translate: 0 var(--px);
+  }
+}
+.snore {
+  position: absolute;
+  left: calc(412 * var(--px));
+  top: calc(-66 * var(--px));
+  visibility: hidden;
+}
+@media (width < 60rem) {
+  .snore {
+    left: calc(388 * var(--px));
+  }
+}
+.cat[data-asleep] .snore {
+  animation: snore 3.6s calc(var(--nth) * 1.2s) steps(1) infinite;
+}
+/* Six beats, so that no two letters ever touch. */
+@keyframes snore {
+  0%,
+  16.66%,
+  33.33%,
+  50% {
+    visibility: visible;
+  }
+  16.66% {
+    transform: translate(calc(2 * var(--px)), calc(-5 * var(--px)));
+  }
+  33.33% {
+    transform: translate(calc(1 * var(--px)), calc(-10 * var(--px)));
+  }
+  50% {
+    transform: translate(calc(3 * var(--px)), calc(-15 * var(--px)));
+  }
+  66.66%,
+  100% {
+    visibility: hidden;
   }
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {

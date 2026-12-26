@@ -25,8 +25,29 @@ function JobText({ job }: { job: ExperienceItem }) {
   );
 }
 
+function JobRows({ jobs }: { jobs: ExperienceItem[] }) {
+  return (
+    <ol className="space-y-8">
+      {jobs.map((job) => (
+        <li
+          key={`${job.company}-${job.role}`}
+          className={sectionRowClassName}
+        >
+          <div>
+            <h3 className="text-lg font-bold leading-snug">{job.company}</h3>
+            <p className="text-balance text-sm text-subtext">{job.role}</p>
+            <JobText job={job} />
+          </div>
+          <p className={sectionMetaClassName}>{formatPeriod(job.period)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function Experience() {
-  const featured = EXPERIENCE.filter((job) => job.featured);
+  const featured = EXPERIENCE.filter((job) => job.featured && !job.compact);
+  const compact = EXPERIENCE.filter((job) => job.featured && job.compact);
   const more = EXPERIENCE.filter((job) => !job.featured);
 
   return (
@@ -44,33 +65,14 @@ export default function Experience() {
           </FeaturedEntry>
         ))}
       </ol>
+      <JobRows jobs={compact} />
 
       {more.length > 0 && (
         <SectionDisclosure
           closedLabel={`${more.length} other roles`}
           openLabel="show fewer roles"
         >
-          <ol className="space-y-8">
-            {more.map((job) => (
-              <li
-                key={`${job.company}-${job.role}`}
-                className={sectionRowClassName}
-              >
-                <div>
-                  <h3 className="text-lg font-bold leading-snug">
-                    {job.company}
-                  </h3>
-                  <p className="text-balance text-sm text-subtext">
-                    {job.role}
-                  </p>
-                  <JobText job={job} />
-                </div>
-                <p className={sectionMetaClassName}>
-                  {formatPeriod(job.period)}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <JobRows jobs={more} />
         </SectionDisclosure>
       )}
     </>

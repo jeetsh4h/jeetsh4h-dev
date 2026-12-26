@@ -6,7 +6,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Software Engineer (Part-time)",
     period: "Dec 2025 - Aug 2026",
     description: [
-      "It was me and one other engineer working on Movynn, a fitness booking app made with React Native. Between the App Store and the Play Store we got to 500+ downloads and about 100 people using it every month.",
+      "It was me and one other engineer working on Movynn, a fitness booking app made with React Native. Between the App Store and the Play Store we got to 500+ downloads (most of them on the App Store) and about 100 people using it every month.",
       "A valid payment signature does not mean you have the money. I made sure Razorpay (it handled our payments) had actually captured the right amount before we confirmed a booking.",
     ],
     textLinks: [
@@ -64,6 +64,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "I held office hours, graded coursework and led discussions for a class of about 180 students.",
     ],
     featured: true,
+    compact: true,
   },
   {
     company: "Centre for Interdisciplinary AI, FLAME University",
@@ -82,6 +83,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "I trained ConvLSTMs to predict rain from INSAT-3D satellite images, on a cluster with no internet access.",
     ],
     featured: true,
+    compact: true,
   },
   {
     company: "National Federation of the Blind Maharashtra",

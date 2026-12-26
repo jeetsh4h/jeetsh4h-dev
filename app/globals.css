@@ -135,6 +135,13 @@
   --string: #377728; /* Darker green for text (WCAG AA). */
 }
 
+/* Phones have shorter lines, so they need less room between them. */
+@media (width < 40rem) {
+  :root {
+    --leading-relaxed: 1.5;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--background);

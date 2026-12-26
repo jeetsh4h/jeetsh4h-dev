@@ -3,7 +3,9 @@
 import { buttonVariants } from "./ui/button-variants";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { useEffect } from "react";
+import dark from "@/app/art/dark.png";
+import light from "@/app/art/light.png";
 
 import dynamic from "next/dynamic";
 
@@ -42,56 +44,56 @@ function ThemeToggleBase() {
     setTheme(isDark ? "dark" : "light");
   };
 
+  // The other theme's drawings, so nothing is missing for a moment.
+  useEffect(() => {
+    for (const { src } of [dark, light]) new Image().src = src;
+  }, []);
+
   return (
-    <div className="flex">
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <button
-              type="button"
-              className={buttonVariants({
-                variant: "outline",
-                size: "icon-lg",
-                className: "rounded-r-none",
-              })}
-              onClick={toggleTheme}
-              aria-label="Switch theme"
-            >
-              {isDark ?
-                <IconMoon className="size-4" />
-              : <IconSun className="size-4" />}
-            </button>
-          }
+    <div className="flex [&:hover>:not(:hover)>span]:opacity-0">
+      <button
+        type="button"
+        className={buttonVariants({
+          variant: "outline",
+          size: "icon-lg",
+          className: "group rounded-r-none",
+        })}
+        onClick={toggleTheme}
+        aria-label="Switch theme"
+      >
+        {isDark ?
+          <IconMoon className="size-4" />
+        : <IconSun className="size-4" />}
+        <Tip>Switch theme</Tip>
+      </button>
+      <button
+        type="button"
+        className={buttonVariants({
+          variant: "outline",
+          size: "icon-lg",
+          className: "group -ml-px rounded-l-none",
+        })}
+        onClick={toggleSystemTheme}
+        aria-label="Follow system theme"
+        aria-pressed={theme === "system"}
+      >
+        <IconDeviceDesktop
+          className={`size-4 ${theme === "system" ? "text-accent" : "text-muted-foreground"}`}
         />
-        <TooltipContent
-          side="bottom"
-          alignOffset={2}
-        >
-          Switch theme
-        </TooltipContent>
-      </Tooltip>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <button
-              type="button"
-              className={buttonVariants({
-                variant: "outline",
-                size: "icon-lg",
-                className: "-ml-px rounded-l-none",
-              })}
-              onClick={toggleSystemTheme}
-              aria-label="Follow system theme"
-              aria-pressed={theme === "system"}
-            >
-              <IconDeviceDesktop
-                className={`size-4 ${theme === "system" ? "text-accent" : "text-muted-foreground"}`}
-              />
-            </button>
-          }
-        />
-        <TooltipContent side="bottom">Follow system theme</TooltipContent>
-      </Tooltip>
+        <Tip>Follow system theme</Tip>
+      </button>
     </div>
+  );
+}
+
+/** The button's name, for whoever can see it. One at a time. */
+function Tip({ children }: { children: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute right-0 top-full mt-1 rounded border border-border bg-card p-1.5 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+    >
+      {children}
+    </span>
   );
 }

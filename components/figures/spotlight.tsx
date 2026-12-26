@@ -9,11 +9,8 @@ import {
 } from "react";
 import Sprite from "../sprite";
 import { Figure, FigureButton } from "./figure";
-import {
-  onReducedMotion,
-  prefersReducedMotion,
-  usePlayOnView,
-} from "./use-play-on-view";
+import { onReducedMotion, prefersReducedMotion } from "../motion";
+import { usePlayOnView } from "./use-play-on-view";
 
 const LAG = { before: 59.1, after: 10.5 };
 const LAP_MS = 2800;

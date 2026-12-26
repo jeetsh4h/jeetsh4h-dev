@@ -48,7 +48,12 @@ function Section({
       aria-labelledby={id + "-heading"}
       className="scroll-mt-24 space-y-10"
     >
-      <Stop boarding={boarding}>{heading}</Stop>
+      <Stop
+        name={id}
+        boarding={boarding}
+      >
+        {heading}
+      </Stop>
       {children}
     </section>
   );

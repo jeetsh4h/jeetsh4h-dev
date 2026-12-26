@@ -5,7 +5,7 @@
 1. Add a project in `lib/content/projects.ts` or a role in `lib/content/experience.ts`. Array order controls display order. Set `featured: true` to show it before the disclosure. Featured items can name a `figure`, a small interactive drawing. Leave it out unless there is something real to show.
 2. Edit the introduction, bio links and availability in `lib/content/about.ts`. The other profile data lives beside it. Keep overlapping claims in sync with the documents below.
 3. Run `pnpm diary:new` for a draft. Follow [Diary Entries](#diary-entries) to publish. The latest published entry appears on the homepage automatically.
-4. Change the palette in `app/globals.css`, section headings in `components/ui/section.tsx`, or one section in its matching component. Figures live in `components/figures/`: add the file, list it in `index.tsx` and add its name to `FigureName` in `lib/content/types.ts`. Their motion is in `app/figures.css`. For anything in pixels, see [Drawings](#drawings). Order sections in `app/page.tsx`.
+4. Change the palette in `app/globals.css`, `scripts/art/palette.ts` (the drawings) and `app/opengraph-image.tsx` (the share image), section headings in `components/ui/section.tsx`, or one section in its matching component. Figures live in `components/figures/`: add the file, list it in `index.tsx` and add its name to `FigureName` in `lib/content/types.ts`. Their motion is in `app/figures.css`. For anything in pixels, see [Drawings](#drawings). Order sections in `app/page.tsx`.
 5. Review [content dates](#manual-date-maintenance), build the documents and run `pnpm verify`.
 
 ## Attribution

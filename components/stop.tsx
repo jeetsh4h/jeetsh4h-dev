@@ -9,11 +9,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import {
-  onReducedMotion,
-  prefersReducedMotion,
-} from "./figures/use-play-on-view";
-import { hurry } from "./motion";
+import { hurry, onReducedMotion, prefersReducedMotion } from "./motion";
 import Sprite, { Person, vars } from "./sprite";
 
 /** Where everyone sits, which door they use, and how far up they sit to look
@@ -91,7 +87,7 @@ function sendNext() {
   );
 }
 
-/** One train at one stop, and `call` to bring it back. */
+/** One train at one stop, and `call` to bring it back, or to hurry it along. */
 function useTrain() {
   const ref = useRef<HTMLDivElement>(null);
   const visit = useRef<Visit>(null);
@@ -155,7 +151,8 @@ function useTrain() {
 
   return {
     call: () => {
-      if (!visit.current || state === "go") return;
+      if (!visit.current) return;
+      if (state === "go") return hurry(visit.current.stop);
       setState("waiting");
       request(visit.current);
     },
@@ -175,7 +172,7 @@ function useTrain() {
 }
 
 /** Calls the train back. It is part of the platform, so it is always there. */
-function Bell({ call }: { call: () => void }) {
+function Bell({ call, to }: { call: () => void; to: string }) {
   return (
     <div className="bell">
       <Sprite name="bell-post" />
@@ -185,7 +182,7 @@ function Bell({ call }: { call: () => void }) {
       />
       <button
         type="button"
-        aria-label="Call the train back"
+        aria-label={`Call the train back to ${to}`}
         onClick={call}
       >
         <span
@@ -255,9 +252,11 @@ export const EARLY: Who[] = ["umbrella", "student"];
 /** A section heading, and whoever is waiting for the train next to it. With
     nobody there, the train goes straight through. */
 export function Stop({
+  name,
   children,
   boarding,
 }: {
+  name: string;
   children: ReactNode;
   boarding: Who[];
 }) {
@@ -309,7 +308,10 @@ export function Stop({
           ))}
         </div>
       </div>
-      <Bell call={call} />
+      <Bell
+        call={call}
+        to={name}
+      />
     </div>
   );
 }

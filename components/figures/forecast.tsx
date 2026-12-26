@@ -3,11 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Figure, FigureButton } from "./figure";
-import {
-  onReducedMotion,
-  prefersReducedMotion,
-  usePlayOnView,
-} from "./use-play-on-view";
+import { onReducedMotion, prefersReducedMotion } from "../motion";
+import { usePlayOnView } from "./use-play-on-view";
 
 /* Real frames from figures 11 to 13 of the thesis (jeetsh4h/DISS384), as one
    sheet: a column every half hour, a row each for what fell, the ConvLSTM and

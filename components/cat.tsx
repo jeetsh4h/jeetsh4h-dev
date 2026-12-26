@@ -9,10 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import Sprite, { vars } from "./sprite";
-import {
-  onReducedMotion,
-  prefersReducedMotion,
-} from "./figures/use-play-on-view";
+import { onReducedMotion, prefersReducedMotion } from "./motion";
 
 type Pose = {
   at: number;

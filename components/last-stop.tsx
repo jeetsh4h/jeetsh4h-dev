@@ -245,7 +245,9 @@ export default function LastStop({ children }: { children: ReactNode }) {
         <Bell call={call} />
       </div>
       <p className="flex flex-wrap items-center gap-x-4 text-lg sm:gap-x-6">
-        <span className="font-bold text-primary-readable">Come say hi!</span>
+        <span className="font-bold text-primary-readable max-sm:basis-full">
+          Come say hi!
+        </span>
         {SOCIALS.map(({ href, label }) => (
           <a
             key={href}

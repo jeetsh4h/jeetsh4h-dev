@@ -91,6 +91,12 @@ export default function Forecast() {
     };
   }, [plays]);
 
+  // While it plays, the markers glide along at the end of the lines. Going back
+  // to the start is a cut, not a wipe.
+  const glides =
+    step === drawn && step > 0 ?
+      "motion-safe:transition-[clip-path,left,top] motion-safe:duration-[330ms] motion-safe:ease-linear"
+    : "";
   const hours = 1 + step / 2;
   const ahead = `${hours} ${hours === 1 ? "hour" : "hours"} ahead`;
   const lower = `${Math.round(100 * (1 - MODEL[step] / FLOW[step]))}% lower`;
@@ -168,8 +174,7 @@ export default function Forecast() {
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
               style={{ clipPath: `inset(-2% ${100 - across(drawn)}% -2% -2%)` }}
-              // Going back to the start is a cut, not a wipe.
-              className={`absolute inset-0 size-full overflow-visible [&>path]:[vector-effect:non-scaling-stroke] ${drawn ? "motion-safe:transition-[clip-path] motion-safe:duration-[330ms] motion-safe:ease-linear" : ""}`}
+              className={`absolute inset-0 size-full overflow-visible [&>path]:[vector-effect:non-scaling-stroke] ${glides}`}
             >
               <path
                 d={gap}
@@ -186,13 +191,13 @@ export default function Forecast() {
             </svg>
             <div
               style={{ left: `${across(step)}%` }}
-              className="absolute inset-y-0 w-px bg-border"
+              className={`absolute inset-y-0 w-px bg-border ${glides}`}
             >
               {SERIES.map(({ name, errors, className }) => (
                 <span
                   key={name}
                   style={{ top: `${down(errors[step])}%` }}
-                  className={`absolute -left-1 size-2.5 -translate-y-1/2 ring-2 ring-background ${className}`}
+                  className={`absolute -left-1 size-2.5 -translate-y-1/2 ring-2 ring-background ${className} ${glides}`}
                 />
               ))}
             </div>

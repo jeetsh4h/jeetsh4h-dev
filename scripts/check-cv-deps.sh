@@ -11,23 +11,12 @@ REQUIRED_TEX_FILES=(
   article.cls
   fontspec.sty
   microtype.sty
-  texgyretermes-regular.otf
-  texgyretermes-bold.otf
-  texgyretermes-italic.otf
-  texgyreheros-bold.otf
   geometry.sty
   xcolor.sty
   enumitem.sty
   hyperref.sty
-  tabularx.sty
-  titlesec.sty
-  soul.sty
   fancyhdr.sty
   needspace.sty
-  texgyrepagella-regular.otf
-  texgyrepagella-bold.otf
-  texgyrepagella-italic.otf
-  texgyrepagella-bolditalic.otf
 )
 
 ARCH_PACKAGES=(
@@ -61,28 +50,21 @@ else
   echo "skipping TeX file checks because kpsewhich is missing." >&2
 fi
 
-if command -v xelatex >/dev/null 2>&1; then
+if (( missing == 0 )); then
   tmp_dir="$(mktemp -d)"
   trap 'rm -rf "$tmp_dir"' EXIT
+  cp -R "$(dirname "${BASH_SOURCE[0]}")/../cv/style.sty" "$(dirname "${BASH_SOURCE[0]}")/../cv/fonts" "$tmp_dir"
 
-  cat > "$tmp_dir/fontcheck.tex" <<'EOF'
+  cat > "$tmp_dir/check.tex" <<'EOF'
 \documentclass{article}
-\usepackage{fontspec}
-\setmainfont{texgyrepagella}[
-  Extension=.otf,
-  UprightFont=*-regular,
-  BoldFont=*-bold,
-  ItalicFont=*-italic,
-  BoldItalicFont=*-bolditalic,
-  Ligatures=TeX
-]
+\usepackage{style}
 \begin{document}
-OK
+\heading{OK}
 \end{document}
 EOF
 
-  if ! (cd "$tmp_dir" && xelatex -file-line-error -halt-on-error -interaction=nonstopmode fontcheck.tex >/dev/null 2>&1); then
-    echo "xelatex exists, but cannot compile with the required OpenType fonts." >&2
+  if ! (cd "$tmp_dir" && xelatex -file-line-error -halt-on-error -interaction=nonstopmode check.tex >/dev/null 2>&1); then
+    echo "xelatex exists, but cannot compile cv/style.sty." >&2
     missing=1
   fi
 fi

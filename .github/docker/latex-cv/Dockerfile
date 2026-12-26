@@ -11,7 +11,6 @@ RUN apt-get update \
     texlive-latex-extra \
     texlive-plain-generic \
     texlive-fonts-recommended \
-    fonts-texgyre \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 

@@ -1,46 +1,71 @@
 import type { ProjectItem } from "./types";
 
-// Every card shares one shape: title, one-line summary, a two-to-three line
-// description, two or three verified highlights, stack, and links.
 export const PROJECTS: ProjectItem[] = [
+  {
+    title: "vLLM cache connector",
+    summary:
+      "vLLM runs large language models and keeps a cache of your prompt to save time. If someone else gets hold of that cache, they can work out what you asked.",
+    description:
+      "I built a connector that protects it, for a group project at Columbia. Batching the layers in PyTorch brought the average time to protect and recover a cache down from 156.6 to 38.3 ms. That is for 1,024-token Llama 3.1 8B caches.",
+    links: [
+      {
+        label: "Our results",
+        href: "https://networks-for-ai-coms6998-hw.github.io/project-shadows/",
+      },
+    ],
+    stack: ["Python", "PyTorch", "vLLM"],
+    featured: true,
+    figure: "cache",
+  },
   {
     title: "Nilakan",
     summary:
-      "A programming language I co-designed and whose implementation I own.",
+      "Nilakan is a programming language for people who have never programmed before. I co-designed it with Prof. Aamod Sane and Prajas Naik.",
     description:
-      "Python-like syntax with indentation-based blocks, co-designed with Prof. Aamod Sane. I own the implementation, working with Prajas Naik: parser, static checks, interpreter, CLI and browser playground. I build it mostly with Codex and Claude Code and review the generated code.",
+      "I wrote both the interpreter and the editor and somehow got them to disagree over an apostrophe. The interpreter read c.next' as the next value of c.next. The editor thought I had started a string and coloured the next line too. I have since convinced it otherwise.",
     links: [
       {
-        label: "Website",
-        href: "https://nilakan.jeetsh4h.workers.dev",
+        label: "Try and break it!",
+        href: "https://nilakan.jeetsh4h.workers.dev/editor",
       },
+      { label: "Docs", href: "https://nilakan.jeetsh4h.workers.dev/docs/" },
     ],
     stack: ["TypeScript", "Chevrotain", "Monaco", "Playwright"],
-    highlights: ["450+ commits", "45k+ lines", "80+ test files"],
     featured: true,
+    figure: "apostrophe",
   },
   {
     title: "Ladybird",
-    summary: "A merged upstream contribution to an independent web browser.",
     description:
-      'Added an "Open in New Window" action to the link context menu, across the shared LibWebView layer and the Qt and AppKit front ends. Merged upstream after code review.',
-    status: "public",
+      "Right click on a link in Ladybird and you will find an option to open it in a new window. I added that! The two versions of the browser (Qt and AppKit) share the same menu action.",
     links: [
       {
-        label: "Merged pull request",
+        label: "Merged PR #8009",
         href: "https://github.com/LadybirdBrowser/ladybird/pull/8009",
       },
     ],
     stack: ["C++", "Objective-C++", "Qt", "AppKit"],
-    highlights: ["PR #8009", "Merged May 2026"],
     featured: true,
+    figure: "context-menu",
+  },
+  {
+    title: "Microsoft PowerToys",
+    description:
+      "Find My Mouse puts a spotlight on your cursor. It was very good at telling me where my mouse had just been. I got the Windows compositor to move the spotlight instead and the median lag went from 59.1 to 10.5 ms on my two monitors.",
+    links: [
+      {
+        label: "Open PR #52951",
+        href: "https://github.com/microsoft/PowerToys/pull/52951",
+      },
+    ],
+    stack: ["C++", "Windows"],
+    featured: true,
+    figure: "spotlight",
   },
   {
     title: "Jyeshthanubandh",
-    summary:
-      "Phone sign-in and Android releases for a senior-citizen safety app.",
     description:
-      "A safety app for senior citizens, developed with FLAME University and Pimpri-Chinchwad Police. In 2024, I added Firebase phone authentication and React Native integration, and handled Android builds and release fixes.",
+      "FLAME University and the Pimpri-Chinchwad Police worked together on this app for senior citizens. I worked on signing in with a phone number and getting the Android app out on Google Play, where it has over 10,000 downloads.",
     links: [
       {
         label: "Google Play",
@@ -48,60 +73,38 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     stack: ["React Native", "Firebase"],
-    highlights: ["10K+ Google Play downloads", "2024"],
-    featured: true,
   },
   {
     title: "INSAT-3D Nowcasting",
-    summary:
-      "Satellite precipitation nowcasting, from data caching to model comparison.",
     description:
-      "A research toolkit that caches MOSDAC satellite data, builds temporal windows, trains ConvLSTM models and compares their forecasts with optical-flow baselines.",
-    status: "research",
+      "For my undergraduate thesis I predicted how much it would rain over the next six hours. This repo has everything from downloading the satellite data from MOSDAC to comparing my ConvLSTM forecasts with optical flow. Six hours in, my error (RMSE) was 30.7% lower than with optical flow.",
     links: [
-      {
-        label: "Repository",
-        href: "https://github.com/jeetsh4h/DISS384",
-      },
+      { label: "Repository", href: "https://github.com/jeetsh4h/DISS384" },
     ],
     stack: ["Python", "TensorFlow/Keras", "OpenCV", "HDF5"],
-    highlights: ["30.7% lower 6-hour RMSE", "Honors thesis"],
-    featured: true,
   },
   {
     title: "jeetsh4h.dev",
-    summary: "This site: a portfolio and diary with terminal and PDF views.",
     description:
-      "A Next.js portfolio and file-based MDX diary with generated Open Graph images. GitHub Actions runs Vitest, compiles the LaTeX CV and deploys the site.",
+      "There are quite a few Jeet Shahs on the internet. I would very much like to be the first one you find, so here we are.",
     links: [
-      {
-        label: "Repository",
-        href: "https://github.com/jeetsh4h/jeetsh4h-dev",
-      },
+      { label: "Repository", href: "https://github.com/jeetsh4h/jeetsh4h-dev" },
     ],
     stack: ["Next.js", "TypeScript", "MDX", "Tailwind CSS", "LaTeX"],
-    highlights: ["CI-built résumé PDFs", "Vitest checks"],
-    featured: false,
   },
   {
     title: "Project Euler+",
-    summary: "Optimized solutions to Project Euler problems.",
     description:
-      "Documented implementations and optimization iterations for each problem, with space and time complexity analysis.",
+      "I solved 52 Project Euler problems in Python. For each one I wrote down how I went about it, what I changed to make it faster and how much time and space it took.",
     links: [
-      {
-        label: "Repository",
-        href: "https://github.com/jeetsh4h/ProjectEuler",
-      },
+      { label: "Repository", href: "https://github.com/jeetsh4h/ProjectEuler" },
     ],
     stack: ["Python", "Jupyter", "Algorithms"],
-    highlights: ["52 problems", "Complexity analysis"],
   },
   {
     title: "RefreshRateChange",
-    summary: "Switches a laptop's refresh rate between AC and battery power.",
     description:
-      "A C++ command-line utility, triggered by PowerShell and Windows Task Scheduler, that changes the display refresh rate whenever the laptop changes power source.",
+      "I wanted my laptop to change its refresh rate every time I plugged it in or unplugged it. This is a little C++ program that does just that, with some help from Windows Task Scheduler.",
     links: [
       {
         label: "Repository",
@@ -109,20 +112,14 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     stack: ["C++", "PowerShell", "Windows Task Scheduler"],
-    highlights: ["Runs on power-source change", "Windows"],
   },
   {
     title: "Paudha Yodha",
-    summary: "Identifies plant species and leaf health from a photo.",
     description:
-      "A Streamlit image-classification app that predicts plant species and leaf-health conditions, then returns plant-care guidance.",
+      "You give it a picture of a leaf and it tells you which plant it belongs to, what is wrong with it (if anything) and what you can do about it.",
     links: [
-      {
-        label: "Repository",
-        href: "https://github.com/jeetsh4h/paudhayodha",
-      },
+      { label: "Repository", href: "https://github.com/jeetsh4h/paudhayodha" },
     ],
     stack: ["Python", "TensorFlow/Keras", "Streamlit", "Computer Vision"],
-    highlights: ["38 classes", "Plant-care guidance"],
   },
 ];

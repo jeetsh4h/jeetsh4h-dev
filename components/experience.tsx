@@ -1,93 +1,72 @@
-import ExperienceDescription from "./experience-description";
+import { EXPERIENCE } from "@/lib/content/experience";
+import type { ExperienceItem } from "@/lib/content/types";
+import LinkedText from "./linked-text";
+import { EntryTitle, FeaturedEntry } from "./ui/entry";
 import {
   SectionDisclosure,
-  SectionHeading,
   formatPeriod,
   sectionMetaClassName,
   sectionRowClassName,
 } from "./ui/section";
-import { buildExperienceSection } from "@/lib/site-content";
-import type { ExperienceEntryModel } from "@/lib/site-content";
-import { cn } from "@/lib/utils";
 
-function ExperienceEntry({
-  job,
-  compact = false,
-}: {
-  job: ExperienceEntryModel;
-  compact?: boolean;
-}) {
+function JobText({ job }: { job: ExperienceItem }) {
+  if (job.description.length === 0) return null;
   return (
-    <li className={sectionRowClassName}>
-      <div className="min-w-0">
-        <h3
-          className={cn(
-            "font-bold leading-snug text-primary-readable",
-            compact ? "text-base" : "text-base sm:text-lg",
-          )}
-        >
-          {job.company}
-        </h3>
-        <p className="text-sm leading-6 text-subtext">{job.role}</p>
-
-        {job.description.length > 0 && (
-          <ul
-            className={cn(
-              "mt-3 max-w-[72ch] list-outside list-disc space-y-2 pl-4 text-sm leading-relaxed text-foreground marker:text-muted-foreground",
-              !compact && "md:text-[0.9375rem]",
-            )}
-          >
-            {job.description.map((item) => (
-              <li key={`${job.company}-${item}`}>
-                <ExperienceDescription
-                  text={item}
-                  links={job.textLinks}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <p className={cn(sectionMetaClassName, !compact && "lg:pt-1")}>
-        {formatPeriod(job.period)}
-      </p>
-    </li>
+    <div className="mt-3 max-w-[72ch] space-y-3 text-sm leading-relaxed md:text-[0.9375rem] md:leading-relaxed">
+      {job.description.map((item) => (
+        <p key={item}>
+          <LinkedText
+            text={item}
+            links={job.textLinks}
+          />
+        </p>
+      ))}
+    </div>
   );
 }
 
 export default function Experience() {
-  const experience = buildExperienceSection();
-  const earlierCount = experience.compactEntries.length;
+  const featured = EXPERIENCE.filter((job) => job.featured);
+  const more = EXPERIENCE.filter((job) => !job.featured);
 
   return (
     <>
-      <SectionHeading
-        id="experience-heading"
-        command="experience"
-      />
-
-      <ol className="space-y-10">
-        {experience.featuredEntries.map((job) => (
-          <ExperienceEntry
-            key={`${job.company}-${job.role}-${job.period}`}
-            job={job}
-          />
+      <ol>
+        {featured.map((job) => (
+          <FeaturedEntry
+            key={`${job.company}-${job.role}`}
+            figure={job.figure}
+          >
+            <EntryTitle>{job.company}</EntryTitle>
+            <p className="mt-1 text-sm text-subtext">{job.role}</p>
+            <p className="text-sm text-subtext">{formatPeriod(job.period)}</p>
+            <JobText job={job} />
+          </FeaturedEntry>
         ))}
       </ol>
 
-      {earlierCount > 0 && (
+      {more.length > 0 && (
         <SectionDisclosure
-          className="lg:pl-[13.5rem]"
-          closedLabel={`${earlierCount} earlier roles`}
-          openLabel="hide earlier roles"
+          closedLabel={`${more.length} other roles`}
+          openLabel="hide other roles"
         >
-          <ol className="space-y-8 lg:-ml-[13.5rem]">
-            {experience.compactEntries.map((job) => (
-              <ExperienceEntry
-                key={`${job.company}-${job.role}-${job.period}`}
-                job={job}
-                compact
-              />
+          <ol className="space-y-8">
+            {more.map((job) => (
+              <li
+                key={`${job.company}-${job.role}`}
+                className={sectionRowClassName}
+              >
+                <div>
+                  <h3 className="font-bold leading-snug text-primary-readable">
+                    {job.company}
+                  </h3>
+                  <p className="text-sm text-subtext">{job.role}</p>
+                  <JobText job={job} />
+                </div>
+                <p className={sectionMetaClassName}>
+                  {formatPeriod(job.period)}
+                </p>
+              </li>
             ))}
           </ol>
         </SectionDisclosure>

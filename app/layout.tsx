@@ -3,10 +3,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Crafty_Girls, JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/footer";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import CrtOverlay from "@/components/ui/crt-overlay";
 import { SEO, SITE_TITLE_TEMPLATE } from "@/lib/content/seo";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -22,6 +21,12 @@ const craftyGirls = Crafty_Girls({
 });
 
 export const metadata: Metadata = {
+  formatDetection: {
+    telephone: false,
+    date: false,
+    address: false,
+    email: false,
+  },
   title: {
     default: SEO.title,
     template: SITE_TITLE_TEMPLATE,
@@ -83,9 +88,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 2.5,
-  // This ensures the layout resizes when the keyboard opens
-  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({
@@ -119,10 +121,13 @@ export default function RootLayout({
               <Footer className="mt-16" />
             </div>
           </TooltipProvider>
-          <CrtOverlay />
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL_PROJECT_ID && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

@@ -62,13 +62,19 @@
     transform: scaleX(0);
   }
 }
-
 @keyframes figure-appear {
   from {
     opacity: 0;
   }
 }
-
+@keyframes figure-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes figure-pop {
   from {
     opacity: 0;
@@ -247,5 +253,19 @@
   }
   to {
     --taxi: 1;
+  }
+}
+
+/* The diary link draws its arrow, then the bulb comes on. */
+@media (prefers-reduced-motion: no-preference) {
+  .diary-arrow {
+    stroke-dasharray: 1;
+    animation: figure-draw 700ms 500ms ease-in-out both;
+  }
+  .diary-arrow-head {
+    animation: figure-appear 120ms 1150ms both;
+  }
+  .diary-rays {
+    animation: figure-appear 200ms 1300ms both;
   }
 }

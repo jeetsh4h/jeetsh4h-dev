@@ -3,34 +3,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --glow: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-mono: var(--font-mono);
   --font-hand: var(--font-hand);
 
-  --color-success: var(--success);
   --color-warning: var(--warning);
-  --color-term-muted: var(--term-muted);
+  --color-string: var(--string);
+  --color-paper: var(--paper);
+  --color-paper-foreground: var(--paper-foreground);
   --color-subtext: var(--subtext);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-readable: var(--secondary-readable);
   --color-primary-readable: var(--primary-readable);
   --color-accent-readable: var(--accent-readable);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -41,177 +40,6 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-}
-
-@keyframes readme-button-wiggle {
-  0%,
-  70%,
-  100% {
-    transform: translateX(-50%) translateY(0)
-      rotate(var(--readme-button-rotate));
-  }
-
-  76% {
-    transform: translateX(-50%) translateY(-1px)
-      rotate(calc(var(--readme-button-rotate) - 2deg));
-  }
-
-  82% {
-    transform: translateX(-50%) translateY(1px)
-      rotate(calc(var(--readme-button-rotate) + 2deg));
-  }
-
-  88% {
-    transform: translateX(-50%) translateY(-1px)
-      rotate(calc(var(--readme-button-rotate) - 1deg));
-  }
-
-  94% {
-    transform: translateX(-50%) translateY(0)
-      rotate(calc(var(--readme-button-rotate) + 1deg));
-  }
-}
-
-@keyframes readme-thoughts-type {
-  0%,
-  7% {
-    content: "";
-  }
-
-  10% {
-    content: "t";
-  }
-
-  13% {
-    content: "th";
-  }
-
-  16% {
-    content: "tho";
-  }
-
-  19% {
-    content: "thou";
-  }
-
-  22% {
-    content: "thoug";
-  }
-
-  25% {
-    content: "though";
-  }
-
-  28% {
-    content: "thought";
-  }
-
-  31% {
-    content: "thoughts";
-  }
-
-  34%,
-  58% {
-    content: "thoughts?";
-  }
-
-  61% {
-    content: "thoughts";
-  }
-
-  64% {
-    content: "thought";
-  }
-
-  67% {
-    content: "though";
-  }
-
-  70% {
-    content: "thoug";
-  }
-
-  73% {
-    content: "thou";
-  }
-
-  76% {
-    content: "tho";
-  }
-
-  79% {
-    content: "th";
-  }
-
-  82% {
-    content: "t";
-  }
-
-  85%,
-  100% {
-    content: "";
-  }
-}
-
-@keyframes readme-thoughts-cursor {
-  0%,
-  3%,
-  7% {
-    opacity: 1;
-  }
-
-  4%,
-  6% {
-    opacity: 0;
-  }
-
-  8%,
-  34% {
-    opacity: 1;
-  }
-
-  38%,
-  46%,
-  54%,
-  58% {
-    opacity: 1;
-  }
-
-  42%,
-  50% {
-    opacity: 0;
-  }
-
-  61%,
-  85% {
-    opacity: 1;
-  }
-
-  89%,
-  97%,
-  100% {
-    opacity: 1;
-  }
-
-  93% {
-    opacity: 0;
-  }
-}
-
-@keyframes readme-light-ray {
-  0%,
-  100% {
-    opacity: 1;
-    stroke-dasharray: 1 0;
-    stroke-dashoffset: 0;
-  }
-
-  45%,
-  55% {
-    opacity: 0.72;
-    stroke-dasharray: 0.001 1;
-    stroke-dashoffset: -0.5;
-  }
 }
 
 :root,
@@ -225,9 +53,6 @@
   --card: #1e2030;
   --card-foreground: #cad3f5;
 
-  --popover: #1e2030;
-  --popover-foreground: #cad3f5;
-
   /* Primary - Mauve */
   --primary: #c6a0f6;
   --primary-readable: #c6a0f6;
@@ -236,11 +61,9 @@
   /* Secondary - Pink */
   --secondary: #f5bde6;
   --secondary-readable: #f5bde6;
-  --secondary-foreground: #1e2030;
   --subtext: #b8c0e0;
 
   /* Muted - Surface */
-  --muted: #363a4f;
   --muted-foreground: #a5adcb;
 
   /* Accent - Lavender */
@@ -248,18 +71,16 @@
   --accent-readable: #8aadf4;
   --accent-foreground: #1e2030;
 
-  --destructive: #ed8796;
-  --destructive-foreground: #1e2030;
-
   --border: #363a4f;
   --input: #363a4f;
   --ring: #c6a0f6;
 
   --radius: 0.75rem;
 
-  --success: #a6da95; /* Green */
   --warning: #eed49f; /* Yellow */
-  --term-muted: #5b6078; /* Surface2 */
+  --string: #a6da95; /* Green */
+  --paper: #f2e2bd;
+  --paper-foreground: #24273a;
 
   --diary-prose-font-size: 0.9375rem;
   --diary-prose-line-height: 1.75;
@@ -278,9 +99,6 @@
   --card: #e6e9ef;
   --card-foreground: #4c4f69;
 
-  --popover: #e6e9ef;
-  --popover-foreground: #4c4f69;
-
   /* Primary - Mauve */
   --primary: #8839ef;
   /* Darker mauve for small text on Latte surfaces (WCAG AA). */
@@ -291,11 +109,9 @@
   --secondary: #ea76cb;
   /* Darker pink for normal text on Latte surfaces (WCAG AA). */
   --secondary-readable: #a72c84;
-  --secondary-foreground: #eff1f5;
   --subtext: #5c5f77;
 
   /* Muted - Subtext */
-  --muted: #ccd0da;
   --muted-foreground: #5c5f77;
 
   /* Accent - Blue */
@@ -304,23 +120,29 @@
   --accent-readable: #1859d6;
   --accent-foreground: #eff1f5;
 
-  --destructive: #d20f39;
-  --destructive-foreground: #eff1f5;
-
   --border: #ccd0da;
   --input: #bcc0cc;
   --ring: #8839ef;
 
   --radius: 0.75rem;
 
-  --success: #40a02b; /* Green */
   --warning: #df8e1d; /* Yellow */
-  --term-muted: #9ca0b0; /* Overlay0 */
+  --paper: #fdf3d9;
+  --string: #377728; /* Darker green for text (WCAG AA). */
 }
 
 @layer base {
   html {
     background-color: var(--background);
+  }
+
+  body {
+    background-image: radial-gradient(
+      ellipse 46rem 33rem at 14% -6rem,
+      var(--glow),
+      transparent
+    );
+    background-repeat: no-repeat;
   }
 
   * {
@@ -340,30 +162,6 @@
 }
 
 @layer components {
-  .crt-overlay-static {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
-      repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.055) 0,
-        rgba(255, 255, 255, 0.055) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-
-  .dark .crt-overlay-static {
-    background-image:
-      linear-gradient(rgba(138, 173, 244, 0.02), rgba(198, 160, 246, 0.02)),
-      repeating-linear-gradient(
-        to bottom,
-        rgba(202, 211, 245, 0.08) 0,
-        rgba(202, 211, 245, 0.08) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-
   .diary-prose {
     font-size: var(--diary-prose-font-size);
     line-height: var(--diary-prose-line-height);
@@ -420,4 +218,17 @@
     font-weight: var(--shiki-light-font-weight);
     text-decoration: var(--shiki-light-text-decoration);
   }
+}
+
+body:has(main[data-diary]) footer::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  right: 12%;
+  width: 100px;
+  height: 100px;
+  transform: translateY(36px);
+  pointer-events: none;
+  background: url("/cat.png") center / contain no-repeat;
+  image-rendering: pixelated;
 }

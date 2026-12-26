@@ -9,9 +9,9 @@ export function applySiteTitleTemplate(title: string) {
 export const SEO: SeoContent = {
   title: "Jeet Shah | Software Engineer, Columbia MSCS",
   description:
-    "Jeet Shah is a software engineer and Columbia MSCS student building mobile products, data platforms, developer tools, and precipitation-nowcasting research.",
+    "I am Jeet Shah, a software engineer studying computer science at Columbia University. Here are my projects, my research on rainfall and my diary.",
   url: "https://jeetsh4h.dev",
-  updatedAt: "2026-11-06",
+  updatedAt: "2026-12-25",
   areas: [
     "Software engineering",
     "Columbia University",

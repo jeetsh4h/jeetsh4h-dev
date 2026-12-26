@@ -1,12 +1,7 @@
 "use client";
 
-import { Button } from "./ui/button";
-import {
-  IconDeviceDesktop,
-  IconMoon,
-  IconSun,
-  IconTerminal2,
-} from "@tabler/icons-react";
+import { buttonVariants } from "./ui/button-variants";
+import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
@@ -52,47 +47,50 @@ function ThemeToggleBase() {
       <Tooltip>
         <TooltipTrigger
           render={
-            <Button
-              variant="outline"
-              size="icon-lg"
-              className="rounded-r-none"
+            <button
+              type="button"
+              className={buttonVariants({
+                variant: "outline",
+                size: "icon-lg",
+                className: "rounded-r-none",
+              })}
               onClick={toggleTheme}
               aria-label="Toggle Theme"
             >
               {isDark ?
                 <IconMoon className="size-4" />
               : <IconSun className="size-4" />}
-            </Button>
+            </button>
           }
         />
         <TooltipContent
           side="bottom"
           alignOffset={2}
         >
-          <IconTerminal2 className="size-3" />
-          theme --toggle
+          Switch theme
         </TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger
           render={
-            <Button
-              variant="outline"
-              size="icon-lg"
-              className="-ml-px rounded-l-none"
+            <button
+              type="button"
+              className={buttonVariants({
+                variant: "outline",
+                size: "icon-lg",
+                className: "-ml-px rounded-l-none",
+              })}
               onClick={toggleSystemTheme}
               aria-label="System Theme"
+              aria-pressed={theme === "system"}
             >
               <IconDeviceDesktop
                 className={`size-4 ${theme === "system" ? "text-accent" : "text-muted-foreground"}`}
               />
-            </Button>
+            </button>
           }
         />
-        <TooltipContent side="bottom">
-          <IconTerminal2 className="size-3" />
-          theme --system
-        </TooltipContent>
+        <TooltipContent side="bottom">Follow system theme</TooltipContent>
       </Tooltip>
     </div>
   );

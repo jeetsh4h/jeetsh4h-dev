@@ -1,23 +1,17 @@
 import Link from "next/link";
 
-import type { ExperienceTextLink } from "@/lib/content/types";
-import { cn } from "@/lib/utils";
+import type { LinkItem } from "@/lib/content/types";
 
-type ExperienceDescriptionProps = {
+type LinkedTextProps = {
   text: string;
-  links?: ExperienceTextLink[];
-  linkClassName?: string;
+  links?: LinkItem[];
 };
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-export default function ExperienceDescription({
-  text,
-  links,
-  linkClassName,
-}: ExperienceDescriptionProps) {
+export default function LinkedText({ text, links }: LinkedTextProps) {
   if (!links?.length) {
     return text;
   }
@@ -41,12 +35,9 @@ export default function ExperienceDescription({
       <Link
         key={`${match.label}-${index}`}
         href={match.href}
-        target="_blank"
+        target={match.href.startsWith("https://") ? "_blank" : undefined}
         rel="noopener noreferrer"
-        className={cn(
-          "text-primary underline decoration-primary/30 transition-colors hover:decoration-primary",
-          linkClassName,
-        )}
+        className="text-primary-readable underline decoration-primary-readable/30 hover:decoration-primary-readable"
       >
         {match.label}
       </Link>

@@ -2,143 +2,131 @@ import type { ExperienceItem } from "./types";
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    company: "Columbia Software Solutions",
-    role: "Software Engineer",
-    period: "Oct 2026 - Present",
-    category: "engineering",
-    description: [
-      "Building a free martial-arts class aggregator for Santa's Knights using Next.js and Supabase through Columbia Software Solutions, a student-run organization that builds free, custom software for nonprofits and small businesses in New York City.",
-    ],
-    textLinks: [
-      {
-        label: "Columbia Software Solutions",
-        href: "https://www.columbiasoftwaresolutions.com/",
-      },
-    ],
-  },
-  {
-    company: "Columbia University",
-    role: "Teaching Assistant",
-    period: "Fall 2026",
-    category: "teaching-writing",
-    description: [
-      "Hold office hours, grade coursework, facilitate discussions, and support assignments for COMS2702 · AI in Context, a course with approximately 180 enrolled students.",
-    ],
-  },
-  {
     company: "Elevate Fitness",
     role: "Software Engineer (Part-time)",
     period: "Dec 2025 - Aug 2026",
-    category: "engineering",
     description: [
-      "One of two engineers who owned Movynn end to end: a React Native and Expo fitness application backed by Convex and published on the Apple App Store and the Google Play Store in India.",
-      "Implemented native Apple Sign-In and secure session recovery, including nonce verification and first-login profile persistence.",
-      "Built multi-ticket booking and Razorpay payment recovery and reconciliation, requiring server-confirmed capture before order fulfillment.",
-      "Added account-deletion and pseudonymization flows, automated app and backend tests, continuous-integration checks, and release documentation.",
+      "It was me and one other engineer working on Movynn, a fitness booking app made with React Native. Between the App Store and Google Play we got to 500+ downloads and about 100 people using it every month.",
+      "A valid payment signature does not mean you have the money. I made sure Razorpay (it handled our payments) had actually captured the right amount before we confirmed a booking.",
     ],
     textLinks: [
       {
-        label: "Movynn on the App Store",
+        label: "App Store",
         href: "https://apps.apple.com/in/app/movynn/id6767674156",
       },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=elevate.fitness.movynn",
+      },
     ],
+    featured: true,
+    figure: "movynn",
   },
   {
     company: "Voltek AI",
     role: "Software Engineer (Part-time)",
     period: "Oct 2024 - Aug 2026",
-    category: "engineering",
     description: [
-      "Led frontend development for an internal battery-research platform used by 10 - 100 Nanoloy users.",
-      "Redesigned PostgreSQL process storage from process-specific, join-heavy tables to three indexed canonical tables with transactional writes and backfill validation, reducing observed material-query latency from 3-20 seconds to under 500 ms.",
-      "Built the Next.js orchestration layer for a battery-research assistant supporting OpenAI, Anthropic, Gemini, and xAI, with internal-document retrieval, web search, citations, streamed responses, and chat history.",
-      "Co-maintained NDAX and Neware ingestion pipelines, including file reconciliation and defensive parsing for incomplete file sets.",
+      "I was in charge of the frontend (Next.js) for Nanoloy’s battery research dashboard.",
+      "Looking up a material took anywhere between 3 and 20 seconds (painful). I moved the process data into three indexed PostgreSQL tables and got it down to under 500 ms.",
+    ],
+    textLinks: [{ label: "Nanoloy", href: "https://www.nanoloy.com/" }],
+    featured: true,
+  },
+  {
+    company: "Columbia Software Solutions",
+    role: "Software Engineer (Student organisation)",
+    period: "Oct 2026 - Present",
+    description: [
+      "I am building a registration system for Santa’s Knights. They run free martial arts classes in New York City.",
+      "I have a test where 30 people go after the last 3 spots in a class at the same time. 3 get in, 27 go on the waitlist.",
     ],
     textLinks: [
       {
-        label: "Nanoloy",
-        href: "https://www.nanoloy.com/",
+        label: "test",
+        href: "https://github.com/columbiasoftwaresolutions/santas-knights-events/commit/719ea12e6b70dab760df3cd60b2416982a0ce058",
       },
+    ],
+    featured: true,
+    figure: "registration",
+  },
+  {
+    company: "Columbia University",
+    role: "Incoming Teaching Assistant, Discrete Mathematics",
+    period: "Spring 2027",
+    description: [],
+  },
+  {
+    company: "Columbia University",
+    role: "Teaching Assistant, AI in Context",
+    period: "Fall 2026",
+    description: [
+      "I held office hours, graded coursework and led discussions for a class of about 180 students.",
     ],
   },
   {
     company: "Centre for Interdisciplinary AI, FLAME University",
     role: "Research Assistant",
     period: "Jan 2024 - May 2025",
-    category: "research",
     description: [
-      "Configured and administered a multi-user GPU compute server for research and model training, including user management and environment isolation.",
-      "Co-developed ConvGRU, conditional-GAN, and ConvLSTM training pipelines and satellite-data ingestion tooling for precipitation nowcasting.",
-      "Supported team kaubega's Weather4Cast 2024 and 2025 submissions through model development, data-ingestion tooling, and GPU infrastructure.",
+      "I set up the GPU server we shared at FLAME and made sure everyone could run their own experiments on it.",
+      "I also worked on getting the satellite data into our models and training them for Weather4Cast in 2024 and 2025.",
     ],
   },
   {
     company: "Space Applications Centre, ISRO",
     role: "Research Intern, Scientific Research and Training Division",
     period: "May 2023 - Aug 2023",
-    category: "research",
     description: [
-      "Developed ConvLSTM precipitation-nowcasting models using INSAT-3D satellite data in an air-gapped HPC environment.",
+      "This is where I started predicting rain. I trained ConvLSTMs on images from INSAT-3D on a cluster with no internet access.",
     ],
   },
   {
     company: "National Federation of the Blind Maharashtra",
     role: "Project Solutions Intern",
     period: "May 2024 - Sep 2024",
-    category: "engineering",
-    compact: true,
     description: [
-      "Interviewed officials at Jagriti School for Blind Girls and field-tested a Raspberry Pi prototype that provided object-identification and navigation cues for students.",
-      "Benchmarked more than 10 object-detection models for edge deployment, comparing accuracy and memory usage.",
+      "I built a Raspberry Pi prototype that identified objects and gave students directions. We got to try it out at the Jagriti School for Blind Girls.",
+      "I compared more than 10 object detection models to see how accurate they were and how much memory they needed on the Pi.",
     ],
   },
   {
     company: "FLAME Q Centre",
     role: "Peer Tutor",
     period: "Sep 2022 - Apr 2025",
-    category: "teaching-writing",
-    compact: true,
     description: [
-      "Provided one-to-one tutoring in programming, mathematics, and quantitative economics, supporting an average of seven students per academic year.",
+      "I tutored about seven students a year, one on one, in programming, mathematics and quantitative economics.",
     ],
   },
   {
     company: "Sportskeeda",
     role: "Golf Content Writer",
     period: "Aug 2023 - Oct 2023",
-    category: "teaching-writing",
-    compact: true,
-    description: ["Reported and published golf news articles and listicles."],
+    description: ["For a couple of months I wrote about golf."],
   },
   {
     company: "FLAME Mathematical Modelling Centre",
     role: "Student Researcher",
     period: "Oct 2022 - Apr 2023",
-    category: "research",
-    compact: true,
     description: [
-      "Implemented and evaluated genetic algorithms and variational autoencoders for synthetic sample generation in experiments on imbalanced classification and protein datasets.",
+      "I generated more examples of the less common classes in our datasets using genetic algorithms and variational autoencoders.",
     ],
   },
   {
     company: "Analyse India",
     role: "Technical Intern",
     period: "May 2022 - Aug 2022",
-    category: "engineering",
-    compact: true,
     description: [
-      "Built Python tooling to collect and normalize Google Finance and Yahoo Finance data for publicly listed companies on India's National Stock Exchange.",
-      "Backtested trading strategies, calculated returns and technical indicators, and implemented candlestick-pattern detection and alerting within MetaStock.",
+      "I wrote Python scripts to collect and clean up data from Google Finance and Yahoo Finance for companies listed on the NSE.",
+      "I also backtested trading strategies and set up alerts for candlestick patterns in MetaStock.",
     ],
   },
   {
     company: "SNEHA",
     role: "IT/IM Intern",
     period: "Apr 2022 - Jun 2022",
-    category: "engineering",
-    compact: true,
     description: [
-      "Audited network infrastructure across three Mumbai offices and produced a consolidated topology diagram.",
+      "I went through the networks at three of SNEHA’s offices in Mumbai and drew up a diagram of how everything was connected.",
     ],
   },
 ];

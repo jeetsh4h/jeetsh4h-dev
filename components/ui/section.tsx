@@ -1,7 +1,6 @@
 import * as React from "react";
-import { IconChevronRight } from "@tabler/icons-react";
 
-import { cn } from "@/lib/utils";
+import { IconChevronRight } from "@tabler/icons-react";
 
 /**
  * Two-column row used by every homepage section: a narrow meta gutter
@@ -15,30 +14,32 @@ const sectionRowClassName =
 const sectionMetaClassName =
   "order-first text-xs leading-6 text-muted-foreground lg:pt-0.5";
 
-/** Typesets "Oct 2024 - Aug 2026" ranges with an en dash. */
+/** Typesets "Oct 2024 - Aug 2026" with an en dash, only breaking after it. */
 function formatPeriod(period: string) {
-  return period.replace(/ - /g, " – ");
+  return period
+    .split(" - ")
+    .map((date) => date.replaceAll(" ", "\u00a0"))
+    .join("\u00a0– ");
 }
 
-function SectionHeading({
+function Section({
   id,
-  command,
-  className,
+  title = id,
+  children,
 }: {
   id: string;
-  command: string;
-  className?: string;
+  title?: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-baseline justify-between gap-4 border-b border-border pb-3",
-        className,
-      )}
+    <section
+      id={id}
+      aria-labelledby={id + "-heading"}
+      className="scroll-mt-8 space-y-6"
     >
       <h2
-        id={id}
-        className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        id={id + "-heading"}
+        className="border-b border-border pb-3 text-xl font-bold tracking-tight sm:text-2xl"
       >
         <span
           aria-hidden="true"
@@ -46,26 +47,25 @@ function SectionHeading({
         >
           $
         </span>
-        {command}
+        {title}
       </h2>
-    </div>
+      {children}
+    </section>
   );
 }
 
 function SectionDisclosure({
   closedLabel,
   openLabel,
-  className,
   children,
 }: {
   closedLabel: string;
   openLabel: string;
-  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <details className={cn("group/more", className)}>
-      <summary className="inline-flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm text-sm text-accent-readable underline decoration-accent-readable/40 underline-offset-4 transition-colors hover:decoration-accent-readable [&::-webkit-details-marker]:hidden">
+    <details className="group/more">
+      <summary className="inline-flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm text-sm text-accent-readable underline decoration-accent-readable/40 underline-offset-4 transition-colors hover:decoration-accent-readable [&::-webkit-details-marker]:hidden">
         <IconChevronRight
           aria-hidden="true"
           className="size-4 transition-transform group-open/more:rotate-90 motion-reduce:transition-none"
@@ -73,13 +73,13 @@ function SectionDisclosure({
         <span className="group-open/more:hidden">{closedLabel}</span>
         <span className="hidden group-open/more:inline">{openLabel}</span>
       </summary>
-      <div className="mt-8">{children}</div>
+      <div className="mt-5">{children}</div>
     </details>
   );
 }
 
 export {
-  SectionHeading,
+  Section,
   SectionDisclosure,
   formatPeriod,
   sectionRowClassName,

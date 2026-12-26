@@ -4,11 +4,10 @@ import { cn } from "@/lib/utils";
 export default function Footer({ className }: { className?: string }) {
   const currentYear = new Date().getFullYear();
 
-  // TODO: add rose/tulsi easter egg that you can water on top of the footer separator.
   return (
     <footer
       className={cn(
-        "pt-10 pb-8 border-t border-muted/30 text-center text-xs text-muted-foreground font-mono",
+        "relative pt-8 pb-8 border-t border-border text-center text-xs text-muted-foreground font-mono",
         className,
       )}
     >

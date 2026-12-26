@@ -4,8 +4,9 @@ import Experience from "@/components/experience";
 import Research from "@/components/research";
 import Education from "@/components/education";
 import Projects from "@/components/projects";
-import Skills from "@/components/skills";
-import Leadership from "@/components/leadership";
+import { Section } from "@/components/ui/section";
+import DiaryPreview from "@/components/diary-preview";
+import { getPublishedDiaryEntries } from "@/lib/diary/entries";
 import { ABOUT } from "@/lib/content/about";
 import { EDUCATION } from "@/lib/content/education";
 import { SEO } from "@/lib/content/seo";
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const [latest] = await getPublishedDiaryEntries();
   const [currentEducation, ...completedEducation] = EDUCATION;
-  const jobTitle = ABOUT.role.split(" & ")[0]?.trim() || ABOUT.role;
   const affiliation =
     currentEducation ?
       {
@@ -57,7 +58,7 @@ export default function Page() {
     "@id": `${SEO.url}/#person`,
     name: ABOUT.name,
     url: SEO.url,
-    jobTitle,
+    jobTitle: ABOUT.role,
     description: SEO.description,
     sameAs: SOCIALS.filter(
       (link) =>
@@ -110,58 +111,28 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
-      <div className="mx-auto max-w-6xl space-y-16 px-4 pb-16 pt-6 sm:px-7 md:space-y-24 md:py-12">
-        <section>
-          <Profile />
-        </section>
-
-        <section
-          id="experience"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="experience-heading"
-        >
+      <div className="mx-auto max-w-[69.5rem] space-y-14 px-5 [&>header]:mb-7 pb-8 pt-6 sm:px-7 sm:space-y-20 md:pt-9">
+        <Profile latestEntry={latest?.title} />
+        <Section id="experience">
           <Experience />
-        </section>
-
-        <section
-          id="projects"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="projects-heading"
-        >
+        </Section>
+        <Section id="projects">
           <Projects />
-        </section>
-
-        <section
-          id="research"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="research-heading"
-        >
+        </Section>
+        <Section id="research">
           <Research />
-        </section>
-
-        <section
-          id="skills"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="skills-heading"
-        >
-          <Skills />
-        </section>
-
-        <section
-          id="education"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="education-heading"
-        >
+        </Section>
+        {latest && (
+          <Section
+            id="diary"
+            title="latest diary entry"
+          >
+            <DiaryPreview entry={latest} />
+          </Section>
+        )}
+        <Section id="education">
           <Education />
-        </section>
-
-        <section
-          id="leadership"
-          className="scroll-mt-8 space-y-8"
-          aria-labelledby="leadership-heading"
-        >
-          <Leadership />
-        </section>
+        </Section>
       </div>
     </main>
   );

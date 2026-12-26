@@ -2,7 +2,10 @@ import type { AboutContent } from "./types";
 
 export const ABOUT: AboutContent = {
   name: "Jeet Shah",
-  role: "Software engineer & Columbia University MSCS student",
+  role: "Software engineer",
   location: "New York City",
-  bio: "Before Columbia, I shipped a fitness app to both app stores with one other engineer and cut PostgreSQL query latency from 3–20 s to under 500 ms. Now I'm implementing Nilakan, a programming language I co-designed with Prof. Aamod Sane, and finishing my master's (December 2027). This website is an archive of my projects, research, and writing—and a place to experiment with design.",
+  availability:
+    "Looking for a summer 2027 internship. I graduate in December 2027.",
+  bio: "I am doing my master’s in Computer Science at Columbia University. I spent a good chunk of my undergrad trying to predict rain and our team won the core challenge at Weather4Cast 2024. I also wrote about golf for a couple of months.",
+  textLinks: [{ label: "predict rain", href: "#research" }],
 };

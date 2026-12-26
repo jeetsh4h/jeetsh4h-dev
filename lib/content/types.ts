@@ -5,7 +5,9 @@ export interface AboutContent {
   name: string;
   role: string;
   location: string;
+  availability: string;
   bio: string;
+  textLinks?: LinkItem[];
 }
 
 export interface SeoContent {
@@ -27,16 +29,23 @@ export interface LinkItem {
   href: string;
 }
 
+/** Interactive figures live in `components/figures`, keyed by these names. */
+export type FigureName =
+  | "apostrophe"
+  | "cache"
+  | "context-menu"
+  | "spotlight"
+  | "forecast"
+  | "movynn"
+  | "registration";
+
 export interface ResearchItem {
   title: string;
   year: string;
   citationAuthors?: string;
-  kind: "preprint" | "thesis" | "presentation" | "interest";
-  status?: "preprint" | "completed" | "presented" | "in-progress";
+  kind: "preprint" | "thesis" | "presentation" | "paper";
   summary: string;
-  featured?: boolean;
-  contribution?: string;
-  result?: string;
+  figure?: FigureName;
   links?: LinkItem[];
 }
 
@@ -48,60 +57,22 @@ export interface EducationItem {
   details: string[];
 }
 
-export interface CourseworkItem {
-  code: string;
-  title: string;
-  artifact: string;
-  link: string;
-}
-
-export interface PriorEducationItem {
-  institution: string;
-  period: string;
-  degree: string;
-  details: string[];
-}
-
-export interface ExperienceTextLink {
-  label: string;
-  href: string;
-}
-
 export interface ExperienceItem {
   company: string;
   role: string;
   period: string;
-  category: "engineering" | "research" | "teaching-writing";
   description: string[];
-  compact?: boolean;
-  textLinks?: ExperienceTextLink[];
+  featured?: boolean;
+  figure?: FigureName;
+  textLinks?: LinkItem[];
 }
 
 export interface ProjectItem {
   title: string;
-  /** One-line value statement shown above the description on cards. */
   summary?: string;
   description: string;
-  status?: "public" | "private" | "pre-beta" | "research";
   stack?: string[];
-  highlights?: string[];
   links: LinkItem[];
-  confidentialityNote?: string;
   featured?: boolean;
+  figure?: FigureName;
 }
-
-export interface AwardItem {
-  title: string;
-  year: string;
-  result: string;
-  link?: LinkItem;
-}
-
-export interface LeadershipItem {
-  organization: string;
-  roles: string[];
-  period: string;
-  description?: string;
-}
-
-export type Skills = Record<string, string[]>;

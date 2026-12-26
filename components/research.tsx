@@ -1,20 +1,17 @@
+import { RESEARCH } from "@/lib/content/research";
+import type { ResearchItem } from "@/lib/content/types";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 
-import {
-  SectionHeading,
-  sectionMetaClassName,
-  sectionRowClassName,
-} from "./ui/section";
+import { sectionMetaClassName, sectionRowClassName } from "./ui/section";
+import { FIGURES } from "./figures";
 import { ABOUT } from "@/lib/content/about";
-import { buildResearchSection } from "@/lib/site-content";
-import type { ResearchEntryModel } from "@/lib/site-content";
 
-const KIND_LABELS: Record<ResearchEntryModel["kind"], string> = {
+const KIND_LABELS: Record<ResearchItem["kind"], string> = {
   preprint: "preprint",
   thesis: "thesis",
   presentation: "talk",
-  interest: "interest",
+  paper: "paper",
 };
 
 function Authors({ authors }: { authors: string }) {
@@ -28,7 +25,8 @@ function Authors({ authors }: { authors: string }) {
   ));
 }
 
-function ResearchEntry({ paper }: { paper: ResearchEntryModel }) {
+function ResearchEntry({ paper }: { paper: ResearchItem }) {
+  const Drawing = paper.figure && FIGURES[paper.figure];
   return (
     <li className={sectionRowClassName}>
       <div className="min-w-0 max-w-[72ch] space-y-2">
@@ -47,14 +45,14 @@ function ResearchEntry({ paper }: { paper: ResearchEntryModel }) {
         </p>
 
         {paper.links && paper.links.length > 0 && (
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-0.5 text-xs font-semibold">
+          <ul className="flex flex-wrap gap-x-5 text-xs font-semibold">
             {paper.links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-sm text-accent-readable underline decoration-accent-readable/30 underline-offset-4 transition-colors hover:decoration-accent-readable"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-sm sm:min-h-8 text-accent-readable underline decoration-accent-readable/30 underline-offset-4 transition-colors hover:decoration-accent-readable"
                 >
                   {link.label}
                   <IconArrowUpRight
@@ -66,6 +64,11 @@ function ResearchEntry({ paper }: { paper: ResearchEntryModel }) {
             ))}
           </ul>
         )}
+        {Drawing && (
+          <div className="max-w-[27.5rem] pt-5 min-[54rem]:max-w-none">
+            <Drawing />
+          </div>
+        )}
       </div>
       <p className={`${sectionMetaClassName} flex gap-3 lg:flex-col lg:gap-0`}>
         <span>{paper.year}</span>
@@ -76,23 +79,14 @@ function ResearchEntry({ paper }: { paper: ResearchEntryModel }) {
 }
 
 export default function Research() {
-  const research = buildResearchSection();
-
   return (
-    <>
-      <SectionHeading
-        id="research-heading"
-        command="research"
-      />
-
-      <ol className="space-y-9">
-        {research.entries.map((paper) => (
-          <ResearchEntry
-            key={`${paper.kind}-${paper.title}-${paper.year}`}
-            paper={paper}
-          />
-        ))}
-      </ol>
-    </>
+    <ol className="space-y-9">
+      {RESEARCH.map((paper) => (
+        <ResearchEntry
+          key={`${paper.kind}-${paper.title}-${paper.year}`}
+          paper={paper}
+        />
+      ))}
+    </ol>
   );
 }

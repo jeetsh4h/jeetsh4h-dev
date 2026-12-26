@@ -38,7 +38,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Software Engineer (Student organisation)",
     period: "Oct 2026 - Present",
     description: [
-      "I am working on a site for Santa’s Knights. They run free martial arts classes in New York City. You can find a class on it and sign up for one.",
+      "I am working on a site for Santa’s Knights. You will be able to find a free martial arts class in New York City on it and sign up for one.",
       "I have a test where 30 people go after the last 3 spots in a class at the same time. 3 get in, 27 go on the waitlist.",
     ],
     textLinks: [

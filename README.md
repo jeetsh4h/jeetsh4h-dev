@@ -39,7 +39,8 @@ either, or a mouse pointer in `scripts/draw-pointers.mjs`:
 pnpm art
 ```
 
-Commit the sheets it writes. A test fails when they are out of date.
+It also draws the browser tab and phone icons from the same cat. Commit the
+files it writes. A test fails when the sheets are out of date.
 
 ## CV Build
 

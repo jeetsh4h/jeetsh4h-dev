@@ -130,7 +130,7 @@ export default async function OpenGraphImage() {
         {ABOUT.name}
       </div>
       <div style={{ fontSize: 40, letterSpacing: -1, color: "#f5bde6" }}>
-        {`${ABOUT.role} in ${ABOUT.location}`}
+        {ABOUT.role}
       </div>
     </div>,
     {

@@ -3,7 +3,7 @@
 import { buttonVariants } from "./ui/button-variants";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import dark from "@/app/art/dark.png";
 import light from "@/app/art/light.png";
 
@@ -30,6 +30,8 @@ function ThemeToggleSkeleton() {
 function ThemeToggleBase() {
   const { setTheme, resolvedTheme, theme } = useTheme();
   const isDark = resolvedTheme === "dark";
+  /** Escape puts the names away until you come back. */
+  const [isQuiet, setQuiet] = useState(false);
 
   const toggleTheme = () => {
     setTheme(isDark ? "light" : "dark");
@@ -50,7 +52,15 @@ function ThemeToggleBase() {
   }, []);
 
   return (
-    <div className="flex [&:hover>:not(:hover)>span]:opacity-0">
+    <div
+      className="flex [&:hover>:not(:hover)>span]:opacity-0 data-quiet:[&>button>span]:hidden"
+      data-quiet={isQuiet || undefined}
+      onKeyDown={({ key }) => {
+        if (key === "Escape") setQuiet(true);
+      }}
+      onBlur={() => setQuiet(false)}
+      onPointerEnter={() => setQuiet(false)}
+    >
       <button
         type="button"
         className={buttonVariants({

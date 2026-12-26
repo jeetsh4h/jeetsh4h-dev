@@ -184,13 +184,15 @@ export default function LastStop({ children }: { children: ReactNode }) {
                     <span className="walker">
                       <Person name="jeet" />
                     </span>
-                    <span
-                      key={lately}
-                      className={`sitting ${prop === "jeet-headphones" ? "listening" : ""}`}
-                    >
-                      <Person name={prop} />
-                      <Sprite name="music" />
-                      <Sprite name="music" />
+                    <span className="sitting">
+                      <span
+                        key={lately}
+                        className={`doing ${prop === "jeet-headphones" ? "listening" : ""}`}
+                      >
+                        <Person name={prop} />
+                        <Sprite name="music" />
+                        <Sprite name="music" />
+                      </span>
                     </span>
                   </>
                 : <Person name={name} />}

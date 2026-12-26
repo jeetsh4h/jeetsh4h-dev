@@ -246,7 +246,14 @@ function useNap() {
       later(ASLEEP, BEDTIME + 900);
     };
     stir();
-    const signs = ["pointermove", "pointerdown", "keydown", "scroll"];
+    const signs = [
+      "pointermove",
+      "pointerdown",
+      "pointerup",
+      "click",
+      "keydown",
+      "scroll",
+    ];
     for (const sign of signs)
       window.addEventListener(sign, stir, { passive: true });
     const stop = () => {

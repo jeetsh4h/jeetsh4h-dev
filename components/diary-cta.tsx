@@ -23,17 +23,26 @@ export default function DiaryCta({ latestTitle }: { latestTitle?: string }) {
           <path
             className="diary-arrow"
             pathLength={1}
-            d="M49 53C73 77 34 93 31 76S63 56 90 62"
+            d="M48 54C50 68 20 66 18 84C16 104 46 108 48 95C50 83 30 83 34 97C38 113 74 109 102 93"
           />
           <path
             className="diary-arrow-head"
-            d="M80 54L90 62L78 68"
+            pathLength={1}
+            d="M90 92L102 93L96 104"
           />
         </g>
-        <path
-          className="stroke-secondary-readable"
-          d="M302 41C314 54 293 64 290 54C288 45 303 47 297 56C289 66 272 60 257 52M267 49L257 52L263 61"
-        />
+        <g className="stroke-secondary-readable">
+          <path
+            className="diary-arrow"
+            pathLength={1}
+            d="M312 43C316 58 337 64 334 82C331 102 304 104 304 91C304 80 322 82 318 94C313 108 286 106 264 92"
+          />
+          <path
+            className="diary-arrow-head"
+            pathLength={1}
+            d="M276 92L264 92L269 103"
+          />
+        </g>
       </svg>
 
       <Link
@@ -43,7 +52,7 @@ export default function DiaryCta({ latestTitle }: { latestTitle?: string }) {
         {latestTitle && (
           <span
             aria-hidden="true"
-            className="absolute left-3 top-8 block w-36 rotate-3 rounded-sm bg-paper px-3 pb-2.5 pt-4.5 font-hand text-[0.8125rem] font-semibold leading-tight text-paper-foreground transition-transform duration-300 ease-out group-hover:translate-y-2 group-hover:rotate-5 group-focus-visible:translate-y-2 motion-reduce:transition-none"
+            className="diary-page absolute left-3 top-8 block w-36 rotate-3 rounded-sm bg-paper px-3 pb-2.5 pt-4.5 font-hand text-[0.8125rem] font-semibold leading-tight text-paper-foreground transition-transform duration-300 ease-out group-hover:translate-y-2 group-hover:rotate-5 group-focus-visible:translate-y-2 motion-reduce:transition-none"
           >
             <span className="line-clamp-2">{latestTitle}</span>
           </span>

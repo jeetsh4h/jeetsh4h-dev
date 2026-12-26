@@ -23,7 +23,7 @@ export default function Cache() {
     <Figure
       ref={ref}
       label="What someone can read from the cache, and how long hiding it takes"
-      note="What you ask and what they read are from our tests. The bars run 20 times slower than the real thing."
+      note="What they read is from our test on Llama 3.2 1B. The times are from Llama 3.1 8B and the bars run 20 times slower."
       controls={
         <div className="motion-reduce:hidden">
           <FigureButton onClick={replay}>Again</FigureButton>

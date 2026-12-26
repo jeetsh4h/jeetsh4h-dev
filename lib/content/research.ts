@@ -48,13 +48,7 @@ export const RESEARCH: ResearchItem[] = [
       "Atharva Deshpande, Kaushik Gopalan, Jeet Shah, and Hrishikesh Simu",
     kind: "preprint",
     summary: "Our team (kaubega) won the core challenge at Weather4Cast 2024.",
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2412.00451" },
-      {
-        label: "Weather4Cast 2024 leaderboard",
-        href: "https://weather4cast.net/neurips2024/competitions/w4c24-cum1/?leaderboard=",
-      },
-    ],
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2412.00451" }],
   },
   {
     title:
@@ -82,8 +76,8 @@ export const RESEARCH: ResearchItem[] = [
       "I presented my work on INSAT-3D satellite data at the NCVPRIPG 2023 Student Research Symposium at IIT Jodhpur.",
     links: [
       {
-        label: "Official symposium program",
-        href: "https://events.iitj.ac.in/ncvpripg2023/srs.html",
+        label: "Symposium program",
+        href: "https://web.archive.org/web/20260518190046/https://events.iitj.ac.in/ncvpripg2023/srs.html",
       },
       {
         label: "Research repository",

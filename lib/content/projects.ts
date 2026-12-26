@@ -51,7 +51,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "Microsoft PowerToys",
     description:
-      "Find My Mouse puts a spotlight on your cursor. It was very good at telling me where my mouse had just been. I got the Windows compositor to move the spotlight instead and the median lag went from 59.1 to 10.5 ms on my two monitors.",
+      "Find My Mouse puts a spotlight on your cursor. It was very good at telling me where my mouse had just been. I got the Windows compositor to move the spotlight instead. With a second monitor plugged in, the median lag on my laptop screen went from 59.1 to 10.5 ms.",
     links: [
       {
         label: "Open PR #52951",
@@ -95,7 +95,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "Project Euler+",
     description:
-      "I solved 52 Project Euler problems in Python. For each one I wrote down how I went about it, what I changed to make it faster and how much time and space it took.",
+      "I kept a notebook of the Project Euler problems I solved in Python. For some of them I tried a few different ways and timed each one.",
     links: [
       { label: "Repository", href: "https://github.com/jeetsh4h/ProjectEuler" },
     ],

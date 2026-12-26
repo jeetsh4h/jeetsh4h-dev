@@ -78,7 +78,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Research Intern, Scientific Research and Training Division",
     period: "May 2023 - Aug 2023",
     description: [
-      "This is where I started predicting rain. I trained ConvLSTMs on images from INSAT-3D on a cluster with no internet access.",
+      "I trained ConvLSTMs to predict rain from INSAT-3D satellite images, on a cluster with no internet access.",
     ],
   },
   {

@@ -11,6 +11,7 @@ type Paint =
   | "blue"
   | "red"
   | "white"
+  | "curls"
   | `#${string}`;
 export type Paths = [Paint, string][];
 type Rect = [Paint | " ", number, number, number?, number?];
@@ -63,6 +64,7 @@ function person(
   return {
     body: draw([
       ...head.map(([p, x, y, w, h]): Rect => [p, x, y + drop, w, h]),
+      [S, 8, 12 + drop, 2],
       [shirt, 4, 13 + drop, 10, 6],
       [shirt, 5, 19 + drop, 8, hips - 19 - drop],
       [S, 4, 18 + drop, 2, 3],
@@ -178,19 +180,21 @@ export const CAT_SIT: Sprite = {
 const HAIR = "#191424",
   CURL = "#3d3459",
   SKIN = "#dba57b",
-  FRAMES = "#222a5c",
-  EYES = "#4a2a20",
+  FRAMES = "#3b4a94",
   JUMPER = "#f2a0bd",
-  JACKET = "#e6d7b9",
+  SLEEVES = "#e6d7b9",
+  JACKET = "#363f6e",
   BAG = "#7fc4b8",
   JEANS = "#444a70",
   TEETH = "#fbf6ee",
-  SHOES = "#c9b9a7";
+  SHOES = "#fbf6ee";
 /** The head on its own, so it can nod. */
 const myHead = (y: number): Rect[] => [
-  [HAIR, 6, y, 5],
-  [HAIR, 5, y + 1, 8],
-  [HAIR, 4, y + 2, 10, 5],
+  ["curls", 6, y, 5],
+  ["curls", 5, y + 1, 8],
+  ["curls", 4, y + 2, 10, 4],
+  [HAIR, 6, y + 1, 6],
+  [HAIR, 5, y + 2, 8, 5],
   [HAIR, 11, y + 7, 2, 2],
   [CURL, 6, y + 2, 2],
   [CURL, 10, y + 1, 2],
@@ -198,17 +202,18 @@ const myHead = (y: number): Rect[] => [
   [SKIN, 6, y + 5, 5, 5],
   [HAIR, 6, y + 4, 4],
   [HAIR, 6, y + 5],
-  [FRAMES, 5, y + 6, 7, 2],
+  [FRAMES, 5, y + 6, 7, 3],
   [SKIN, 6, y + 7, 2],
   [SKIN, 9, y + 7, 2],
-  [EYES, 7, y + 7],
-  [EYES, 10, y + 7],
+  [SKIN, 8, y + 8],
   [TEETH, 7, y + 9, 3],
 ];
 const me = (y: number): Rect[] => [
   [BAG, 2, y + 11, 3, 7],
   ...myHead(y),
-  [JACKET, 4, y + 11, 10, 7],
+  [SKIN, 7, y + 10, 3],
+  [SLEEVES, 4, y + 11, 10, 7],
+  [JACKET, 6, y + 11, 6, 7],
   [JUMPER, 7, y + 11, 4, 8],
   [SKIN, 4, y + 17, 2, 2],
   [SKIN, 12, y + 17, 2, 2],
@@ -500,17 +505,18 @@ export const FLOURISH = draw(
   21,
   3,
 );
+const PATCH = "#c98a54";
 export const DOG: Sprite = {
   body: draw([
     ["peach", 3, 20, 11, 5],
     ["peach", 9, 15, 6, 7],
     ["peach", 14, 18, 4, 3],
-    [S, 8, 16, 3, 6],
-    [S, 16, 17, 2, 2],
+    [PATCH, 8, 16, 3, 6],
+    [PATCH, 16, 17, 2, 2],
   ]),
   stand: draw([
     ["peach", 3, 25, 3, 3],
-    [S, 7, 25, 2, 3],
+    [PATCH, 7, 25, 2, 3],
     ["peach", 11, 25, 3, 3],
   ]),
   stride: [],
@@ -547,7 +553,7 @@ export const RAT = {
         { length: 10 },
         (_, i): Rect => [L, 19 + i, 8 + y - Math.ceil(i / 2), 1, i + 1],
       ),
-      ["#c98a54", 29, 2 + y, 2, 11],
+      [PATCH, 29, 2 + y, 2, 11],
       ["red", 23, 7 + y, 2, 2],
       ["red", 26, 5 + y, 2, 2],
       ["red", 26, 9 + y, 2, 2],

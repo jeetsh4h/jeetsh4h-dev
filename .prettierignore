@@ -6,8 +6,7 @@ coverage
 .vercel
 pnpm-lock.yaml
 public/cv.pdf
-public/resumes/*.pdf
-cv/resumes/.build.*/
+public/resume.pdf
 cv/*.aux
 cv/*.bbl
 cv/*.bcf

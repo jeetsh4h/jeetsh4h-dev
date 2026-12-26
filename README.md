@@ -29,7 +29,6 @@
 ```bash
 pnpm install --frozen-lockfile
 pnpm cv:build
-pnpm resumes:build
 pnpm dev
 ```
 
@@ -43,7 +42,8 @@ pnpm cv:check-deps
 pnpm cv:build
 ```
 
-The generated PDF is copied to `public/cv.pdf` for local preview.
+The generated PDFs are copied to `public/cv.pdf` and `public/resume.pdf` for
+local preview.
 
 On CachyOS/Arch with `fish` and `paru`, install the required TeX Live packages
 with:
@@ -58,31 +58,12 @@ The installer wraps:
 paru -S --needed texlive-bin texlive-binextra texlive-basic texlive-xetex texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended
 ```
 
-## Role-specific Resumes
+## Résumé
 
-Role-specific resume sources live in `cv/resumes/`.
-
-```bash
-pnpm resumes:build
-```
-
-This uses the CV’s TeX Live installation. The command discovers resume sources,
-rejects multiple pages or overflowing content, and publishes the PDFs to
-`public/resumes/`. Temporary TeX build files are removed automatically. Generated
-PDFs remain ignored, like `public/cv.pdf`, and both deploy workflows regenerate
-them from source. Build the CV and resumes before running `pnpm verify`.
-
-Edit `cv/resumes/resume-layout.tex` for shared content and styling. The
-`systemsresume` conditional selects PowerToys for systems and ISRO for software.
-Each wrapper (`software.tex` or `systems.tex`) declares its catalog metadata.
-
-```tex
-\resumemetadata{Role Title}{2026-12-25}{Relevant experience for this role.}
-```
-
-Keep each field on one line without TeX commands or nested braces. Update the
-dates of both wrappers when shared content changes. Review the PDFs after
-rebuilding.
+`cv/resume.tex` is the one public résumé. `pnpm cv:build` builds it with the CV,
+copies it to `public/resume.pdf` and fails if it runs over one page. Tailored
+versions belong with the application, not here. Defining `\projectsfirst` before
+`\input{resume.tex}` moves projects above experience.
 
 ## Merge PDFs
 
@@ -109,7 +90,7 @@ asks before replacing one.
 
 ## CI LaTeX Image
 
-Deploy workflows build `public/cv.pdf` and `public/resumes/*.pdf` with a slim GHCR image:
+Deploy workflows build `public/cv.pdf` and `public/resume.pdf` with a slim GHCR image:
 
 `ghcr.io/jeetsh4h/jeetsh4h-dev/latex-cv:latest`
 
@@ -140,9 +121,8 @@ site:
   years, and any revisit notes whenever profile content changes.
 - `cv/cv.tex`: keep experience, publication, and education dates in sync with
   the site content and LinkedIn. Update the explicit footer date after meaningful
-  CV changes; rebuilding alone must not claim a fresh content date.
-- `cv/resumes/*.tex`: update `\resumemetadata` dates after content edits and run
-  `pnpm resumes:build` to refresh the public downloads.
+  CV changes; rebuilding alone must not claim a fresh content date. The
+  sitemap reads it.
 - Ensure the footer copyright years and License copyright year is updated.
 
 ## Diary Entries

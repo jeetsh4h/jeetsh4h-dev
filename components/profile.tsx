@@ -1,4 +1,5 @@
-import ResumeLinks from "./resume-links";
+import { IconFileCv, IconFileText } from "@tabler/icons-react";
+import { buttonVariants } from "./ui/button-variants";
 import { ABOUT } from "@/lib/content/about";
 import { SOCIALS } from "@/lib/content/socials";
 import Bridge from "./bridge";
@@ -30,8 +31,20 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
             />
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 sm:gap-x-6">
-            <ResumeLinks />
-            {SOCIALS.map(({ href, label, icon: Icon }) => (
+            <a
+              href="/resume.pdf"
+              className={buttonVariants({
+                size: "lg",
+                className: "h-10 px-3 text-sm",
+              })}
+            >
+              <IconFileText aria-hidden="true" />
+              Résumé
+            </a>
+            {[
+              { href: "/cv.pdf", label: "CV", icon: IconFileCv },
+              ...SOCIALS,
+            ].map(({ href, label, icon: Icon }) => (
               <a
                 key={href}
                 href={href}

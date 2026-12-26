@@ -39,8 +39,8 @@ jobs:
         with:
           path: |
             public/cv.pdf
-            public/resumes/
-          key: ${{ runner.os }}-documents-${{ hashFiles('cv/**/*.tex', 'cv/**/*.bib', 'scripts/*cv*.sh', 'scripts/build-resumes.sh', '.github/docker/latex-cv/Dockerfile') }}
+            public/resume.pdf
+          key: ${{ runner.os }}-documents-${{ hashFiles('cv/**/*.tex', 'cv/**/*.bib', 'scripts/*cv*.sh', '.github/docker/latex-cv/Dockerfile') }}
 
       - name: Log in to GHCR
         if: steps.cache-pdf.outputs.cache-hit != 'true'
@@ -50,7 +50,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build CV and role-specific résumés
+      - name: Build CV and résumé
         if: steps.cache-pdf.outputs.cache-hit != 'true'
         run: |
           docker pull --quiet "$LATEX_IMAGE"
@@ -60,7 +60,7 @@ jobs:
             -v "${{ github.workspace }}:/workdir" \
             -w /workdir \
             "$LATEX_IMAGE" \
-            bash -c 'bash scripts/build-cv.sh && bash scripts/build-resumes.sh'
+            bash scripts/build-cv.sh
 
       - name: Cache Next.js Build
         uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5

@@ -17,8 +17,9 @@ rm -f \
   "$CV_DIR"/*.synctex.gz \
   "$CV_DIR"/*.toc \
   "$CV_DIR"/*.xdv \
-  "$CV_DIR"/cv.pdf
+  "$CV_DIR"/cv.pdf \
+  "$CV_DIR"/resume.pdf
 
 if [[ "${1:-}" == "--all" ]]; then
-  rm -f "$ROOT_DIR/public/cv.pdf"
+  rm -f "$ROOT_DIR/public/cv.pdf" "$ROOT_DIR/public/resume.pdf"
 fi

@@ -31,12 +31,12 @@ export default function PDFPage() {
           >
             ../home
           </Link>
-          <Link
-            href="/resumes"
+          <a
+            href="/resume.pdf"
             className="underline hover:text-secondary-readable"
           >
-            ./résumés
-          </Link>
+            ./résumé
+          </a>
         </div>
         <div className="flex items-center gap-3">
           <PdfLinks

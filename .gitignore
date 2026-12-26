@@ -42,6 +42,7 @@ next-env.d.ts
 
 # CV PDF gets generated locally with latexmk and in CI with Docker LaTeX
 public/cv.pdf
+public/resume.pdf
 cv/*.aux
 cv/*.bbl
 cv/*.bcf
@@ -55,9 +56,7 @@ cv/*.synctex.gz
 cv/*.toc
 cv/*.xdv
 cv/cv.pdf
-cv/resumes/build/
-cv/resumes/.build.*/
-public/resumes/*.pdf
+cv/resume.pdf
 
 # miscellaneous
 docs/*

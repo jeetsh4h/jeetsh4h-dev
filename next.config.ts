@@ -14,11 +14,21 @@ const nextConfig: NextConfig = {
             key: "Link",
             value: '<https://jeetsh4h.dev/cv.pdf>; rel="canonical"',
           },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="Jeet_Shah_CV.pdf"',
+          },
         ],
       },
       {
-        source: "/resumes/:role.pdf",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+        source: "/resume.pdf",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="Jeet_Shah_Resume.pdf"',
+          },
+        ],
       },
     ];
   },

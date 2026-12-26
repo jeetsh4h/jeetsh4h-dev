@@ -162,12 +162,13 @@
 }
 
 @layer components {
-  /* Drawn here so the $ stays out of search snippets and screen readers. */
+  /*
+   * Drawn here so the $ stays out of search snippets and screen readers. The
+   * gap is a typed space, not a margin, so the title stays on the character grid.
+   */
   .section-heading::before {
-    content: "$";
-    content: "$" / "";
-    margin-right: 0.625rem;
-    font-weight: 400;
+    content: "$ ";
+    content: "$ " / "";
     color: var(--primary-readable);
   }
 

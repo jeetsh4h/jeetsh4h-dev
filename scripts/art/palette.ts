@@ -80,6 +80,8 @@ export function paletteOf(
     far: mix(primary, 16, background),
     mid: mix(primary, 30, background),
     rope,
+    // Darker than the face, or they look bald.
+    hair: name === "light" ? "#5a1fb0" : rope,
     shade: mix(primary, 68, background),
     main: primary,
     lamp: theme.lit,

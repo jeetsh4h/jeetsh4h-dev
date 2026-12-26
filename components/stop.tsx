@@ -15,7 +15,7 @@ import Sprite, { Person, vars } from "./sprite";
 /** Where everyone sits, which door they use, and how far up they sit to look
     out of the window. Drawn oldest first, so Jeet is always aboard. */
 const SEATS = {
-  jeet: { x: 167, door: 4, lift: 0 },
+  jeet: { x: 167, door: 4, lift: -1 },
   mat: { x: 43, door: 1, lift: 0 },
   cane: { x: 21, door: 1, lift: 0 },
   gi: { x: -1, door: 0, lift: 4 },

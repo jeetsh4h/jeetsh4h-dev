@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded border text-xs font-medium transition-colors [&_svg]:size-4 focus-visible:z-20",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded border text-sm font-medium transition-colors [&_svg]:size-4 focus-visible:z-20",
   {
     variants: {
       variant: {

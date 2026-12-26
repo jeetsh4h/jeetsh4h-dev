@@ -74,7 +74,7 @@ export default function Cache() {
       >
         {RUNS.map(({ kind, label, time }) => (
           <div key={kind}>
-            <p className="mb-1.5 flex items-baseline justify-between text-[0.8125rem]">
+            <p className="mb-1.5 flex items-baseline justify-between text-sm">
               {label}
               <span
                 className="figure-cache-time text-base font-bold text-primary-readable"

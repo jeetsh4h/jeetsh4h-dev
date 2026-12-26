@@ -30,10 +30,10 @@ export default function DiaryPreview({
         {formatter.format(dateStringToUtcDate(entry.publishedAt))}
       </time>
       <div className="space-y-2">
-        <p className="font-bold text-primary-readable underline decoration-primary-readable/30 underline-offset-4 group-hover:decoration-primary-readable sm:text-lg">
+        <p className="text-lg font-bold text-accent-readable underline decoration-accent-readable/40 underline-offset-4 group-hover:decoration-accent-readable">
           {entry.title}
         </p>
-        <p className="max-w-[72ch] text-sm leading-relaxed text-subtext">
+        <p className="max-w-[72ch] leading-relaxed text-subtext">
           <Text>{entry.description}</Text>
         </p>
       </div>

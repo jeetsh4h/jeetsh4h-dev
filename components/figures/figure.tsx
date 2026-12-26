@@ -26,7 +26,7 @@ export function Figure({
       <div className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4">
         <p
           aria-live="polite"
-          className="flex-1 basis-40 text-balance text-xs leading-relaxed text-subtext"
+          className="flex-1 basis-40 text-balance text-sm leading-relaxed text-subtext"
         >
           {note}
         </p>
@@ -52,7 +52,7 @@ export function FigureButton({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className="group/button min-h-11 cursor-pointer px-2 text-[0.8125rem] text-foreground aria-pressed:text-primary-readable"
+      className="group/button min-h-11 cursor-pointer px-2 text-sm text-foreground aria-pressed:text-primary-readable"
     >
       <span
         className={cn(

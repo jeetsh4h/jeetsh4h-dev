@@ -12,7 +12,7 @@ import {
 function JobText({ job }: { job: ExperienceItem }) {
   if (job.description.length === 0) return null;
   return (
-    <div className="mt-3 max-w-[72ch] space-y-3 text-sm leading-relaxed md:text-[0.9375rem] md:leading-relaxed">
+    <div className="mt-3 max-w-[72ch] space-y-3 leading-relaxed">
       {job.description.map((item) => (
         <p key={item}>
           <LinkedText
@@ -57,7 +57,7 @@ export default function Experience() {
                 className={sectionRowClassName}
               >
                 <div>
-                  <h3 className="font-bold leading-snug text-primary-readable">
+                  <h3 className="text-lg font-bold leading-snug">
                     {job.company}
                   </h3>
                   <p className="text-balance text-sm text-subtext">

@@ -63,12 +63,12 @@
 .boards {
   display: flex;
   align-items: end;
-  gap: 1rem;
+  gap: 0.75rem;
   padding-bottom: 0;
 }
 .boards .big {
   padding-bottom: 0.3rem;
-  font-size: min(12vw, clamp(1.75rem, 8.6vw, min(1.4rem + 3.2vw, 3.75rem)));
+  font-size: min(12vw, clamp(1.6rem, 8vw, min(1.4rem + 3.2vw, 3.75rem)));
 }
 .platform {
   position: relative;
@@ -88,10 +88,28 @@
 }
 .platform .yard {
   --from: min(-100cqw, -186 * var(--px));
-  left: max(
-    calc(-1 * var(--car) * var(--px)),
-    100% - (186 + var(--beside, 22)) * var(--px)
-  );
+  left: calc(100% - (186 + var(--beside, 22)) * var(--px));
+}
+/* There is only room for the front carriage, with me in it and the two who
+   leave me my seat. Whatever happened in their carriage happens in this one. */
+@media (width < 48rem) {
+  .platform .yard {
+    --shift: calc(124 - var(--car));
+  }
+  .platform .train {
+    clip-path: inset(-14rem calc(-1 * var(--px)) 0 calc(124 * var(--px)));
+  }
+  .platform .who:not([data-front]) {
+    display: none;
+  }
+  .platform .who[data-front="me"] {
+    --shift: 0;
+  }
+}
+@media (width < 40rem) {
+  .stop {
+    --beside: 16;
+  }
 }
 @media (min-width: 80rem) {
   .stop {
@@ -199,7 +217,10 @@
     slide 200ms calc(var(--leave, 2980ms) - 300ms) steps(4) reverse forwards;
 }
 .boards .front {
-  --x: var(--start);
+  --x: calc(var(--start) + var(--shift, 0));
+}
+.inside {
+  --x: calc(var(--seat) + var(--shift, 0));
 }
 .boards:is([data-state="done"], [data-state="gone"]) .front {
   visibility: hidden;
@@ -265,7 +286,7 @@
 }
 @keyframes board {
   to {
-    transform: translateX(calc(var(--door) * var(--px)));
+    transform: translateX(calc((var(--door) + var(--shift, 0)) * var(--px)));
   }
 }
 @keyframes step-up {
@@ -280,13 +301,13 @@
 }
 @keyframes seat {
   from {
-    transform: translateX(calc(var(--door) * var(--px)));
+    transform: translateX(calc((var(--door) + var(--shift, 0)) * var(--px)));
   }
 }
 @keyframes unseat {
   to {
     transform: translate(
-      calc(var(--door) * var(--px)),
+      calc((var(--door) + var(--shift, 0)) * var(--px)),
       calc(var(--y) * -1 * var(--px))
     );
   }
@@ -298,11 +319,14 @@
 }
 @keyframes alight {
   from {
-    transform: translate(calc(var(--door) * var(--px)), calc(-4 * var(--px)));
+    transform: translate(
+      calc((var(--door) + var(--shift, 0)) * var(--px)),
+      calc(-4 * var(--px))
+    );
     animation-timing-function: steps(4);
   }
   10% {
-    transform: translate(calc(var(--door) * var(--px)), 0);
+    transform: translate(calc((var(--door) + var(--shift, 0)) * var(--px)), 0);
     animation-timing-function: steps(
       max(1, var(--x) - var(--door), var(--door) - var(--x))
     );
@@ -401,7 +425,7 @@
   translate: -50% 0;
   text-align: center;
   white-space: nowrap;
-  font-size: min(0.8125rem, 16px);
+  font-size: min(0.875rem, 16px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -485,7 +509,7 @@ button.who {
   text-align: left;
   text-wrap: balance;
   line-height: 1.25;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   pointer-events: none;
 }
 .note svg {
@@ -515,7 +539,7 @@ button.who {
 }
 @media (min-width: 40rem) {
   .note {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 }
 

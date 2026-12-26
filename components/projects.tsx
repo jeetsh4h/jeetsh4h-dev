@@ -1,13 +1,33 @@
+import { Fragment } from "react";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { PROJECTS } from "@/lib/content/projects";
 import type { ProjectItem } from "@/lib/content/types";
+import { cn } from "@/lib/utils";
 import Text from "./text";
 import { EntryTitle, FeaturedEntry } from "./ui/entry";
 import { SectionDisclosure, sectionRowClassName } from "./ui/section";
 
+/** Under the title, where a job has its role. */
+function Stack({ stack }: { stack: string[] }) {
+  return (
+    <p className="mt-1 text-sm text-subtext">
+      <span className="sr-only">Made with </span>
+      {stack.map((tool, i) => (
+        <Fragment key={tool}>
+          {i > 0 && " "}
+          <span className="whitespace-nowrap">
+            {tool}
+            {i < stack.length - 1 && <span aria-hidden="true"> ·</span>}
+          </span>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 function ProjectText({ project }: { project: ProjectItem }) {
   return (
-    <div className="max-w-[72ch] space-y-3 text-sm leading-relaxed md:text-[0.9375rem] md:leading-relaxed">
+    <div className="max-w-[72ch] space-y-3 leading-relaxed">
       {project.summary && (
         <p>
           <Text>{project.summary}</Text>
@@ -51,6 +71,7 @@ export default function Projects() {
             figure={project.figure}
           >
             <EntryTitle>{project.title}</EntryTitle>
+            <Stack stack={project.stack} />
             <div className="mt-3">
               <ProjectText project={project} />
             </div>
@@ -66,11 +87,14 @@ export default function Projects() {
             {others.map((project) => (
               <li
                 key={project.title}
-                className={sectionRowClassName}
+                className={cn(sectionRowClassName, "gap-y-2.5")}
               >
-                <h3 className="font-bold leading-snug text-primary-readable">
-                  {project.title}
-                </h3>
+                <div>
+                  <h3 className="text-lg font-bold leading-snug">
+                    {project.title}
+                  </h3>
+                  <Stack stack={project.stack} />
+                </div>
                 <ProjectText project={project} />
               </li>
             ))}

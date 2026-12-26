@@ -12,7 +12,7 @@ function WindowBar({
   onClose?: () => void;
 }) {
   return (
-    <div className="flex h-9 items-center justify-between border-b border-border pl-3 text-xs text-subtext">
+    <div className="flex h-9 items-center justify-between border-b border-border pl-3 text-sm text-subtext">
       {title}
       {onClose && (
         <button
@@ -71,7 +71,7 @@ export default function ContextMenu() {
         </div>
         <div
           inert={isOpen}
-          className="figure-menu absolute left-[max(0px,min(7.5rem,100%-13rem))] top-21 w-52 max-w-full rounded border border-border bg-background py-1 text-[0.8125rem] shadow-lg"
+          className="figure-menu absolute left-[max(0px,min(7.5rem,100%-13rem))] top-21 w-52 max-w-full rounded border border-border bg-background py-1 text-sm shadow-lg"
         >
           <p className="px-3 py-1.5 text-muted-foreground">Open in New Tab</p>
           <button

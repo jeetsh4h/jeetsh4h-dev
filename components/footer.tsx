@@ -8,7 +8,7 @@ export default function Footer({ className }: { className?: string }) {
   return (
     <footer
       className={cn(
-        "relative pt-8 pb-8 border-t border-border text-center text-xs text-muted-foreground font-mono",
+        "relative pt-8 pb-8 border-t border-border text-center text-sm text-muted-foreground font-mono",
         className,
       )}
     >
@@ -21,7 +21,7 @@ export default function Footer({ className }: { className?: string }) {
           href="https://github.com/jeetsh4h/jeetsh4h-dev"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-primary decoration-primary/40 hover:decoration-primary transition-colors"
+          className="text-accent-readable underline decoration-accent-readable/40 underline-offset-4 hover:decoration-accent-readable"
         >
           Source Code
         </Link>

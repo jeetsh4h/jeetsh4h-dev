@@ -148,7 +148,7 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
           <h1 className="text-[min(1.875rem,10vw)] font-bold tracking-normal text-primary md:text-5xl">
             {entry.title}
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-2xl leading-relaxed text-muted-foreground">
             <Text>{entry.description}</Text>
           </p>
           {entry.tags.length > 0 && (
@@ -156,7 +156,6 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
               {entry.tags.map((tag) => (
                 <Badge
                   key={tag}
-                  size="xs"
                   className="text-muted-foreground"
                 >
                   {tag}

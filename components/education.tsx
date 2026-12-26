@@ -26,7 +26,7 @@ function DetailList({ details }: { details: string[] }) {
   }
 
   return (
-    <ul className="mt-3 max-w-[72ch] list-outside list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-foreground marker:text-muted-foreground">
+    <ul className="mt-3 max-w-[72ch] list-outside list-disc space-y-1.5 pl-4 leading-relaxed text-foreground marker:text-muted-foreground">
       {details.map((detail) => (
         <li key={detail}>
           <Text>{detail}</Text>
@@ -45,13 +45,13 @@ export default function Education() {
           className={sectionRowClassName}
         >
           <div className="min-w-0">
-            <h3 className="text-base font-bold leading-snug text-primary-readable sm:text-lg">
+            <h3 className="text-lg font-bold leading-snug">
               {edu.institution}
             </h3>
-            <p className="text-sm leading-6 text-foreground">
+            <p className="text-foreground">
               <DegreeName degree={edu.degree} />
             </p>
-            <p className="text-xs leading-6 text-muted-foreground">
+            <p className="text-sm leading-6 text-muted-foreground">
               {edu.location}
             </p>
             <DetailList details={edu.details} />

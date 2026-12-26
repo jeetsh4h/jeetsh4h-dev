@@ -21,7 +21,7 @@ export function FeaturedEntry({
 
 export function EntryTitle({ children }: { children: ReactNode }) {
   return (
-    <h3 className="text-2xl font-bold leading-snug tracking-tight text-primary-readable">
+    <h3 className="text-2xl font-bold leading-snug tracking-tight">
       {children}
     </h3>
   );

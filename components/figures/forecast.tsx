@@ -156,7 +156,7 @@ export default function Forecast() {
                 </div>
               ))}
             </dl>
-            <p className="text-xl font-bold text-primary-readable">
+            <p className="whitespace-nowrap text-lg font-bold text-primary-readable">
               {lower}
               <span className="block text-sm font-normal text-subtext">
                 than optical flow

@@ -139,11 +139,15 @@ function useTrain() {
       giveUp();
       setState("done");
     });
-    if (!prefersReducedMotion()) {
+    let settle: number | undefined;
+    if (prefersReducedMotion())
+      settle = requestAnimationFrame(() => setState("done"));
+    else {
       watch();
       window.addEventListener("resize", watch);
     }
     return () => {
+      if (settle) cancelAnimationFrame(settle);
       forget();
       giveUp();
     };

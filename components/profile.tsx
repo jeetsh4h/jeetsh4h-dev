@@ -24,7 +24,7 @@ export default function Profile() {
         id="main-content"
         className="relative z-10 lg:max-w-[min(38rem,calc(50%+3.5rem))] lg:pt-8"
       >
-        <h1 className="text-[min(12vw,3.5rem,(100vw-7.5rem)/5)] font-extrabold leading-none tracking-[-0.07em] text-primary max-[16rem]:text-[12vw] sm:text-7xl lg:text-[6.25rem]">
+        <h1 className="text-[min(12vw,3.5rem,(100vw-7.5rem)/5)] font-extrabold leading-none tracking-[-0.07em] [word-spacing:-0.2em] text-primary max-[16rem]:text-[12vw] sm:text-7xl lg:text-[6.25rem]">
           {ABOUT.name}
         </h1>
         <p className="mt-3 text-[clamp(1rem,4.6vw,1.5rem)] font-semibold text-secondary-readable lg:mt-6">

@@ -355,19 +355,12 @@ export const CAST = {
   ]),
   cat,
 };
-export type Who = keyof typeof CAST;
-export const LIFT: Partial<Record<Who, number>> = {
-  gi: 4,
-  laptop: 3,
-  cat: 8,
-};
-export const CAR = 62,
+const CAR = 62,
   CARS = 3,
   TRAIN = 186,
   TALL = 34;
 const shell: Rect[] = [],
   inside: Rect[] = [];
-export const DOORWAYS: number[] = [];
 for (let c = 0; c < CARS; c++) {
   const o = c * CAR;
   shell.push(
@@ -386,7 +379,6 @@ for (let c = 0; c < CARS; c++) {
   for (const x of [2, 24, 46])
     shell.push([" ", o + x, 6, 12, 13], [R, o + x, 19, 12]);
   for (const x of [15, 37]) {
-    DOORWAYS.push(o + x);
     shell.push([P, o + x - 1, 4, 10, 26], [" ", o + x, 5, 8, 25]);
   }
 }

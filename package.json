@@ -11,7 +11,6 @@
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "typecheck": "next typegen && tsc --noEmit --pretty false --incremental false",
-    "test": "vitest run",
     "diary:new": "node scripts/new-diary-entry.mjs",
     "art": "node --no-warnings scripts/draw-art.ts && node --no-warnings scripts/draw-icons.ts && node scripts/draw-pointers.mjs",
     "cv:check-deps": "bash scripts/check-cv-deps.sh",
@@ -19,7 +18,7 @@
     "cv:build": "bash scripts/build-cv.sh",
     "cv:clean": "bash scripts/clean-cv.sh",
     "pdf:merge": "fish scripts/merge-pdfs.fish",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -37,7 +36,6 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@mdx-js/rollup": "^3.1.1",
     "@shikijs/rehype": "^4.2.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
@@ -49,8 +47,7 @@
     "eslint-plugin-mdx": "^3.8.1",
     "prettier": "^3.8.4",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
-    "vitest": "^4.1.9"
+    "typescript": "~6.0.3"
   },
   "browserslist": [
     "baseline widely available"

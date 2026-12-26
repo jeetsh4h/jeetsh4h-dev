@@ -7,7 +7,7 @@ import {
 
 export const dynamic = "force-static";
 
-export function escapeXml(value: string) {
+function escapeXml(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -25,7 +25,7 @@ type RssEntry = Pick<
   "title" | "description" | "slug" | "publishedAt" | "updatedAt"
 >;
 
-export function buildRssXml(entries: readonly RssEntry[]) {
+function buildRssXml(entries: readonly RssEntry[]) {
   const lastUpdatedAt = entries
     .map((entry) => entry.updatedAt)
     .sort()

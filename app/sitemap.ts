@@ -22,7 +22,7 @@ async function getCvLastModified() {
   return new Date(`${date} UTC`);
 }
 
-export function buildSitemapEntries({
+function buildSitemapEntries({
   diaryEntries,
   cvLastModified,
 }: {

@@ -1,8 +1,7 @@
 import * as React from "react";
 
 import { IconChevronRight } from "@tabler/icons-react";
-import { Stop } from "../stop";
-import type { Who } from "../cast";
+import { Stop, type Who } from "../stop";
 
 /**
  * Two-column row used by every homepage section: a narrow meta gutter

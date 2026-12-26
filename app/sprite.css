@@ -1,0 +1,16 @@
+/* Every drawing is cut from one sheet, which scripts/draw-art.ts paints for
+   each theme. --px is the size of one of its pixels. */
+.sprite {
+  position: absolute;
+  left: calc(var(--dx, 0) * var(--px));
+  top: calc(var(--dy, 0) * var(--px));
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  background: url("./art/dark.png") calc(-1 * var(--left) * var(--px))
+    calc(-1 * var(--top) * var(--px)) / calc(540 * var(--px)) auto no-repeat;
+  image-rendering: pixelated;
+  print-color-adjust: exact;
+}
+.light .sprite {
+  background-image: url("./art/light.png");
+}

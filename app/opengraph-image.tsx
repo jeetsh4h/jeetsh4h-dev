@@ -17,7 +17,7 @@ import {
   TOWERS_IN_FRONT,
   type Paint,
   type Tone,
-} from "@/components/bridge-drawing";
+} from "@/scripts/art/bridge";
 import { ABOUT } from "@/lib/content/about";
 
 export const alt =

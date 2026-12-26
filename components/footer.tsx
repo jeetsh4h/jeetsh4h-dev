@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import Sprite from "./sprite";
 
 export default function Footer({ className }: { className?: string }) {
   const currentYear = new Date().getFullYear();
@@ -11,6 +12,9 @@ export default function Footer({ className }: { className?: string }) {
         className,
       )}
     >
+      <div className="footer-cat">
+        <Sprite name="cat" />
+      </div>
       <p>
         © {currentYear} Jeet Chetan Shah.{" "}
         <Link

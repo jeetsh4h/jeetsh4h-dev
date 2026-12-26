@@ -15,7 +15,7 @@ function Stack({ stack }: { stack: string[] }) {
       {stack.map((tool, i) => (
         <Fragment key={tool}>
           {i > 0 && " "}
-          <span className="whitespace-nowrap">
+          <span className="min-[18rem]:whitespace-nowrap">
             {tool}
             {i < stack.length - 1 && <span aria-hidden="true"> ·</span>}
           </span>

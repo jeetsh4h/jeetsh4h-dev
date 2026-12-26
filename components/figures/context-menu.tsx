@@ -12,7 +12,7 @@ function WindowBar({
   onClose?: () => void;
 }) {
   return (
-    <div className="flex h-9 items-center justify-between border-b border-border pl-3 text-sm text-subtext">
+    <div className="flex h-9 items-center justify-between border-b border-border pl-4 text-sm text-subtext">
       {title}
       {onClose && (
         <button

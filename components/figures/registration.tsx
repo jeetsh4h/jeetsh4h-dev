@@ -78,7 +78,7 @@ export default function Registration() {
     >
       <p className="mb-3 text-balance text-sm">
         Park Practice
-        <span className="block text-xs text-subtext">
+        <span className="block text-sm text-subtext">
           Tai chi in Riverside Park, the class from the test
         </span>
       </p>

@@ -31,7 +31,7 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
   return (
     <li className={sectionRowClassName}>
       <div className="min-w-0 max-w-[72ch] space-y-2">
-        <h3 className="text-[0.9375rem] font-bold leading-snug text-primary-readable">
+        <h3 className="text-lg font-bold leading-snug">
           <Text>{paper.title}</Text>
         </h3>
 
@@ -41,12 +41,12 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
           </p>
         )}
 
-        <p className="text-sm leading-relaxed text-foreground">
+        <p className="leading-relaxed text-foreground">
           <Text>{paper.summary}</Text>
         </p>
 
         {paper.links && paper.links.length > 0 && (
-          <ul className="flex flex-wrap gap-x-5 text-xs font-semibold">
+          <ul className="flex flex-wrap gap-x-5 text-sm font-semibold">
             {paper.links.map((link) => (
               <li key={link.href}>
                 <Link

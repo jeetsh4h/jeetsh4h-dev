@@ -27,20 +27,20 @@ export default function Profile() {
         <h1 className="text-[min(12vw,3.5rem,(100vw-7.5rem)/5)] font-extrabold leading-none tracking-[-0.07em] text-primary max-[16rem]:text-[12vw] sm:text-7xl lg:text-[6.25rem]">
           {ABOUT.name}
         </h1>
-        <p className="mt-3 text-[clamp(1rem,4.6vw,1.375rem)] font-semibold text-secondary-readable lg:mt-6">
+        <p className="mt-3 text-[clamp(1rem,4.6vw,1.5rem)] font-semibold text-secondary-readable lg:mt-6">
           {ABOUT.role}
         </p>
-        <p className="mt-2 max-w-[52ch] text-sm leading-relaxed sm:text-base sm:leading-relaxed">
+        <p className="mt-2 max-w-[52ch] leading-relaxed">
           <Text>{ABOUT.availability}</Text>
         </p>
-        <p className="mt-3 text-sm leading-relaxed sm:text-base sm:leading-relaxed">
+        <p className="mt-3 leading-relaxed">
           <LinkedText
             text={ABOUT.bio}
             links={ABOUT.textLinks}
           />
         </p>
         <div>
-          <div className="mt-4 flex flex-wrap items-center gap-x-2 min-[24rem]:gap-x-4 lg:gap-x-6">
+          <div className="mt-4 flex flex-wrap items-center gap-x-1 min-[24rem]:gap-x-3 sm:gap-x-4 lg:gap-x-6">
             <a
               href="/resume.pdf"
               className={cn(
@@ -58,7 +58,7 @@ export default function Profile() {
               <a
                 key={href}
                 href={href}
-                className="bracketed inline-flex min-h-11 min-w-6 items-center justify-center gap-1.5 text-[0.8125rem] text-primary-readable underline-offset-4 hover:underline sm:text-sm"
+                className="bracketed inline-flex min-h-11 min-w-6 items-center justify-center gap-1.5 text-sm text-accent-readable underline-offset-4 hover:underline"
               >
                 <Icon
                   className="hidden size-5 sm:block"

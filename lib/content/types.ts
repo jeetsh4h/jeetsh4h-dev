@@ -72,7 +72,7 @@ export interface ProjectItem {
   title: string;
   summary?: string;
   description: string;
-  stack?: string[];
+  stack: string[];
   links: LinkItem[];
   featured?: boolean;
   figure?: FigureName;

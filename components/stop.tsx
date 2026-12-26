@@ -200,9 +200,12 @@ function Bell({ call, to }: { call: () => void; to: string }) {
 
 function Train({
   riders,
+  front,
   styleFor,
 }: {
   riders: Who[];
+  /** Who sits with me on a phone, where there is only one carriage. */
+  front?: Who[];
   /** Timing for the ones who get on or off here. */
   styleFor: (who: Who, i: number) => CSSProperties | undefined;
 }) {
@@ -218,9 +221,12 @@ function Train({
           <div
             key={who}
             className={`who inside ${timing ? "new walks" : ""}`}
+            data-front={
+              who === "jeet" ? "me" : front?.includes(who) || undefined
+            }
             style={{
               ...vars({
-                "--x": SEATS[who].x,
+                "--seat": SEATS[who].x,
                 "--y": 4 + SEATS[who].lift,
                 // All of the cat fits in a window.
                 "--tuck": who === "cat" ? 0 : 3,
@@ -261,6 +267,9 @@ export function Stop({
   boarding: Who[];
 }) {
   const { call, stop } = useTrain();
+  const group: Who[] = boarding.length ? boarding : ["laptop", "senior", "cat"];
+  // The first one would be in my seat.
+  const front = group.slice(1);
   const riders =
     boarding.length ?
       [...boarding, ...ORDER.slice(0, ORDER.indexOf(boarding[0]))]
@@ -282,9 +291,8 @@ export function Stop({
     <div
       {...stop}
       className={`stop boards ${boarding.length ? "" : "passes"}`}
-      // On a phone, the carriage they get into is the one you see.
       style={vars({
-        "--car": Math.floor(SEATS[riders[0]].x / CARRIAGE) * CARRIAGE,
+        "--car": Math.floor(SEATS[group[0]].x / CARRIAGE) * CARRIAGE,
       })}
     >
       {children}
@@ -292,6 +300,7 @@ export function Stop({
         <div className="yard">
           <Train
             riders={riders}
+            front={front}
             styleFor={(who, i) =>
               i < boarding.length ? timing(i, who) : undefined
             }
@@ -300,6 +309,7 @@ export function Stop({
             <div
               key={who}
               className="who front walks"
+              data-front={front.includes(who) || undefined}
               aria-hidden="true"
               style={timing(i, who)}
             >

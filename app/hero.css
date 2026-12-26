@@ -1,3 +1,6 @@
+.light .bridge {
+  --rain: #7ba3f0;
+}
 /* The header drawing. --focus is the pixel kept in the middle, so narrow
    screens crop to the two bridges. */
 .bridge {

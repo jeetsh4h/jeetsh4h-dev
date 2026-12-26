@@ -11,6 +11,8 @@ import { hurry, prefersReducedMotion } from "./motion";
 import Note from "./note";
 import Sprite, { Person, vars, type SpriteName } from "./sprite";
 import { Bell, EARLY, SEATS, Train, doorOf, useTrain, type Who } from "./stop";
+import { IconFileText } from "@tabler/icons-react";
+import { buttonVariants } from "./ui/button-variants";
 import { SOCIALS } from "@/lib/content/socials";
 
 /** Where everyone ends up. Left to right is the order of the doors, so nobody
@@ -249,9 +251,7 @@ export default function LastStop({ children }: { children: ReactNode }) {
         />
       </div>
       <p className="flex flex-wrap items-center gap-x-4 text-lg sm:gap-x-6">
-        <span className="font-bold text-primary-readable max-sm:basis-full">
-          Come say hi!
-        </span>
+        <span className="font-bold max-sm:basis-full">Come say hi!</span>
         {SOCIALS.map(({ href, label }) => (
           <a
             key={href}
@@ -261,6 +261,15 @@ export default function LastStop({ children }: { children: ReactNode }) {
             {label}
           </a>
         ))}
+        <span className="max-sm:basis-full max-sm:pt-2">
+          <a
+            href="/resume.pdf"
+            className={buttonVariants({ size: "lg", className: "h-10 px-3" })}
+          >
+            <IconFileText aria-hidden="true" />
+            Résumé
+          </a>
+        </span>
       </p>
     </>
   );

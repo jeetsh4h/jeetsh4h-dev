@@ -119,7 +119,7 @@ export default function Forecast() {
               step={step}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 text-[0.8125rem]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm">
             <p>my model</p>
             <div className="-mr-2 flex">
               <FigureButton
@@ -158,7 +158,7 @@ export default function Forecast() {
             </dl>
             <p className="text-xl font-bold text-primary-readable">
               {lower}
-              <span className="block text-xs font-normal text-subtext">
+              <span className="block text-sm font-normal text-subtext">
                 than optical flow
               </span>
             </p>
@@ -201,7 +201,7 @@ export default function Forecast() {
           </div>
         </div>
       </div>
-      <label className="mt-2 flex min-h-11 items-center gap-4 text-xs">
+      <label className="mt-2 flex min-h-11 items-center gap-4 text-sm">
         <span className="sr-only">Hours ahead</span>
         <input
           type="range"
@@ -218,7 +218,7 @@ export default function Forecast() {
           className="figure-range min-w-0 flex-1"
         />
       </label>
-      <p className="-mt-1 text-center text-xs">{ahead}</p>
+      <p className="-mt-1 text-center text-sm">{ahead}</p>
     </Figure>
   );
 }

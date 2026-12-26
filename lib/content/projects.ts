@@ -22,7 +22,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Nilakan is a programming language for people who have never programmed before. I co-designed it with Prof. Aamod Sane and Prajas Naik.",
     description:
-      "I wrote both the interpreter and the editor and somehow got them to disagree over an apostrophe. The interpreter read c.next' as the next value of c.next. The editor thought I had started a string and coloured the next line too. I have since convinced it otherwise.",
+      "I am in charge of the interpreter and the editor. I use coding agents (Codex and Claude Code) for a lot of it, and somehow the two still ended up disagreeing over an apostrophe. The interpreter read c.next' as the next value of c.next. The editor thought I had started a string and coloured the next line too. I have since convinced it otherwise.",
     links: [
       {
         label: "Try and break it!",

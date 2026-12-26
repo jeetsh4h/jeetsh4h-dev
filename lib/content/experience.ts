@@ -38,7 +38,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Software Engineer (Student organisation)",
     period: "Oct 2026 - Present",
     description: [
-      "I am building a registration system for Santa’s Knights. They run free martial arts classes in New York City.",
+      "I am working on a site for Santa’s Knights. They run free martial arts classes in New York City. You can find a class on it and sign up for one.",
       "I have a test where 30 people go after the last 3 spots in a class at the same time. 3 get in, 27 go on the waitlist.",
     ],
     textLinks: [
@@ -63,6 +63,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     description: [
       "I held office hours, graded coursework and led discussions for a class of about 180 students.",
     ],
+    featured: true,
   },
   {
     company: "Centre for Interdisciplinary AI, FLAME University",
@@ -80,6 +81,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     description: [
       "I trained ConvLSTMs to predict rain from INSAT-3D satellite images, on a cluster with no internet access.",
     ],
+    featured: true,
   },
   {
     company: "National Federation of the Blind Maharashtra",

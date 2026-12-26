@@ -9,11 +9,11 @@ import { Stop, type Who } from "../stop";
  * collapses above the content below `lg`.
  */
 const sectionRowClassName =
-  "grid gap-x-10 gap-y-1 lg:grid-cols-[11rem_minmax(0,1fr)]";
+  "grid gap-x-10 gap-y-1 lg:grid-cols-[12.5rem_minmax(0,1fr)]";
 
 /** Gutter cell. Rendered after the content in the DOM, shown first. */
 const sectionMetaClassName =
-  "order-first text-xs leading-6 text-muted-foreground lg:pt-0.5";
+  "order-first text-sm leading-6 text-muted-foreground lg:pt-0.5";
 
 /** Typesets "Oct 2024 - Aug 2026" with an en dash, only breaking after it. */
 function formatPeriod(period: string) {

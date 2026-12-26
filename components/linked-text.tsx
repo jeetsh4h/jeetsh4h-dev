@@ -38,7 +38,7 @@ export default function LinkedText({ text, links }: LinkedTextProps) {
         href={match.href}
         target={match.href.startsWith("https://") ? "_blank" : undefined}
         rel="noopener noreferrer"
-        className="text-primary-readable underline decoration-primary-readable/30 hover:decoration-primary-readable"
+        className="text-accent-readable underline decoration-accent-readable/40 underline-offset-4 hover:decoration-accent-readable"
       >
         {match.label}
       </Link>

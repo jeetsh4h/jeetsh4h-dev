@@ -86,7 +86,7 @@
   --paper: #f2e2bd;
   --paper-foreground: #24273a;
 
-  --diary-prose-font-size: 0.9375rem;
+  --diary-prose-font-size: 1rem;
   --diary-prose-line-height: 1.75;
   --diary-inline-code-radius: 0.25rem;
   --syntax-background: var(--card);

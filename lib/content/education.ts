@@ -6,7 +6,7 @@ export const EDUCATION: EducationItem[] = [
     period: "Sep 2026 - Expected Dec 2027",
     location: "New York, NY",
     degree: "M.S. Computer Science",
-    details: ["Network Systems"],
+    details: ["Pathway: Network Systems"],
   },
   {
     institution: "FLAME University",

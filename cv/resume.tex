@@ -4,7 +4,6 @@
 \usepackage{style}
 \hypersetup{pdftitle={Jeet Shah’s résumé},pdfsubject={Summer 2027 internships}}
 \pagestyle{empty}
-\geometry{bottom=0.5in}
 \newcommand{\experience}{%
 \heading{Experience}
 \position{Voltek AI}{Software Engineer (part-time)}{Oct 2024 -- Aug 2026}
@@ -22,15 +21,15 @@
 \end{itemize}
 \position{Columbia Software Solutions}{Software Engineer (student organization)}{Oct 2026 -- Present}
 \begin{itemize}
-\item Building a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/pull/2}{directory and sign-up system} for free fitness classes in New York City, with waitlists and check-in at the door. PostgreSQL transactions prevent overbooking: in a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/commit/719ea12e6b70dab760df3cd60b2416982a0ce058}{test}, 30 people went for three spots at once and 27 were waitlisted.
+\item Building a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/pull/2}{directory and sign-up system} of free martial arts classes for Santa's Knights, with waitlists and check-in at the door. PostgreSQL transactions prevent overbooking: in a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/commit/719ea12e6b70dab760df3cd60b2416982a0ce058}{test}, 30 people went for three spots at once and 27 were waitlisted.
 \end{itemize}
 }
 \newcommand{\projects}{%
 \heading{Projects and Open Source}
 \project{vLLM Cache Connector}{https://networks-for-ai-coms6998-hw.github.io/project-shadows/}{Team dashboard}
-Built the connector for a Columbia course team project. Batching the cache protection step in PyTorch cut average protection and recovery time from 156.6 to 38.3 ms in our benchmark with 1,024-token Llama 3.1 8B caches.\par
+Built the connector for a Columbia course team project. Separately, batching the cache protection step in PyTorch cut the average time to protect and recover a synthetic 1,024-token cache from 156.6 to 38.3 ms on a laptop GPU.\par
 \project{Nilakan}{https://nilakan.jeetsh4h.workers.dev/editor}{Playground}
-Co-designed with Prof. Aamod Sane and Prajas Naik. In charge of the TypeScript parser, static checker, interpreter and browser playground, built with coding agents (Codex, Claude Code), and I direct, review and test their work.\par
+Co-designed with Prof. Aamod Sane and Prajas Naik. I am in charge of the TypeScript parser, static checker, interpreter and browser playground. I use coding agents (Codex, Claude Code) for much of it, and direct, review and test their work.\par
 \project{Ladybird}{https://github.com/LadybirdBrowser/ladybird/pull/8009}{Merged PR \#8009}
 Added “Open in New Window” to the link menu in both Qt and AppKit.\par
 \project{Microsoft PowerToys}{https://github.com/microsoft/PowerToys/pull/52951}{Open PR \#52951}

@@ -179,7 +179,7 @@ export default function Spotlight() {
           ref={light}
           className="absolute left-0 top-0 will-change-transform"
         >
-          <div className="absolute -left-12 -top-12 size-24 rounded-full shadow-[0_0_0_60rem_rgb(17_17_27/0.62)]" />
+          <div className="absolute -left-12 -top-12 size-24 rounded-full shadow-[0_0_0_60rem_rgb(54_40_92/0.55)] dark:shadow-[0_0_0_60rem_rgb(17_17_27/0.62)]" />
         </div>
         <div
           ref={cursor}

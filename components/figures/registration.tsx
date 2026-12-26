@@ -21,7 +21,7 @@ const crowd = (i: number) => ({
 /** Finishing order decides whether you get a mat or a place in the queue. */
 const placed = (place: number) =>
   place < SPOTS ?
-    { x: 143 + place * 66, y: 13, scale: 2 }
+    { x: 137.5 + place * 66, y: 12, scale: 3 }
   : { x: 10 + (place - SPOTS) * 15.8, y: 152, scale: 1 };
 
 function shuffled() {
@@ -97,9 +97,9 @@ export default function Registration() {
           <rect
             key={spot}
             x={129 + spot * 66}
-            y="8"
+            y="2"
             width="50"
-            height="54"
+            height="78"
             rx="2"
             className="fill-primary/10 stroke-primary"
             strokeDasharray="4 3"
@@ -138,7 +138,7 @@ export default function Registration() {
                 className={
                   isIn ? "fill-warning"
                   : places ?
-                    "fill-none"
+                    "fill-muted-foreground"
                   : "fill-secondary"
                 }
               />

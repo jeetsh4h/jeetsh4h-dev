@@ -1,6 +1,44 @@
 /* Motion for components/figures. Base styles are the finished state, so
    reduced motion only has to skip the animation. */
 
+.figure-cache-row[data-kind="loop"] {
+  mask: repeating-linear-gradient(
+    to right,
+    #000 0 calc(100% / 32 - 2px),
+    transparent calc(100% / 32 - 2px) calc(100% / 32)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure-cache-fill {
+    transform-origin: left bottom;
+  }
+
+  /* 156.6 ms and 38.3 ms, both 20 times slower. */
+  .figure-cache-fill[data-kind="loop"] {
+    animation: figure-grow 3132ms steps(32) both;
+  }
+  .figure-cache-fill[data-kind="batch"] {
+    animation: figure-grow 766ms linear both;
+  }
+  .figure-cache-time {
+    animation: figure-appear 1ms 3132ms both;
+  }
+  .figure-cache-time[data-kind="batch"] {
+    animation-delay: 766ms;
+  }
+
+  [data-waiting] * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes figure-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes figure-appear {
   from {
     opacity: 0;

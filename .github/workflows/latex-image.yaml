@@ -67,8 +67,6 @@ jobs:
               cp -R /repo/cv /tmp/cv
               cd /tmp/cv
               kpsewhich fontspec.sty
-              kpsewhich texgyrepagella-regular.otf
-              kpsewhich texgyretermes-regular.otf
               latexmk -xelatex -file-line-error -halt-on-error -interaction=nonstopmode cv.tex resume.tex
               test -s cv.pdf
               test -s resume.pdf

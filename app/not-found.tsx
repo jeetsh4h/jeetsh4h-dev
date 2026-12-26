@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { IconFileCv, IconMarkdown } from "@tabler/icons-react";
+import { IconFileCv, IconHome, IconMarkdown } from "@tabler/icons-react";
 import PageNav from "@/components/page-nav";
+import Sprite from "@/components/sprite";
 
 export const metadata: Metadata = { title: "There is nothing here" };
+
+const button = cn(
+  buttonVariants({ variant: "outline", size: "lg" }),
+  "text-sm",
+);
 
 export default function NotFound() {
   return (
@@ -15,7 +22,11 @@ export default function NotFound() {
         id="main-content"
         className="flex-1 flex flex-col items-center justify-center px-4 text-center space-y-6"
       >
-        <h1 className="text-6xl font-bold tracking-tighter text-primary">
+        <h1 className="text-[min(8rem,38vw)] font-bold leading-none tracking-tighter">
+          {/* Raised from the baseline to the top of the 0. */}
+          <span className="relative left-[round(0.76em,1px)] inline-block h-[calc(28*var(--px))] w-0 align-[round(0.656em,1px)] [--px:round(0.024em,1px)]">
+            <Sprite name="cat-sit" />
+          </span>
           404
         </h1>
 
@@ -25,8 +36,16 @@ export default function NotFound() {
 
         <div className="flex items-center gap-3 pt-4 flex-wrap justify-center">
           <Link
+            href="/"
+            className={button}
+          >
+            <IconHome className="size-4" />
+            <span>~/home</span>
+          </Link>
+
+          <Link
             href="/diary"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            className={button}
           >
             <IconMarkdown className="size-4" />
             <span>diary.md</span>
@@ -34,7 +53,7 @@ export default function NotFound() {
 
           <Link
             href="/pdf"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            className={button}
           >
             <IconFileCv className="size-4" />
             <span>./cv.pdf</span>

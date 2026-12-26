@@ -239,7 +239,7 @@
 .leaves[data-state="go"] .inside > .person {
   animation: unsettle 0.45s var(--at) steps(max(1, var(--y) - 4)) both;
 }
-[data-state="go"] .walks .sprite {
+[data-state="go"] .walks :where(.person) > .sprite {
   animation: walk var(--stride) var(--at) steps(1) var(--steps);
 }
 @keyframes pull-in {
@@ -508,7 +508,9 @@ button.who {
 @media (width < 24rem) {
   .note {
     left: calc(3 * var(--px));
-    font-size: 0.75rem;
+    max-width: min(14rem, (178 - var(--x)) * var(--px) + 1.75rem);
+    /* Any bigger and it grows into the heading. */
+    font-size: min(0.75rem, 16px);
   }
 }
 @media (min-width: 40rem) {
@@ -553,7 +555,7 @@ button.who {
   inset: 0;
 }
 /* Headphones on: a few nods, and a couple of notes float off. */
-.sitting > .sprite {
+.doing > .sprite {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -588,7 +590,7 @@ button.who {
   }
 }
 .leaves[data-state="go"] .bubble {
-  animation: show 0s 4s both;
+  animation: appear 0s 4s both;
 }
 .leaves[data-state="go"] .walker {
   animation: hide 0s calc(var(--at) + 0.55s + var(--walk)) forwards;

@@ -37,7 +37,7 @@ export default function Cache() {
             <Sprite name="cat-sit" />
           </div>
         )}
-        <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-3">
+        <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-3 max-[16rem]:grid-cols-[minmax(0,1fr)]">
           <dt className="text-subtext">you ask</dt>
           <dd>{PROMPT}</dd>
           <dt className="text-subtext">they read</dt>
@@ -52,7 +52,7 @@ export default function Cache() {
             <bdi aria-live="polite">{isProtected ? SCRAMBLED : PROMPT}</bdi>
           </dd>
         </dl>
-        <div className="-mx-2 mt-3 flex border-t border-border pt-1">
+        <div className="-mx-2 mt-3 flex flex-wrap border-t border-border pt-1">
           <FigureButton
             pressed={!isProtected}
             onClick={() => setProtected(false)}

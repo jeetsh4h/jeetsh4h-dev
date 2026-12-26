@@ -520,11 +520,11 @@ button.who {
 @media (prefers-reduced-motion: no-preference) {
   .note-arrow {
     stroke-dasharray: 1 2;
-    animation: figure-draw 0.8s 0.25s cubic-bezier(0.5, 0, 0.3, 1) both;
+    animation: figure-draw 0.28s 0.05s cubic-bezier(0.5, 0, 0.3, 1) both;
   }
   .note-head {
     stroke-dasharray: 1 2;
-    animation: figure-draw 0.2s 1s ease-out both;
+    animation: figure-draw 0.08s 0.33s ease-out both;
   }
 }
 

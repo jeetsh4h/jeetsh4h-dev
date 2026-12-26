@@ -6,7 +6,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Software Engineer (Part-time)",
     period: "Dec 2025 - Aug 2026",
     description: [
-      "It was me and one other engineer working on Movynn, a fitness booking app made with React Native. Between the App Store and Google Play we got to 500+ downloads and about 100 people using it every month.",
+      "It was me and one other engineer working on Movynn, a fitness booking app made with React Native. Between the App Store and the Play Store we got to 500+ downloads and about 100 people using it every month.",
       "A valid payment signature does not mean you have the money. I made sure Razorpay (it handled our payments) had actually captured the right amount before we confirmed a booking.",
     ],
     textLinks: [
@@ -15,7 +15,7 @@ export const EXPERIENCE: ExperienceItem[] = [
         href: "https://apps.apple.com/in/app/movynn/id6767674156",
       },
       {
-        label: "Google Play",
+        label: "Play Store",
         href: "https://play.google.com/store/apps/details?id=elevate.fitness.movynn",
       },
     ],

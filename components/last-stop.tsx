@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useState,
   type MouseEvent,
   type PointerEvent,
@@ -94,6 +95,16 @@ export default function LastStop({ children }: { children: ReactNode }) {
   const [lately, setLately] = useState(0);
   const [rat, setRat] = useState(false);
   const [prop, doing, link] = LATELY[lately];
+
+  // There is no room for the early ones on a phone, so I do the talking.
+  useEffect(() => {
+    const phone = window.matchMedia("(width < 40rem)");
+    const hush = () => {
+      if (phone.matches) setWho((now) => (EARLY.includes(now) ? "jeet" : now));
+    };
+    phone.addEventListener("change", hush);
+    return () => phone.removeEventListener("change", hush);
+  }, []);
 
   /** Whoever the mouse is next to looks at it. */
   const lookAt = ({ currentTarget, clientX }: PointerEvent<HTMLElement>) => {

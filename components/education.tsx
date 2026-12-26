@@ -7,8 +7,6 @@ import {
   sectionRowClassName,
 } from "./ui/section";
 
-import { cn } from "@/lib/utils";
-
 function DegreeName({ degree }: { degree: string }) {
   return degree.split(" · ").map((part, index) => (
     <span
@@ -56,9 +54,7 @@ export default function Education() {
             </p>
             <DetailList details={edu.details} />
           </div>
-          <p className={cn(sectionMetaClassName, "lg:pt-1")}>
-            {formatPeriod(edu.period)}
-          </p>
+          <p className={sectionMetaClassName}>{formatPeriod(edu.period)}</p>
         </li>
       ))}
     </ol>

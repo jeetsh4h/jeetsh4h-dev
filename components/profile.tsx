@@ -40,7 +40,7 @@ export default function Profile() {
           />
         </p>
         <div>
-          <div className="mt-4 flex flex-wrap items-center gap-x-1 min-[24rem]:gap-x-3 sm:gap-x-4 lg:gap-x-6">
+          <div className="mt-4 flex flex-wrap items-center gap-x-1 min-[24.5rem]:gap-x-3 sm:gap-x-4 lg:gap-x-6">
             <a
               href="/resume.pdf"
               className={cn(

@@ -19,7 +19,7 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
       <div className="mt-1 grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 min-[54rem]:grid-cols-[minmax(0,1fr)_21.25rem]">
         <div>
           <p className="text-[clamp(0.875rem,4vw,1.125rem)] font-semibold text-secondary-readable">
-            {ABOUT.role} in {ABOUT.location}
+            {ABOUT.role}
           </p>
           <p className="mt-1 text-balance text-sm sm:text-base">
             {ABOUT.availability}

@@ -1,7 +1,7 @@
 import type { SeoContent } from "./types";
 
 export const SEO: SeoContent = {
-  title: "Jeet Shah, software engineer in New York City",
+  title: "Jeet Shah, software engineer",
   description:
     "I am Jeet Shah, a software engineer studying computer science at Columbia University. Here are my projects, my research on rainfall and my diary.",
   shareDescription: "My projects, my research on rainfall and my diary.",

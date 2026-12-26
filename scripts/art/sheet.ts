@@ -33,6 +33,8 @@ type Frame = {
   y?: number;
   /** Lines around everything, from the inside out. */
   around?: string[];
+  /** Stands on something, so no line goes under it. */
+  grounded?: boolean;
 };
 type Box = [x: number, y: number, w: number, h: number];
 /** Without a box, a drawing is cut to what is painted. */
@@ -68,7 +70,12 @@ const DRAWINGS: Record<string, Drawing> = {
   aftermath: one([bridge.AFTERMATH], "bridge"),
   "cab-mumbai": {
     frames: [
-      { layers: [bridge.CABS.mumbai], family: "bridge", around: ["cab-edge"] },
+      {
+        layers: [bridge.CABS.mumbai],
+        family: "bridge",
+        around: ["cab-edge"],
+        grounded: true,
+      },
     ],
   },
   "cab-new-york": one([bridge.CABS.newYork], "bridge"),
@@ -163,18 +170,22 @@ function* cells(d: string): Generator<[number, number]> {
 }
 
 /** Colour names by position, so both themes come from the same picture. */
-function paint({ layers, family, x = 0, y = 0, around = [] }: Frame) {
+function paint({ layers, family, x = 0, y = 0, around = [], grounded }: Frame) {
   const picture = new Map<string, string>();
   for (const [tone, d] of layers.flat())
     for (const [cx, cy] of cells(d))
       picture.set(`${cx + x},${cy + y}`, family ? `${family}-${tone}` : tone);
+  const ground =
+    grounded ?
+      Math.max(...[...picture.keys()].map((key) => Number(key.split(",")[1])))
+    : Infinity;
   for (const line of around)
     for (const key of [...picture.keys()]) {
       const [cx, cy] = key.split(",").map(Number);
       for (const dx of [-1, 0, 1])
         for (const dy of [-1, 0, 1]) {
           const next = `${cx + dx},${cy + dy}`;
-          if (!picture.has(next)) picture.set(next, line);
+          if (cy + dy <= ground && !picture.has(next)) picture.set(next, line);
         }
     }
   return picture;

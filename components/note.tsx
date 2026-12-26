@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 /** A few words, and an arrow onto whoever they are
     about. */
-export default function Note({ children }: { children: string }) {
+export default function Note({ children }: { children: ReactNode }) {
   return (
     <span className="note font-medium text-secondary-readable">
       <span className="note-words">{children}</span>

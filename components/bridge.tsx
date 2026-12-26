@@ -2,8 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import Cat, { usePet } from "./cat";
-import Sprite from "./sprite";
+import Sprite, { vars, type SpriteName } from "./sprite";
 import Weather from "./weather";
+
+/** They come on in waves after dark. */
+const LIGHTS: SpriteName[] = [
+  "lights-0",
+  "lights-1",
+  "lights-2",
+  "lights-3",
+  "lights-4",
+];
 
 /** The drive is the only animation on the scene itself. */
 const driveOf = (scene: HTMLElement | null) => scene?.getAnimations()[0];
@@ -73,6 +82,15 @@ export default function Bridge() {
         }}
       >
         <Sprite name="cities" />
+        {LIGHTS.map((name, wave) => (
+          <div
+            key={name}
+            className="lights"
+            style={vars({ "--wave": wave })}
+          >
+            <Sprite name={name} />
+          </div>
+        ))}
         <Cat pose={pose} />
         <Sprite name="front" />
         {/* The same drive twice, each half showing its own city's cab. */}

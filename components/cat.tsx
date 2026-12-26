@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import Sprite from "./sprite";
+import Sprite, { vars } from "./sprite";
 import { prefersReducedMotion } from "./figures/use-play-on-view";
 
 type Pose = {
@@ -148,7 +148,7 @@ function useGaze() {
     function watch() {
       const middle = eyes!.getBoundingClientRect();
       const box = pointer ? null : taxi!.getBoundingClientRect();
-      const size = middle.width / 84;
+      const size = drawing!.offsetWidth / 528;
       const x0 = middle.left + middle.width / 2,
         y0 = middle.top + middle.height / 2;
       const dx = ((pointer?.clientX ?? box!.right) - x0) / size,
@@ -204,17 +204,63 @@ function useGaze() {
   return { ref, look };
 }
 
-export default function Cat({ pose }: { pose: Pose | null }) {
+/** How long the page is left alone before the cat nods off. */
+const BEDTIME = 20_000;
+const DROWSY: Pose = { at: 0, y: 0, eyes: "half" };
+const ASLEEP: Pose = { at: 0, y: 1, eyes: "shut", blink: true };
+
+/** It wakes up at the first sign of you. */
+function useNap() {
+  const [nap, setNap] = useState<Pose | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let timers: number[] = [];
+    let last = 0;
+    const later = (pose: Pose | null, wait: number) =>
+      timers.push(window.setTimeout(() => setNap(pose), wait));
+    const stir = () => {
+      // The mouse alone says this a hundred times a second.
+      const now = performance.now();
+      if (last && now - last < 250) return;
+      last = now;
+      timers.forEach(clearTimeout);
+      timers = [];
+      setNap((asleep) => asleep && DROWSY);
+      later(null, 200);
+      later(DROWSY, BEDTIME);
+      later(ASLEEP, BEDTIME + 900);
+    };
+    stir();
+    const signs = ["pointermove", "pointerdown", "keydown", "scroll"];
+    for (const sign of signs)
+      window.addEventListener(sign, stir, { passive: true });
+    return () => {
+      timers.forEach(clearTimeout);
+      for (const sign of signs) window.removeEventListener(sign, stir);
+    };
+  }, []);
+
+  return nap;
+}
+
+export default function Cat({ pose: petted }: { pose: Pose | null }) {
   const { ref, look } = useGaze();
+  const nap = useNap();
+  const pose = petted ?? nap;
   return (
     <div
       ref={ref}
       className="cat"
       data-eyes={pose?.eyes}
+      data-asleep={pose === ASLEEP || undefined}
     >
       <Sprite name={pose?.flick ? "cat-tail-flick" : "cat-tail"} />
       <Sprite name="cat-body" />
-      <div style={by(0, pose?.y ?? 0)}>
+      <div
+        className="breath"
+        style={by(0, pose?.y ?? 0)}
+      >
         <Sprite name="cat-head" />
         <div className="cat-open">
           <Sprite name="cat-eyes" />
@@ -245,6 +291,15 @@ export default function Cat({ pose }: { pose: Pose | null }) {
           <Sprite name="me-blink" />
         </div>
       </div>
+      {[0, 1, 2].map((nth) => (
+        <div
+          key={nth}
+          className="snore"
+          style={vars({ "--nth": nth })}
+        >
+          <Sprite name="z" />
+        </div>
+      ))}
     </div>
   );
 }

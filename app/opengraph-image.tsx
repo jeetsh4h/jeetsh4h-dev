@@ -21,7 +21,7 @@ import {
 import { ABOUT } from "@/lib/content/about";
 
 export const alt =
-  "Jeet Shah, software engineer in New York City. A taxi crosses one bridge from rainy Mumbai to snowy New York.";
+  "A taxi crossing one bridge from rainy Mumbai to snowy New York";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

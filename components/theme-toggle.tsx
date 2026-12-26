@@ -55,7 +55,7 @@ function ThemeToggleBase() {
                 className: "rounded-r-none",
               })}
               onClick={toggleTheme}
-              aria-label="Toggle Theme"
+              aria-label="Switch theme"
             >
               {isDark ?
                 <IconMoon className="size-4" />
@@ -81,7 +81,7 @@ function ThemeToggleBase() {
                 className: "-ml-px rounded-l-none",
               })}
               onClick={toggleSystemTheme}
-              aria-label="System Theme"
+              aria-label="Follow system theme"
               aria-pressed={theme === "system"}
             >
               <IconDeviceDesktop

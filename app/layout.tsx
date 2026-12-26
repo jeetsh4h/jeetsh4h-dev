@@ -6,7 +6,9 @@ import Footer from "@/components/footer";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SEO, SITE_TITLE_TEMPLATE } from "@/lib/content/seo";
+import { ABOUT } from "@/lib/content/about";
+import { SEO } from "@/lib/content/seo";
+import { sharing } from "@/lib/sharing";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -27,10 +29,7 @@ export const metadata: Metadata = {
     address: false,
     email: false,
   },
-  title: {
-    default: SEO.title,
-    template: SITE_TITLE_TEMPLATE,
-  },
+  title: SEO.title,
   description: SEO.description,
   metadataBase: new URL(SEO.url),
   authors: [{ name: "Jeet Shah", url: SEO.url }],
@@ -58,28 +57,13 @@ export const metadata: Metadata = {
       },
     ],
   },
-  openGraph: {
-    title: SEO.title,
+  openGraph: sharing({
+    // The picture already says the rest.
+    title: ABOUT.name,
     description: SEO.shareDescription,
     url: "/",
-    siteName: "Jeet Shah",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Jeet Shah | Software Engineer, Columbia MSCS",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SEO.title,
-    description: SEO.shareDescription,
-    images: ["/twitter-image"],
-  },
+  }),
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

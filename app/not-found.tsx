@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button-variants";
 import Link from "next/link";
 import { IconFileCv, IconMarkdown } from "@tabler/icons-react";
 import PageNav from "@/components/page-nav";
+
+export const metadata: Metadata = { title: "There is nothing here" };
 
 export default function NotFound() {
   return (

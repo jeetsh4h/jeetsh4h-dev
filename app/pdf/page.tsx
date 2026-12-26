@@ -20,6 +20,7 @@ export default function PDFPage() {
       id="main-content"
       className="h-dvh flex flex-col"
     >
+      <h1 className="sr-only">Jeet Shah’s CV</h1>
       <nav
         aria-label="Page navigation"
         className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs font-mono md:p-4"

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { notFound } from "next/navigation";
 
-import ThemeToggle from "@/components/theme-toggle";
+import PageNav from "@/components/page-nav";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+
 import {
   getPublishedDiaryEntry,
   getPublishedDiaryEntrySlugs,
@@ -138,26 +138,14 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
   return (
     <main
       id="main-content"
+      data-diary
       className="flex-1 font-mono"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
-      <div className="mx-auto flex w-full flex-none items-center justify-between px-4 pt-2 pb-2 md:p-4 md:pb-2">
-        <Button
-          nativeButton={false}
-          render={<Link href="/diary" />}
-          variant="link"
-          className="flex text-xs"
-        >
-          <span className="transition-transform group-hover:-translate-x-0.5">
-            ←
-          </span>
-          <span className="underline">../diary</span>
-        </Button>
-        <ThemeToggle />
-      </div>
+      <PageNav back="diary" />
 
       <article className="mx-auto max-w-3xl px-6 pb-12 pt-3 md:pb-16 md:pt-6">
         <header className="mb-10 space-y-5 border-l-2 border-accent pl-4">

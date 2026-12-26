@@ -1,13 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import {
-  IconDownload,
-  IconExternalLink,
-  IconFileTypePdf,
-} from "@tabler/icons-react";
+import { IconFileTypePdf } from "@tabler/icons-react";
 
-import { Button } from "./ui/button";
+import PdfLinks from "./pdf-links";
 import { Card } from "./ui/card";
 import { CV_DOWNLOAD_FILENAME, CV_PATH } from "@/lib/cv";
 
@@ -16,9 +12,13 @@ function subscribe() {
 }
 
 // Browsers without a built-in PDF viewer (e.g. Android Chrome) render an
-// empty iframe and download the file instead, so they get links.
+// empty iframe and download the file instead, so they get links. So do iPhones
+// and iPads, which only show the first page (bugs.webkit.org/253671). An iPad
+// calls itself a Mac, but no Mac has a touchscreen.
 function getCanShowPdf() {
-  return navigator.pdfViewerEnabled !== false;
+  const isTouchApple =
+    /^(iP|Mac)/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+  return navigator.pdfViewerEnabled !== false && !isTouchApple;
 }
 
 // Unknown during prerender; the iframe waits for the client so unsupported
@@ -39,42 +39,11 @@ function PdfFallback() {
         This browser can&apos;t show PDFs inside a page. Open or download the CV
         instead.
       </p>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button
-          nativeButton={false}
-          render={
-            <a
-              href={CV_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-          }
-          size="lg"
-        >
-          <IconExternalLink
-            className="size-4"
-            aria-hidden="true"
-          />
-          <span>Open CV</span>
-        </Button>
-        <Button
-          nativeButton={false}
-          render={
-            <a
-              href={CV_PATH}
-              download={CV_DOWNLOAD_FILENAME}
-            />
-          }
-          variant="secondary"
-          size="lg"
-        >
-          <IconDownload
-            className="size-4"
-            aria-hidden="true"
-          />
-          <span>Download PDF</span>
-        </Button>
-      </div>
+      <PdfLinks
+        href={CV_PATH}
+        filename={CV_DOWNLOAD_FILENAME}
+        title="CV"
+      />
     </div>
   );
 }

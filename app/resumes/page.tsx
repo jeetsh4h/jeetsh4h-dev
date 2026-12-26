@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconArrowUpRight, IconDownload } from "@tabler/icons-react";
+import PdfLinks from "@/components/pdf-links";
 
-import ThemeToggle from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import PageNav from "@/components/page-nav";
+
+import { Card } from "@/components/ui/card";
 import { getResumes } from "@/lib/resumes";
 
 export const metadata: Metadata = {
@@ -30,32 +30,20 @@ export default async function ResumesPage() {
       id="main-content"
       className="flex-1 font-mono"
     >
-      <div className="mx-auto flex w-full items-center justify-between px-4 py-2 md:p-4">
-        <Button
-          nativeButton={false}
-          render={<Link href="/" />}
-          variant="link"
-          className="text-xs"
-        >
-          <span aria-hidden="true">←</span>
-          <span className="underline">../home</span>
-        </Button>
-        <ThemeToggle />
-      </div>
+      <PageNav />
 
       <div className="mx-auto max-w-3xl px-6 pb-12 pt-3 md:pb-16 md:pt-6">
-        <header className="mb-8 space-y-3 border-l-2 border-accent pl-4">
+        <header className="mb-8 space-y-3">
           <h1 className="text-3xl font-bold text-primary md:text-4xl">
             résumés
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            One-page résumés tailored to each role. For my full experience,
-            research, and education,{" "}
+            Both fit on a page. If you want the longer version,{" "}
             <Link
               href="/cv.pdf"
               className="text-primary underline underline-offset-4"
             >
-              view my CV
+              here is my CV
             </Link>
             .
           </p>
@@ -68,15 +56,15 @@ export default async function ResumesPage() {
           {resumes.map((resume) => (
             <li key={resume.slug}>
               <Card variant="content">
-                <CardHeader className="gap-2 px-0">
-                  <h2 className="text-lg font-semibold text-primary">
+                <div className="space-y-2">
+                  <h2 className="text-lg font-semibold text-primary-readable">
                     {resume.title}
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {resume.description}
                   </p>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3 px-0 sm:flex-row sm:items-center sm:justify-between">
+                </div>
+                <div className="flex flex-col gap-3 px-0 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-muted-foreground">
                     Updated{" "}
                     <time dateTime={resume.updatedAt}>
@@ -85,44 +73,11 @@ export default async function ResumesPage() {
                       )}
                     </time>
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      nativeButton={false}
-                      render={
-                        <a
-                          href={resume.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        />
-                      }
-                      variant="secondary"
-                      size="icon"
-                      aria-label={`View ${resume.title} résumé PDF (new tab)`}
-                    >
-                      <IconArrowUpRight
-                        className="size-4"
-                        aria-hidden="true"
-                      />
-                    </Button>
-                    <Button
-                      nativeButton={false}
-                      render={
-                        <a
-                          href={resume.href}
-                          download
-                        />
-                      }
-                      variant="secondary"
-                      size="icon"
-                      aria-label={`Download ${resume.title} résumé PDF`}
-                    >
-                      <IconDownload
-                        className="size-4"
-                        aria-hidden="true"
-                      />
-                    </Button>
-                  </div>
-                </CardContent>
+                  <PdfLinks
+                    href={resume.href}
+                    title={resume.title + " résumé"}
+                  />
+                </div>
               </Card>
             </li>
           ))}

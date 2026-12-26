@@ -91,7 +91,7 @@ const wag = ({ currentTarget }: MouseEvent<HTMLElement>) => {
 };
 
 export default function LastStop({ children }: { children: ReactNode }) {
-  const { call, stop } = useTrain();
+  const { here, call, stop } = useTrain();
   const [who, setWho] = useState<Who>("jeet");
   const [lately, setLately] = useState(0);
   const [rat, setRat] = useState(false);
@@ -246,6 +246,7 @@ export default function LastStop({ children }: { children: ReactNode }) {
           </div>
         )}
         <Bell
+          here={here}
           call={call}
           to="the last stop"
         />

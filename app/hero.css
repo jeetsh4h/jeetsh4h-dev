@@ -1,6 +1,3 @@
-.light .bridge {
-  --rain: #7ba3f0;
-}
 /* The header drawing. --focus is the pixel kept in the middle, so narrow
    screens crop to the two bridges. */
 .bridge {
@@ -67,6 +64,7 @@
 
 /* White snow would vanish on a white page, so it turns blue there. */
 .light .bridge {
+  --rain: #7ba3f0;
   --snow: #7ba3f0;
 }
 
@@ -232,9 +230,9 @@
     animation: eyes-shut 5.3s 1s steps(1) infinite;
   }
 }
-/* Left alone, it nods off, and so do I. */
+/* Left alone, it nods off, and so do I. After ten breaths it sleeps soundly. */
 .cat[data-asleep] > .breath {
-  animation: breathe 3.6s steps(1) infinite;
+  animation: breathe 3.6s steps(1) 10;
 }
 @keyframes breathe {
   50% {
@@ -253,7 +251,7 @@
   }
 }
 .cat[data-asleep] .snore {
-  animation: snore 3.6s calc(var(--nth) * 1.2s) steps(1) infinite;
+  animation: snore 3.6s calc(var(--nth) * 1.2s) steps(1) 10;
 }
 /* Six beats, so that no two letters ever touch. */
 @keyframes snore {

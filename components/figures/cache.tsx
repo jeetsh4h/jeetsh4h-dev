@@ -8,8 +8,14 @@ import Sprite from "../sprite";
 /* Real output from the team's tests: the same attack on the same prompt
    (Llama 3.2 1B, inversion, first layer), with and without KV-Cloak. */
 const PROMPT = "Pretend to be a cat";
-const SCRAMBLED =
-  "_ _ coment that พร obtained compliance_Report # accordingembed منت haha yanlışografia";
+const SCRAMBLED = (
+  <>
+    _ _ coment that พร obtained compliance_Report # accordingembed منت haha
+    yanlı
+    {/* Our font would need another file for this one letter. */}
+    <span className="font-[monospace]">ş</span>ografia
+  </>
+);
 
 const RUNS = [
   { kind: "loop", label: "one layer at a time", time: "156.6 ms" },

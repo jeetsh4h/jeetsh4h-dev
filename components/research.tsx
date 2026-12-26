@@ -53,7 +53,7 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="bracketed inline-flex min-h-11 items-center gap-1 rounded-sm sm:min-h-8 text-accent-readable underline decoration-accent-readable/30 underline-offset-4 transition-colors hover:decoration-accent-readable"
+                  className="bracketed inline-flex min-h-11 items-center gap-1 rounded-sm sm:min-h-8 text-accent-readable underline decoration-accent-readable/40 underline-offset-4 transition-colors hover:decoration-accent-readable"
                 >
                   {link.label}
                   <IconArrowUpRight

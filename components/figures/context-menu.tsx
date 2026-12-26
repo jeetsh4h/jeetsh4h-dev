@@ -71,7 +71,7 @@ export default function ContextMenu() {
         </div>
         <div
           inert={isOpen}
-          className="figure-menu absolute left-[min(7.5rem,calc(100%-13rem))] top-21 w-52 rounded border border-border bg-background py-1 text-[0.8125rem] shadow-lg"
+          className="figure-menu absolute left-[max(0px,min(7.5rem,100%-13rem))] top-21 w-52 max-w-full rounded border border-border bg-background py-1 text-[0.8125rem] shadow-lg"
         >
           <p className="px-3 py-1.5 text-muted-foreground">Open in New Tab</p>
           <button

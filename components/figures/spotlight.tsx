@@ -9,7 +9,11 @@ import {
 } from "react";
 import Sprite from "../sprite";
 import { Figure, FigureButton } from "./figure";
-import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
+import {
+  onReducedMotion,
+  prefersReducedMotion,
+  usePlayOnView,
+} from "./use-play-on-view";
 
 const LAG = { before: 59.1, after: 10.5 };
 const LAP_MS = 2800;
@@ -80,25 +84,45 @@ export default function Spotlight() {
   }, [draw]);
 
   // Rest with the spotlight trailing the cursor, as if caught mid-move.
-  useEffect(() => {
+  const rest = useCallback(() => {
     const box = screen.current;
     if (!box || !cursor.current || !light.current) return;
+    trail.current = [];
     const x = box.clientWidth * 0.62;
     const y = box.clientHeight * 0.5;
     cursor.current.style.transform = `translate(${x}px, ${y}px)`;
     light.current.style.transform = `translate(${x - lag}px, ${y}px)`;
   }, [lag]);
 
+  // Another size leaves the cursor somewhere else, or nowhere.
+  useEffect(() => {
+    rest();
+    const resized = new ResizeObserver(() => {
+      if (!frame.current) rest();
+    });
+    resized.observe(screen.current!);
+    return () => resized.disconnect();
+  }, [rest]);
+
   useEffect(() => {
     if (plays === 0 || prefersReducedMotion()) return;
     lapStart.current = performance.now();
     trail.current = [];
     start();
-    return () => {
+    const stop = () => {
       cancelAnimationFrame(frame.current);
       frame.current = 0;
     };
-  }, [plays, start]);
+    const forget = onReducedMotion(() => {
+      stop();
+      lapStart.current = undefined;
+      rest();
+    });
+    return () => {
+      stop();
+      forget();
+    };
+  }, [plays, start, rest]);
 
   const show = (next: keyof typeof LAG) => {
     setVersion(next);

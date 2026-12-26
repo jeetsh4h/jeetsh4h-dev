@@ -1,4 +1,3 @@
-import TerminalCommandLink from "./terminal-command-link";
 import Link from "next/link";
 import { buildSocialsSection } from "@/lib/site-content";
 import {
@@ -12,14 +11,6 @@ export default function Socials() {
 
   return (
     <div>
-      <div className="mb-4">
-        <TerminalCommandLink
-          command="socials"
-          textStyles="text-md"
-          buttonStyles="px-2 py-1.5"
-        />
-      </div>
-
       <div className="flex flex-row items-center gap-1">
         {socials.links.map((link) => {
           const SocialIcon = link.icon;

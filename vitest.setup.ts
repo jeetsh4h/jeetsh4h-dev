@@ -8,10 +8,6 @@ afterEach(() => {
   cleanup();
 });
 
-if (!HTMLElement.prototype.scrollTo) {
-  HTMLElement.prototype.scrollTo = vi.fn();
-}
-
 vi.mock("next/link", () => ({
   default: ({
     children,
@@ -27,8 +23,4 @@ vi.mock("next/link", () => ({
       { href: typeof href === "string" ? href : href.pathname, ...props },
       children,
     ),
-}));
-
-vi.mock("next/image", () => ({
-  default: () => null,
 }));

@@ -1,7 +1,7 @@
 import NotFoundPath from "@/components/not-found-path";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { IconTerminal2, IconFileCv, IconMarkdown } from "@tabler/icons-react";
+import { IconFileCv, IconMarkdown } from "@tabler/icons-react";
 import ThemeToggle from "@/components/theme-toggle";
 
 export default async function NotFound() {
@@ -50,16 +50,6 @@ export default async function NotFound() {
           >
             <IconMarkdown className="size-4" />
             <span>./README.md</span>
-          </Button>
-
-          <Button
-            nativeButton={false}
-            render={<Link href="/terminal" />}
-            size="lg"
-            className="flex font-mono"
-          >
-            <IconTerminal2 className="size-4" />
-            <span>./terminal</span>
           </Button>
 
           <Button

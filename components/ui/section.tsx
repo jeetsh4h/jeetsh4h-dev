@@ -1,8 +1,6 @@
 import * as React from "react";
-import Link from "next/link";
-import { IconChevronRight, IconTerminal2 } from "@tabler/icons-react";
+import { IconChevronRight } from "@tabler/icons-react";
 
-import type { TerminalCommandLinkCommand } from "@/components/terminal-command-link";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,7 +26,7 @@ function SectionHeading({
   className,
 }: {
   id: string;
-  command: TerminalCommandLinkCommand;
+  command: string;
   className?: string;
 }) {
   return (
@@ -50,17 +48,6 @@ function SectionHeading({
         </span>
         {command}
       </h2>
-      <Link
-        href={`/terminal?cmd=${command}`}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-sm text-xs text-muted-foreground transition-colors hover:text-accent-readable"
-      >
-        <IconTerminal2
-          className="size-3.5"
-          aria-hidden="true"
-        />
-        <span>view in terminal</span>
-        <span className="sr-only">: {command}</span>
-      </Link>
     </div>
   );
 }

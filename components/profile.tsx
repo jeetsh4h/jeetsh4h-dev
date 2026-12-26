@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { IconTerminal2, IconFileCv } from "@tabler/icons-react";
+import { IconFileCv } from "@tabler/icons-react";
 import About from "./about";
 import ThemeToggle from "./theme-toggle";
 import Socials from "./socials";
@@ -72,17 +72,6 @@ export default function Profile() {
                 one page, pdf
               </TooltipContent>
             </Tooltip>
-
-            <Button
-              nativeButton={false}
-              render={<Link href="/terminal" />}
-              variant="secondary"
-              className="border-secondary-readable text-secondary-readable hover:bg-secondary-readable"
-              size="lg"
-            >
-              <IconTerminal2 className="size-4" />
-              <span>Open in Terminal</span>
-            </Button>
 
             <Link
               href="/resumes"

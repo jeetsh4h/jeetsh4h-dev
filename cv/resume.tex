@@ -1,26 +1,10 @@
 % The one public résumé, built to public/resume.pdf. It has to fit on one page.
 % Define \projectsfirst before this file to move projects above experience.
-\documentclass[letterpaper,11pt]{article}
-\usepackage[margin=0.68in,top=0.52in,bottom=0.52in]{geometry}
-\usepackage{fontspec,enumitem,xcolor,hyperref,microtype}
-\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,RawFeature={-liga,-clig}]
-\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
-\definecolor{ink}{HTML}{1A2028}
-\definecolor{navy}{HTML}{183B57}
-\definecolor{link}{HTML}{205D79}
-\definecolor{line}{HTML}{A9B9C3}
-\hypersetup{colorlinks=true,urlcolor=link,pdfauthor={Jeet Shah},pdftitle={Jeet Shah’s résumé},pdfsubject={Summer 2027 internships}}
+\documentclass{article}
+\usepackage{style}
+\hypersetup{pdftitle={Jeet Shah’s résumé},pdfsubject={Summer 2027 internships}}
 \pagestyle{empty}
-\setlength{\parindent}{0pt}
-\raggedright
-\setlist[itemize]{leftmargin=1.24em,labelsep=.55em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
-\newcommand{\heading}[1]{\par\addvspace{8pt}%
-  {\sffamily\bfseries\fontsize{10.2}{12}\selectfont\color{navy}\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}%
-  \hspace{9pt}{\color{line}\leaders\hrule height 3.4pt depth -2.95pt\hfill\kern0pt}\par\nobreak\vspace{4pt}}
-\newcommand{\position}[3]{\textbf{#1}, \textit{#2}\hfill #3\par}
-\newcommand{\project}[3]{\textbf{#1}\hfill\href{#2}{#3}\par}
-\newcommand{\gap}{\par\addvspace{5.5pt}}
-\newcommand{\skill}[2]{\par\makebox[1.05in][l]{\textbf{#1}}#2\par}
+\geometry{bottom=0.5in}
 \newcommand{\experience}{%
 \heading{Experience}
 \position{Voltek AI}{Software Engineer (part-time)}{Oct 2024 -- Aug 2026}
@@ -30,14 +14,12 @@
 \item Built the Next.js backend of a battery research assistant with document search, citations and streamed responses.
 \item Wrote and tested FastAPI endpoints for experiment tagging and access control.
 \end{itemize}
-\gap
 \position{Elevate Fitness}{Software Engineer (part-time)}{Dec 2025 -- Aug 2026}
 \begin{itemize}
 \item Built and launched Movynn with one other engineer. The React Native fitness booking app reached 500+~downloads across the \href{https://apps.apple.com/in/app/movynn/id6767674156}{App Store} and \href{https://play.google.com/store/apps/details?id=elevate.fitness.movynn}{Play Store}, with about 100 monthly active users.
 \item Confirmed every Razorpay payment on the server before issuing tickets, and reconciled refunds in Convex.
 \item Implemented Sign in with Apple, session recovery and account deletion.
 \end{itemize}
-\gap
 \position{Columbia Software Solutions}{Software Engineer (student organization)}{Oct 2026 -- Present}
 \begin{itemize}
 \item Building a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/pull/2}{registration system} for free martial arts classes in New York City. Used PostgreSQL transactions to prevent overbooking and \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/commit/719ea12e6b70dab760df3cd60b2416982a0ce058}{tested} 30 people going for three spots at once: three got in and 27 were waitlisted.
@@ -47,29 +29,18 @@
 \heading{Projects and Open Source}
 \project{vLLM Cache Connector}{https://networks-for-ai-coms6998-hw.github.io/project-shadows/}{Team dashboard}
 Built the connector for a Columbia course team project. Batching the cache protection step in PyTorch cut average protection and recovery time from 156.6 to 38.3 ms in our benchmark with 1,024-token Llama 3.1 8B caches.\par
-\gap
 \project{Nilakan}{https://nilakan.jeetsh4h.workers.dev/editor}{Playground}
 Co-designed with Prof. Aamod Sane and Prajas Naik. Wrote the TypeScript parser, static checker and interpreter, and built a browser playground with variable tracing and graphics replay.\par
-\gap
 \project{Ladybird}{https://github.com/LadybirdBrowser/ladybird/pull/8009}{Merged PR \#8009}
 Added “Open in New Window” to the link menu in both Qt and AppKit.\par
-\gap
 \project{Microsoft PowerToys}{https://github.com/microsoft/PowerToys/pull/52951}{Open PR \#52951}
 Moved the Find My Mouse spotlight to the Windows compositor, cutting median spotlight lag from 59.1 to 10.5 ms in a local dual-monitor test.\par
 }
 \begin{document}
-\color{ink}\fontsize{10.8}{12.5}\selectfont
-{\fontsize{29}{31}\selectfont\bfseries Jeet Shah}\hfill
-\parbox[b]{3in}{\raggedleft Summer 2027 software engineering internships\\New York, NY}\par
-\vspace{4pt}
-\href{mailto:jeetsh4h@gmail.com}{jeetsh4h@gmail.com}\hfill
-\href{https://jeetsh4h.dev}{jeetsh4h.dev}\hfill
-\href{https://github.com/jeetsh4h}{github.com/jeetsh4h}\hfill
-\href{https://www.linkedin.com/in/jeetsh4h}{linkedin.com/in/jeetsh4h}\par
+\masthead{Summer 2027 software engineering internships}{New York, NY}
 \heading{Education}
 \position{Columbia University}{M.S. in Computer Science}{Expected Dec 2027}
 Teaching Assistant, AI in Context (Fall 2026). Incoming Teaching Assistant, Discrete Mathematics (Spring 2027)\par
-\gap
 \position{FLAME University}{B.Sc. (Hons.) in Computer Science}{May 2024}
 GPA 3.77/4.00 (Scholaro U.S. evaluation). PG Diploma in Interdisciplinary Studies, May 2025.\par
 \ifdefined\projectsfirst\projects\experience\else\experience\projects\fi
@@ -77,16 +48,13 @@ GPA 3.77/4.00 (Scholaro U.S. evaluation). PG Diploma in Interdisciplinary Studie
 \textbf{Jeet Shah}, Kaushik Gopalan and Bipasha Paul Shukla.
 \href{https://doi.org/10.1007/978-3-032-48955-5_25}{Precipitation Nowcasting Using ConvLSTM with INSAT-3D Satellite Data Over the Indian Subcontinent}.
 \textit{CVIP 2025}, Springer, published December 2026.\par
-\gap
 \position{FLAME University}{Research Assistant, Centre for Interdisciplinary AI}{Jan 2024 -- May 2025}
 For my \href{https://github.com/jeetsh4h/DISS384}{thesis}, I used ConvLSTM to cut six-hour rainfall forecast RMSE by 30.7\% over an optical flow baseline.\par
-\gap
 \position{Space Applications Centre, ISRO}{Research Intern}{May 2023 -- Aug 2023}
 Trained ConvLSTM models to forecast rainfall from INSAT-3D satellite imagery.\par
 \gap
 \textbf{Weather4Cast}\hfill \href{https://arxiv.org/abs/2412.00451}{2024 preprint}\quad \href{https://arxiv.org/abs/2511.11197}{2025 preprint}\par
 Co-authored two preprints. Our team won the 2024 core challenge and placed second in cumulative rainfall in 2025.\par
-
 \heading{Technical Skills}
 \skill{Languages}{TypeScript, JavaScript, Python, SQL, C++}
 \skill{Frameworks}{React, Next.js, React Native, FastAPI, PyTorch, vLLM}

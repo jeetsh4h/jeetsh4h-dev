@@ -47,7 +47,6 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "16.5.3",
     "eslint-plugin-mdx": "^3.8.1",
-    "jsdom": "^29.1.1",
     "prettier": "^3.8.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",

@@ -22,25 +22,23 @@ export const metadata: Metadata = {
 
 export default function PDFPage() {
   return (
-    <main
-      id="main-content"
-      className="h-dvh flex flex-col"
-    >
+    <main className="h-dvh flex flex-col">
       <h1 className="sr-only">{about.title}</h1>
       <nav
         aria-label="Page navigation"
         className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs font-mono md:p-4"
       >
-        <div className="flex gap-3 text-muted-foreground">
+        <div className="flex gap-6 text-muted-foreground">
           <Link
             href="/"
-            className="underline hover:text-secondary-readable"
+            className="bracketed inline-flex min-h-11 items-center gap-[1ch] hover:text-secondary-readable"
           >
-            ../home
+            <span aria-hidden="true">←</span>
+            <span className="underline">../home</span>
           </Link>
           <a
             href="/resume.pdf"
-            className="underline hover:text-secondary-readable"
+            className="bracketed inline-flex min-h-11 items-center underline hover:text-secondary-readable"
           >
             ./résumé
           </a>
@@ -55,7 +53,10 @@ export default function PDFPage() {
           <ThemeToggle />
         </div>
       </nav>
-      <div className="mx-auto min-h-0 w-full max-w-6xl flex-1 px-4 pb-4">
+      <div
+        id="main-content"
+        className="mx-auto min-h-0 w-full max-w-6xl flex-1 px-4 pb-4"
+      >
         <PDFViewer />
       </div>
     </main>

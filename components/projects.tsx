@@ -1,14 +1,21 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { PROJECTS } from "@/lib/content/projects";
 import type { ProjectItem } from "@/lib/content/types";
+import Text from "./text";
 import { EntryTitle, FeaturedEntry } from "./ui/entry";
 import { SectionDisclosure, sectionRowClassName } from "./ui/section";
 
 function ProjectText({ project }: { project: ProjectItem }) {
   return (
     <div className="max-w-[72ch] space-y-3 text-sm leading-relaxed md:text-[0.9375rem] md:leading-relaxed">
-      {project.summary && <p>{project.summary}</p>}
-      <p>{project.description}</p>
+      {project.summary && (
+        <p>
+          <Text>{project.summary}</Text>
+        </p>
+      )}
+      <p>
+        <Text>{project.description}</Text>
+      </p>
       <ul className="flex flex-wrap gap-x-6">
         {project.links.map((link) => (
           <li key={link.href}>
@@ -16,12 +23,12 @@ function ProjectText({ project }: { project: ProjectItem }) {
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent-readable underline decoration-accent-readable/40 underline-offset-4 hover:decoration-accent-readable"
+              className="bracketed inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent-readable underline decoration-accent-readable/40 underline-offset-4 hover:decoration-accent-readable"
             >
               {link.label}
               <IconArrowUpRight
                 aria-hidden="true"
-                className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                className="size-4"
               />
             </a>
           </li>

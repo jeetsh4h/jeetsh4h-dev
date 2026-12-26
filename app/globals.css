@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "./figures.css";
+@import "./ride.css";
+@import "./hero.css";
+@import "./pointers.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -155,22 +158,25 @@
     color: var(--foreground);
   }
 
-  :where(a, summary, button):focus-visible {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :where(a, summary, button, input):focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Drawn here so the $ stays out of search snippets and screen readers. */
-  .section-heading::before {
-    content: "$";
-    content: "$" / "";
-    margin-right: 0.625rem;
-    font-weight: 400;
-    color: var(--primary-readable);
-  }
-
   .diary-prose {
     font-size: var(--diary-prose-font-size);
     line-height: var(--diary-prose-line-height);

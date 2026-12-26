@@ -57,6 +57,11 @@ export default function PDFViewer() {
 
   return (
     <Card className="size-full overflow-hidden min-h-0 p-0 gap-0 relative rounded-sm shadow-md">
+      {canShowPdf === null && (
+        <noscript>
+          <PdfFallback />
+        </noscript>
+      )}
       {canShowPdf === true && (
         <iframe
           src={`${CV_PATH}#page=1&zoom=100,24&pagemode=none`}

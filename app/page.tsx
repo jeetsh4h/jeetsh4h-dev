@@ -3,6 +3,8 @@ import Profile from "@/components/profile";
 import Experience from "@/components/experience";
 import Research from "@/components/research";
 import Education from "@/components/education";
+import LastStop from "@/components/last-stop";
+import DiaryCta from "@/components/diary-cta";
 import Projects from "@/components/projects";
 import { Section } from "@/components/ui/section";
 import DiaryPreview from "@/components/diary-preview";
@@ -100,36 +102,55 @@ export default async function Page() {
   }).replace(/</g, "\\u003c");
 
   return (
-    <main
-      id="main-content"
-      className="flex-1 font-mono"
-    >
+    <main className="flex-1 overflow-x-clip font-mono">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
-      <div className="mx-auto max-w-[69.5rem] space-y-14 px-5 [&>header]:mb-7 pb-8 pt-6 sm:px-7 sm:space-y-20 md:pt-9">
-        <Profile latestEntry={latest?.title} />
-        <Section id="experience">
+      <div className="mx-auto max-w-[69.5rem] space-y-24 px-5 pb-16 pt-6 sm:px-7 sm:space-y-28 md:pt-9">
+        <Profile />
+        <Section
+          id="experience"
+          boarding={["mat", "cane", "gi"]}
+        >
           <Experience />
         </Section>
-        <Section id="projects">
+        <Section
+          id="projects"
+          boarding={["laptop", "senior", "cat"]}
+        >
           <Projects />
         </Section>
         <Section id="research">
           <Research />
         </Section>
-        {latest && (
-          <Section
-            id="diary"
-            title="latest diary entry"
-          >
-            <DiaryPreview entry={latest} />
-          </Section>
-        )}
         <Section id="education">
           <Education />
         </Section>
+        {latest && (
+          <Section id="diary">
+            <div className="flex flex-wrap items-center gap-x-16 gap-y-8">
+              <DiaryCta latestTitle={latest.title} />
+              <div className="min-w-0 flex-1 basis-80">
+                <DiaryPreview entry={latest} />
+              </div>
+            </div>
+          </Section>
+        )}
+        <section
+          id="last-stop"
+          aria-labelledby="last-stop-heading"
+          className="space-y-10"
+        >
+          <LastStop>
+            <h2
+              id="last-stop-heading"
+              className="big"
+            >
+              last stop
+            </h2>
+          </LastStop>
+        </section>
       </div>
     </main>
   );

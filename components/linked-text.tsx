@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { LinkItem } from "@/lib/content/types";
+import Text from "./text";
 
 type LinkedTextProps = {
   text: string;
@@ -13,7 +14,7 @@ function escapeRegExp(value: string) {
 
 export default function LinkedText({ text, links }: LinkedTextProps) {
   if (!links?.length) {
-    return text;
+    return <Text>{text}</Text>;
   }
 
   const linkMap = new Map(links.map((link) => [link.label, link]));
@@ -28,7 +29,7 @@ export default function LinkedText({ text, links }: LinkedTextProps) {
     const match = linkMap.get(segment);
 
     if (!match) {
-      return <span key={`${segment}-${index}`}>{segment}</span>;
+      return <Text key={`${segment}-${index}`}>{segment}</Text>;
     }
 
     return (

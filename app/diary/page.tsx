@@ -25,17 +25,19 @@ export default async function DiaryPage() {
   const entries = await getPublishedDiaryEntries();
   return (
     <main
-      id="main-content"
       data-diary
       className="flex-1 font-mono"
     >
       <PageNav />
-      <div className="mx-auto max-w-4xl px-6 pb-12 pt-3 md:pt-6">
-        <header className="flex items-baseline justify-between border-b border-border pb-5">
-          <h1 className="text-3xl font-bold text-primary md:text-4xl">diary</h1>
+      <div
+        id="main-content"
+        className="mx-auto max-w-4xl px-6 pb-12 pt-3 md:pt-6"
+      >
+        <header className="flex items-end justify-between border-b border-border pb-3">
+          <h1 className="big">diary</h1>
           <a
             href="/rss.xml"
-            className="text-sm text-accent-readable underline underline-offset-4"
+            className="bracketed inline-flex min-h-11 items-center text-sm text-accent-readable underline decoration-accent-readable/40 underline-offset-4 hover:decoration-accent-readable"
           >
             RSS
           </a>

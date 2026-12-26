@@ -5,6 +5,8 @@
 - This is Jeet Shah's personal website and diary/blog. It is both a personal archive and experimental playground and a polished, recruiter-facing portfolio. Preserve its voice and distinctive design while keeping public claims accurate, accessible, performant, and discoverable.
 - This is a Next.js App Router application with local MDX diary entries. Before changing Next.js, React, or MDX behavior, inspect the installed versions in `package.json` and use the matching official documentation.
 - Use `README.md` for setup, commands, content-date maintenance, diary publishing, and CV build details. Run relevant focused checks while editing and `pnpm verify` before completing code, configuration, or MDX changes; if the generated CV is absent, follow the documented CV workflow rather than creating a placeholder.
+- Keep profile data in `lib/content/` and presentation in `components/`. Projects and roles use `featured` for initial visibility and `figure` for an interactive drawing from `components/figures/`. A figure is optional and must come from the real project (its output, data, test or interface), work by keyboard and touch, and rest in its finished state under reduced motion. Keep the diary chronological and use published entries only.
+- Nothing here needs backwards compatibility. Rename or delete routes, files and links freely, update what points to them, and add no redirects or aliases. Build both the CV and the one-page software and systems résumés before verification. The two wrappers share `cv/resumes/resume-layout.tex`.
 
 ## Diary entries
 
@@ -23,5 +25,5 @@
 ## SEO-sensitive edits
 
 - The canonical production origin is `https://jeetsh4h.dev`. When editing an indexable route, preserve accurate page-specific metadata, its self-canonical, crawlable HTML content and links, and structured data that matches visible content.
-- Indexing policy: `/`, `/diary`, published diary entries, and `/cv.pdf` are indexable; `/pdf`, `/terminal`, drafts, previews, and error or utility pages are not. Only canonical indexable URLs belong in `app/sitemap.ts`. Keep `noindex` pages crawlable so crawlers can read the directive.
+- Indexing policy: `/`, `/diary`, published diary entries, and `/cv.pdf` are indexable; `/pdf`, `/resumes`, résumé downloads, drafts, previews, and error or utility pages are not. Only canonical indexable URLs belong in `app/sitemap.ts`. Keep `noindex` pages crawlable so crawlers can read the directive.
 - When a route or published diary entry changes, keep its metadata, canonical URL, robots policy, sitemap entry, RSS entry, dates, structured data, and relevant tests consistent. Do not insert keywords or alter diary prose for SEO.

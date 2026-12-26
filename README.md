@@ -1,28 +1,35 @@
 # jeetsh4h.dev
 
+## How to change things
+
+1. Add a project in `lib/content/projects.ts` or a role in `lib/content/experience.ts`. Array order controls display order. Set `featured: true` to show it before the disclosure. Featured items can name a `figure`, a small interactive drawing. Leave it out unless there is something real to show.
+2. Edit the introduction, bio links and availability in `lib/content/about.ts`. The other profile data lives beside it. Keep overlapping claims in sync with the documents below.
+3. Run `pnpm diary:new` for a draft. Follow [Diary Entries](#diary-entries) to publish. The latest published entry appears on the homepage automatically.
+4. Change the palette in `app/globals.css`, section headings in `components/ui/section.tsx`, or one section in its matching component. Figures live in `components/figures/`: add the file, list it in `index.tsx` and add its name to `FigureName` in `lib/content/types.ts`. Their motion is in `app/figures.css`. The Mumbai to New York drawing is `components/bridge-drawing.ts`: landmarks are typed out in characters, so changing a character changes a pixel. Order sections in `app/page.tsx`.
+5. Review [content dates](#manual-date-maintenance), build the documents and run `pnpm verify`.
+
 ## Attribution
 
-**Cat ASCII art:**
-
-- https://user.xmission.com/~emailbox/ascii_cats.htm
-- https://emojicombos.com/cute-cat-ascii-art
-- https://www.asciiart.eu/animals/cat
-- https://asciiart.website/cat.php?category_id=32
-
-**Cat sprites:**
+**Diary cat**
 
 - https://luizmelo.itch.io/pet-cat-pack
 
-**Color scheme:**
+**Figure sources**
+
+- `public/forecast.webp` and the errors in `components/figures/forecast.tsx`: figures 6 and 11 to 13 of [the thesis](https://github.com/jeetsh4h/DISS384)
+- `public/movynn/`: the Movynn App Store listing
+- Cache prompt and guesses: `project-shadows/results/raw/`
+
+**Color scheme**
 
 - https://catppuccin.com
-
-<!-- Add attribution for the SVGs and note about AI-generated SVGs -->
 
 ## Local Development
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
+pnpm cv:build
+pnpm resumes:build
 pnpm dev
 ```
 
@@ -65,27 +72,17 @@ rejects multiple pages or overflowing content, and publishes the PDFs to
 PDFs remain ignored, like `public/cv.pdf`, and both deploy workflows regenerate
 them from source. Build the CV and resumes before running `pnpm verify`.
 
-Each resume declares its catalog title, last content-update date, and description
-in its TeX source, immediately after the shared layout input:
+Edit `cv/resumes/resume-layout.tex` for shared content and styling. The
+`systemsresume` conditional selects PowerToys for systems and ISRO for software.
+Each wrapper (`software.tex` or `systems.tex`) declares its catalog metadata.
 
 ```tex
-\resumemetadata{Role Title}{2026-09-30}{Relevant experience for this role.}
+\resumemetadata{Role Title}{2026-12-25}{Relevant experience for this role.}
 ```
 
-Keep these three fields as single-line plain text without TeX commands or braces.
-Change the date only when editing content, not when rebuilding. The page reads
-these declarations directly; there is no separate catalog to maintain. New
-role sources are discovered automatically by the build and page. To add a
-resume, create a `<role>.tex` file with the shared layout and metadata. To remove
-one, delete its source. Run `pnpm resumes:build` after either change; the build
-also removes stale PDFs. No fixed list or count needs updating.
-
-Edit the corresponding `.tex` source and rebuild; `resume-layout.tex` controls
-shared typography. Review the resulting PDF after changing content. Preserve
-one-page density by selecting relevant evidence and adjusting spacing, rather
-than shrinking the font or adding filler.
-
-Resumes use black text with blue, underlined links.
+Keep each field on one line without TeX commands or nested braces. Update the
+dates of both wrappers when shared content changes. Review the PDFs after
+rebuilding.
 
 ## Merge PDFs
 

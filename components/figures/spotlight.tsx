@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 import { Figure, FigureButton } from "./figure";
 import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
 
@@ -99,11 +105,22 @@ export default function Spotlight() {
     replay();
   };
 
+  const follow = (event: PointerEvent<HTMLDivElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    lapStart.current = undefined;
+    trail.current.push({
+      time: performance.now(),
+      x: event.clientX - box.left,
+      y: event.clientY - box.top,
+    });
+    start();
+  };
+
   return (
     <Figure
       ref={ref}
       label="Find My Mouse following the cursor"
-      note={`The spotlight is ${lag} ms behind. Try it.`}
+      note={`The spotlight is ${lag} ms behind. Try moving the cursor.`}
       controls={
         <>
           <FigureButton
@@ -125,16 +142,8 @@ export default function Spotlight() {
         ref={screen}
         aria-hidden="true"
         className="relative h-56 cursor-none touch-pan-y overflow-hidden rounded-md border border-border bg-input"
-        onPointerMove={(event) => {
-          const box = event.currentTarget.getBoundingClientRect();
-          lapStart.current = undefined;
-          trail.current.push({
-            time: performance.now(),
-            x: event.clientX - box.left,
-            y: event.clientY - box.top,
-          });
-          start();
-        }}
+        onPointerDown={follow}
+        onPointerMove={follow}
       >
         <div className="absolute left-[9%] top-[16%] h-[54%] w-[44%] rounded-sm border border-subtext bg-background">
           <div className="h-4 border-b border-subtext bg-card" />

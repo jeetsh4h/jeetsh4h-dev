@@ -11,12 +11,16 @@ export function usePlayOnView() {
   useEffect(() => {
     if (!ref.current) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      ([{ intersectionRatio, intersectionRect, rootBounds }]) => {
+        // Some browsers report the first sliver on screen, and a figure taller
+        // than the screen never shows 70% of itself.
+        const fillsScreen =
+          rootBounds && intersectionRect.height >= rootBounds.height * 0.7;
+        if (intersectionRatio < 0.7 && !fillsScreen) return;
         observer.disconnect();
         setPlays(1);
       },
-      { threshold: 0.7 },
+      { threshold: [0.1, 0.3, 0.5, 0.7] },
     );
     observer.observe(ref.current);
     return () => observer.disconnect();

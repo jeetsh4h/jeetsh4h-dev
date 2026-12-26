@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Figure, FigureButton } from "./figure";
-import { usePlayOnView } from "./use-play-on-view";
+import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
 
 const PEOPLE = Array.from({ length: 30 }, (_, i) => i);
 const SPOTS = 3;
@@ -35,8 +35,9 @@ export default function Registration() {
   const [places, setPlaces] = useState<number[]>();
 
   useEffect(() => {
-    if (plays === 0) return;
-    const timer = setTimeout(() => setPlaces(shuffled()), 450);
+    const still = prefersReducedMotion();
+    if (plays === 0 && !still) return;
+    const timer = setTimeout(() => setPlaces(shuffled()), still ? 0 : 450);
     return () => clearTimeout(timer);
   }, [plays]);
 
@@ -46,14 +47,16 @@ export default function Registration() {
       label="30 people going for 3 spots at once"
       note="The purple ones got in, the rest are waitlisted."
       controls={
-        <FigureButton
-          onClick={() => {
-            setPlaces(undefined);
-            replay();
-          }}
-        >
-          Again
-        </FigureButton>
+        <div className="motion-reduce:hidden">
+          <FigureButton
+            onClick={() => {
+              setPlaces(undefined);
+              replay();
+            }}
+          >
+            Again
+          </FigureButton>
+        </div>
       }
     >
       <p className="mb-3 text-sm">

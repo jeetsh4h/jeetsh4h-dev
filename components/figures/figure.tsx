@@ -56,8 +56,9 @@ export function FigureButton({
     >
       <span
         className={cn(
-          "border-b-2 border-transparent pb-1 transition-colors group-hover/button:border-border group-aria-pressed/button:border-primary",
-          pressed === undefined && "border-border text-accent-readable",
+          "border-b-2 border-border pb-1 transition-colors group-hover/button:border-subtext group-aria-pressed/button:border-primary",
+          pressed === undefined && "text-accent-readable",
+          pressed === false && "border-dotted border-subtext/60",
         )}
       >
         {children}

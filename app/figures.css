@@ -14,7 +14,7 @@
 }
 
 .figure-range {
-  height: 1.5rem;
+  height: 2.75rem;
   appearance: none;
   cursor: pointer;
   background: linear-gradient(var(--input) 0 0) center / 100% 0.375rem no-repeat;
@@ -52,8 +52,10 @@
     animation-delay: 766ms;
   }
 
-  [data-waiting] * {
-    animation-play-state: paused !important;
+  @media (scripting: enabled) {
+    [data-waiting] * {
+      animation-play-state: paused !important;
+    }
   }
 }
 

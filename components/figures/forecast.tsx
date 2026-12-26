@@ -76,7 +76,7 @@ export default function Forecast() {
   return (
     <Figure
       ref={ref}
-      label="My forecast of rain over India beside optical flow, one to six hours ahead"
+      label={`My forecast of rain over India beside ${beside === "flow" ? "optical flow" : "what fell"}, one to six hours ahead`}
       note="The maps are from 15 July 2022. The numbers are the overall error (RMSE) from my thesis in mm of rain an hour, so lower is better."
     >
       <div className="grid items-end gap-x-10 gap-y-4 min-[54rem]:grid-cols-2">
@@ -131,7 +131,12 @@ export default function Forecast() {
                 </div>
               ))}
             </dl>
-            <p className="text-xl font-bold text-primary-readable">{lower}</p>
+            <p className="text-xl font-bold text-primary-readable">
+              {lower}
+              <span className="block text-xs font-normal text-subtext">
+                than optical flow
+              </span>
+            </p>
           </div>
           <div
             aria-hidden="true"
@@ -178,7 +183,7 @@ export default function Forecast() {
           min={0}
           max={LAST}
           value={step}
-          aria-valuetext={`${ahead}, ${lower}`}
+          aria-valuetext={`${ahead}, error ${lower} than optical flow`}
           onChange={(event) => {
             clearInterval(timer.current);
             setDrawn(LAST);

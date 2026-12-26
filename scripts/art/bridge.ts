@@ -2,11 +2,11 @@
    left and the Brooklyn Bridge on the right, sharing one road. Landmarks are
    typed out below, so changing a character changes a pixel. */
 
-export const WIDTH = 528;
+const WIDTH = 528;
 export const HEIGHT = 106;
 /** The road surface, the waterline, and where Mumbai becomes New York. */
 export const ROAD = 76;
-export const WATER = 88;
+const WATER = 88;
 export const MIDDLE = 264;
 
 /** Far to near, then the two lights. Colours live in palette.ts. */

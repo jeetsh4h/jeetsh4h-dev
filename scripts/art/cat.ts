@@ -77,7 +77,6 @@ export const CENTRES = [
   [325, -10],
   [379, -10],
 ] as const;
-export const MAX_TRAVEL = { x: 5, y: 2 };
 export const EYES: Paths = [
   [
     "lamp",

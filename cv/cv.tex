@@ -1,6 +1,7 @@
 % The full CV, built to public/cv.pdf.
 \documentclass{article}
 \usepackage{style}
+\geometry{includefoot,footskip=0.25in}
 \hypersetup{pdftitle={Jeet Shah’s CV},pdfsubject={Software engineering and research}}
 \fancyfoot[L]{\footnotesize\color{muted}Jeet Shah’s CV. Last updated: December 26, 2026}
 \fancyfoot[R]{\footnotesize\color{muted}\thepage}
@@ -24,7 +25,7 @@
 \heading{Engineering Experience}
 \position{Columbia Software Solutions}{Software Engineer (Student organization)}{Oct 2026 -- Present}
 \begin{itemize}
-  \item Building a directory and sign-up system for Santa's Knights with Next.js and Supabase. People find free fitness classes in New York City, sign up or join a waitlist, and hosts check them in at the door.
+  \item Building a directory and sign-up system for Santa's Knights with Next.js and Supabase. People will find free martial arts classes in New York City, sign up or join a waitlist, and hosts will check them in at the door.
   \item Used PostgreSQL transactions to prevent overbooking and tested 30 people going for three spots at once: three got in and 27 were waitlisted.
 \end{itemize}
 
@@ -151,11 +152,11 @@ Supervisor: Kaushik Gopalan.
 \heading{Projects}
 \project{Nilakan Programming Language}{https://nilakan.jeetsh4h.workers.dev}{Website}
 \made{Research collaboration · Public documentation and playground · TypeScript · Chevrotain · Monaco · Playwright}
-Co-designed the language with Prof. Aamod Sane and Prajas Naik. It uses Python-like syntax and indentation-based blocks. I am in charge of the TypeScript implementation: the parser, static checks, interpreter, runtime diagnostics, CLI, documentation, browser playground, and cross-browser tests. Prajas implemented the raylib graphics and a trace worksheet. The work is done with coding agents (Codex and Claude Code), and I direct, review and test their work.
+Co-designed the language with Prof. Aamod Sane and Prajas Naik. It uses Python-like syntax and indentation-based blocks. I am in charge of the TypeScript implementation: the parser, static checks, interpreter, runtime diagnostics, CLI, documentation, browser playground, and cross-browser tests. Prajas implemented the raylib graphics and a trace worksheet. I use coding agents (Codex and Claude Code) for much of my part, and I direct, review and test their work.
 
 \project{vLLM Cache Connector}{https://networks-for-ai-coms6998-hw.github.io/project-shadows/}{Team dashboard}
-\made{Columbia course team project · Python · PyTorch}
-Built the vLLM cache connector. Batching the cache protection step in PyTorch cut average protection and recovery time from 156.6 to 38.3 ms in our benchmark with 1,024-token Llama 3.1 8B caches.
+\made{Columbia course team project · Python · PyTorch · vLLM}
+Built the vLLM cache connector. Separately, batching the cache protection step in PyTorch cut average protection and recovery time from 156.6 to 38.3 ms in a laptop GPU benchmark with synthetic 1,024-token caches sized for Llama 3.1 8B.
 
 \project{Microsoft PowerToys}{https://github.com/microsoft/PowerToys/pull/52951}{Open pull request}
 \made{C++ · Windows}
@@ -225,7 +226,7 @@ Supported class scheduling and registration for classes and students, and helped
 
 \skill{Backend and data}{FastAPI, Pydantic, asyncio, PostgreSQL (PL/pgSQL, row-level security), Supabase, Convex, SQLite, data ingestion and reconciliation}
 
-\skill{ML and scientific computing}{PyTorch, TensorFlow/Keras, scikit-learn, OpenCV, NumPy, pandas, h5py/HDF5, retrieval-augmented generation, ConvLSTM, ConvGRU, conditional GANs, variational autoencoders}
+\skill{ML and scientific computing}{PyTorch, vLLM, TensorFlow/Keras, scikit-learn, OpenCV, NumPy, pandas, h5py/HDF5, retrieval-augmented generation, ConvLSTM, ConvGRU, conditional GANs, variational autoencoders}
 
 \skill{Testing}{pytest, Vitest, Jest, React Native Testing Library, Playwright}
 

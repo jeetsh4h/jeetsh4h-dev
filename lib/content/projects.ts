@@ -6,7 +6,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "vLLM runs large language models and keeps a cache of your prompt to save time. If someone else gets hold of that cache, they can work out what you asked.",
     description:
-      "I built a connector that protects it, for a group project at Columbia. Batching the layers in PyTorch brought the average time to protect and recover a cache down from 156.6 to 38.3 ms. That is for 1,024-token Llama 3.1 8B caches.",
+      "I built a connector that protects it, for a group project at Columbia. I also tried batching the layers in PyTorch, and the average time to protect and recover a cache went from 156.6 to 38.3 ms. That is on a laptop GPU, with synthetic 1,024-token caches the size of Llama 3.1 8B’s.",
     links: [
       {
         label: "Our results",
@@ -22,7 +22,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Nilakan is a programming language for people who have never programmed before. I co-designed it with Prof. Aamod Sane and Prajas Naik.",
     description:
-      "I am in charge of the interpreter and the editor. I use coding agents (Codex and Claude Code) for a lot of it, and somehow the two still ended up disagreeing over an apostrophe. The interpreter read c.next' as the next value of c.next. The editor thought I had started a string and coloured the next line too. I have since convinced it otherwise.",
+      "I am in charge of the interpreter and the editor. I use coding agents (Codex and Claude Code) for a lot of it, and I do read and test what they write and not just mash accept. Somehow the interpreter and the editor still ended up disagreeing over an apostrophe. The interpreter read c.next' as the next value of c.next. The editor thought I had started a string and coloured the next line too. I have since convinced it otherwise.",
     links: [
       {
         label: "Try and break it!",
@@ -37,7 +37,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "Ladybird",
     description:
-      "Right click on a link in Ladybird and you will find an option to open it in a new window. I added that! The two versions of the browser (Qt and AppKit) share the same menu action.",
+      "Right-click on a link in Ladybird and you will find an option to open it in a new window. I added that! The two versions of the browser (Qt and AppKit) share the same menu action.",
     links: [
       {
         label: "Merged PR #8009",
@@ -86,7 +86,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "jeetsh4h.dev",
     description:
-      "There are quite a few Jeet Shahs on the internet. I would very much like to be the first one you find, so here we are.",
+      "I would very much like to be the first Jeet Shah you find on the internet, so here we are.",
     links: [
       { label: "Repository", href: "https://github.com/jeetsh4h/jeetsh4h-dev" },
     ],

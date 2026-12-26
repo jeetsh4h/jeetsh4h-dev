@@ -9,7 +9,7 @@ export const ROAD = 76;
 export const WATER = 88;
 export const MIDDLE = 264;
 
-/** Far to near, then the two lights. Colours live in app/hero.css. */
+/** Far to near, then the two lights. Colours live in palette.ts. */
 export type Tone =
   | "far"
   | "mid"

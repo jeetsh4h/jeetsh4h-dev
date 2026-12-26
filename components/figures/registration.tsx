@@ -5,11 +5,8 @@ import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 import { vars } from "../sprite";
 import { Figure, FigureButton } from "./figure";
-import {
-  onReducedMotion,
-  prefersReducedMotion,
-  usePlayOnView,
-} from "./use-play-on-view";
+import { onReducedMotion, prefersReducedMotion } from "../motion";
+import { usePlayOnView } from "./use-play-on-view";
 
 const PEOPLE = Array.from({ length: 30 }, (_, i) => i);
 const SPOTS = 3;

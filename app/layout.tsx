@@ -5,7 +5,6 @@ import { Atkinson_Hyperlegible_Mono, Crafty_Girls } from "next/font/google";
 import Footer from "@/components/footer";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { ABOUT } from "@/lib/content/about";
 import { SEO } from "@/lib/content/seo";
 import { sharing } from "@/lib/sharing";
@@ -19,6 +18,8 @@ const craftyGirls = Crafty_Girls({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-hand",
+  // Only a few notes far down the page.
+  preload: false,
   display: "swap",
 });
 
@@ -96,12 +97,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>
-            <div className="flex min-h-dvh flex-col">
-              <div className="flex flex-1 flex-col">{children}</div>
-              <Footer className="mt-16" />
-            </div>
-          </TooltipProvider>
+          <div className="flex min-h-dvh flex-col">
+            <div className="flex flex-1 flex-col">{children}</div>
+            <Footer className="mt-16" />
+          </div>
         </ThemeProvider>
         {process.env.VERCEL_PROJECT_ID && (
           <>

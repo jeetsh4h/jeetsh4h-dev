@@ -8,7 +8,8 @@ export default function Text({ children }: { children: string }) {
     i % 2 ?
       <span
         key={i}
-        className="whitespace-nowrap"
+        // With very large text there may be no room for that.
+        className="min-[18rem]:whitespace-nowrap"
       >
         {part}
       </span>

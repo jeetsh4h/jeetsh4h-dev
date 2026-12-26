@@ -145,7 +145,7 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
               <Badge>Updated {formatEntryDate(entry.updatedAt)}</Badge>
             )}
           </div>
-          <h1 className="text-3xl font-bold tracking-normal text-primary md:text-5xl">
+          <h1 className="text-[min(1.875rem,10vw)] font-bold tracking-normal text-primary md:text-5xl">
             {entry.title}
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">

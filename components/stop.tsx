@@ -9,6 +9,10 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import {
+  onReducedMotion,
+  prefersReducedMotion,
+} from "./figures/use-play-on-view";
 import { hurry } from "./motion";
 import Sprite, { Person, vars } from "./sprite";
 
@@ -131,19 +135,16 @@ function useTrain() {
       withdraw(mine);
       depart(mine);
     };
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const calmDown = () => {
-      if (!still.matches) return;
+    const forget = onReducedMotion(() => {
       giveUp();
       setState("done");
-    };
-    still.addEventListener("change", calmDown);
-    if (!still.matches) {
+    });
+    if (!prefersReducedMotion()) {
       watch();
       window.addEventListener("resize", watch);
     }
     return () => {
-      still.removeEventListener("change", calmDown);
+      forget();
       giveUp();
     };
   }, []);

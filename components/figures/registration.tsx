@@ -5,7 +5,11 @@ import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 import { vars } from "../sprite";
 import { Figure, FigureButton } from "./figure";
-import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
+import {
+  onReducedMotion,
+  prefersReducedMotion,
+  usePlayOnView,
+} from "./use-play-on-view";
 
 const PEOPLE = Array.from({ length: 30 }, (_, i) => i);
 const SPOTS = 3;
@@ -32,23 +36,34 @@ function shuffled() {
   return order;
 }
 
+/** How it ends for anybody who never sees it play. */
+const FINISHED = PEOPLE.map((i) => (i * 7 + 11) % PEOPLE.length);
+
 export default function Registration() {
   const { ref, plays, replay } = usePlayOnView();
-  const [places, setPlaces] = useState<number[]>();
+  const [places, setPlaces] = useState<number[] | undefined>(FINISHED);
 
   useEffect(() => {
-    const still = prefersReducedMotion();
-    if (plays === 0 && !still) return;
-    const timer = setTimeout(
-      () => setPlaces((now) => (still && now) || shuffled()),
-      still ? 0 : 450,
-    );
-    return () => clearTimeout(timer);
+    if (prefersReducedMotion()) return;
+    const gather = requestAnimationFrame(() => setPlaces(undefined));
+    const open = plays ? setTimeout(() => setPlaces(shuffled()), 450) : 0;
+    const stop = () => {
+      cancelAnimationFrame(gather);
+      clearTimeout(open);
+    };
+    const forget = onReducedMotion(() => {
+      stop();
+      setPlaces((now) => now ?? FINISHED);
+    });
+    return () => {
+      stop();
+      forget();
+    };
   }, [plays]);
 
   // Paper shows how it ends.
   useEffect(() => {
-    const finish = () => flushSync(() => setPlaces((now) => now || shuffled()));
+    const finish = () => flushSync(() => setPlaces((now) => now ?? FINISHED));
     window.addEventListener("beforeprint", finish);
     return () => window.removeEventListener("beforeprint", finish);
   }, []);
@@ -60,14 +75,7 @@ export default function Registration() {
       note="The purple ones got in, the rest are waitlisted."
       controls={
         <div className="motion-reduce:hidden">
-          <FigureButton
-            onClick={() => {
-              setPlaces(undefined);
-              replay();
-            }}
-          >
-            Again
-          </FigureButton>
+          <FigureButton onClick={replay}>Again</FigureButton>
         </div>
       }
     >

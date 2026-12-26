@@ -9,7 +9,10 @@ import {
   type MouseEvent,
 } from "react";
 import Sprite, { vars } from "./sprite";
-import { prefersReducedMotion } from "./figures/use-play-on-view";
+import {
+  onReducedMotion,
+  prefersReducedMotion,
+} from "./figures/use-play-on-view";
 
 type Pose = {
   at: number;
@@ -84,6 +87,12 @@ export function usePet() {
     play(NUDGE, wait);
     later(() => setPose(null), wait + 630);
   }
+
+  const settle = useEffectEvent(() => {
+    clear();
+    setPose(pressedAt.current === undefined ? null : HELD);
+  });
+  useEffect(() => onReducedMotion(settle), []);
 
   // Switching windows can swallow the moment you let go.
   const letGo = useEffectEvent(release);
@@ -193,12 +202,20 @@ function useGaze() {
     drawing.addEventListener("animationstart", start);
     header.addEventListener("pointermove", follow);
     header.addEventListener("pointerleave", leave);
-    return () => {
+    const stop = () => {
       clearInterval(timer);
       clearTimeout(idle);
       drawing.removeEventListener("animationstart", start);
       header.removeEventListener("pointermove", follow);
       header.removeEventListener("pointerleave", leave);
+    };
+    const forget = onReducedMotion(() => {
+      stop();
+      setLook(resting);
+    });
+    return () => {
+      stop();
+      forget();
     };
   }, []);
   return { ref, look };
@@ -235,9 +252,17 @@ function useNap() {
     const signs = ["pointermove", "pointerdown", "keydown", "scroll"];
     for (const sign of signs)
       window.addEventListener(sign, stir, { passive: true });
-    return () => {
+    const stop = () => {
       timers.forEach(clearTimeout);
       for (const sign of signs) window.removeEventListener(sign, stir);
+    };
+    const forget = onReducedMotion(() => {
+      stop();
+      setNap(null);
+    });
+    return () => {
+      stop();
+      forget();
     };
   }, []);
 

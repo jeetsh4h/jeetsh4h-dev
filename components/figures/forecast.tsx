@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Figure, FigureButton } from "./figure";
-import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
+import {
+  onReducedMotion,
+  prefersReducedMotion,
+  usePlayOnView,
+} from "./use-play-on-view";
 
 /* Real frames from figures 11 to 13 of the thesis (jeetsh4h/DISS384), as one
    sheet: a column every half hour, a row each for what fell, the ConvLSTM and
@@ -56,21 +60,34 @@ export default function Forecast() {
   const [step, setStep] = useState(LAST);
   const [drawn, setDrawn] = useState(LAST);
   const [beside, setBeside] = useState<"flow" | "actual">("flow");
-  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
+  /** Stops the film. */
+  const stop = useRef<() => void>(undefined);
+  /** From the first touch, the hour is theirs. */
+  const touched = useRef(false);
 
   useEffect(() => {
-    if (plays === 0 || prefersReducedMotion()) return;
+    if (plays === 0 || touched.current || prefersReducedMotion()) return;
     let next = 0;
     const draw = () => {
       setStep(next);
       setDrawn(next);
-      if (++next > LAST) clearInterval(timer.current);
+      if (++next > LAST) clearInterval(timer);
     };
-    timer.current = setInterval(draw, 330);
+    const timer = setInterval(draw, 330);
     const first = requestAnimationFrame(draw);
-    return () => {
-      clearInterval(timer.current);
+    stop.current = () => {
+      clearInterval(timer);
       cancelAnimationFrame(first);
+    };
+    const forget = onReducedMotion(() => {
+      if (touched.current) return;
+      stop.current?.();
+      setStep(LAST);
+      setDrawn(LAST);
+    });
+    return () => {
+      stop.current?.();
+      forget();
     };
   }, [plays]);
 
@@ -191,7 +208,8 @@ export default function Forecast() {
           value={step}
           aria-valuetext={`${ahead}, error ${lower} than optical flow`}
           onChange={(event) => {
-            clearInterval(timer.current);
+            touched.current = true;
+            stop.current?.();
             setDrawn(LAST);
             setStep(Number(event.target.value));
           }}

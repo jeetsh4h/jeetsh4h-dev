@@ -4,7 +4,7 @@ import {
   type PublishedDiaryEntrySummary,
 } from "@/lib/diary/metadata";
 import Text from "./text";
-import { sectionRowClassName, sectionMetaClassName } from "./ui/section";
+import { sectionMetaClassName } from "./ui/section";
 
 const formatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -20,7 +20,7 @@ export default function DiaryPreview({
 }) {
   return (
     <Link
-      className={sectionRowClassName + " group"}
+      className="group block space-y-1"
       href={"/diary/" + entry.slug}
     >
       <time

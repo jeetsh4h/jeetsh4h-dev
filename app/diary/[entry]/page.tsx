@@ -136,7 +136,7 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
 
       <article
         id="main-content"
-        className="mx-auto max-w-3xl px-6 pb-12 pt-3 md:pb-16 md:pt-6"
+        className="mx-auto max-w-3xl px-5 sm:px-7 pb-12 pt-3 md:pb-16 md:pt-6"
       >
         <header className="mb-10 space-y-5 border-l-2 border-accent pl-4">
           <div className="flex flex-wrap items-center gap-2">

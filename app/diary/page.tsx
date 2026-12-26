@@ -31,7 +31,7 @@ export default async function DiaryPage() {
       <PageNav />
       <div
         id="main-content"
-        className="mx-auto max-w-4xl px-6 pb-12 pt-3 md:pt-6"
+        className="mx-auto max-w-4xl px-5 sm:px-7 pb-12 pt-3 md:pt-6"
       >
         <header className="flex flex-wrap items-end justify-between border-b border-border pb-3">
           <h1 className="big">diary</h1>

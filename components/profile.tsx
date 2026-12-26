@@ -30,7 +30,7 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
               links={ABOUT.textLinks}
             />
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 sm:gap-x-6">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 min-[24rem]:gap-x-4 lg:gap-x-6">
             <a
               href="/resume.pdf"
               className={buttonVariants({
@@ -48,7 +48,7 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
               <a
                 key={href}
                 href={href}
-                className="inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] text-primary-readable underline-offset-4 hover:underline sm:text-sm"
+                className="inline-flex min-h-11 min-w-6 items-center justify-center gap-1.5 text-[0.8125rem] text-primary-readable underline-offset-4 hover:underline sm:text-sm"
               >
                 <Icon
                   className="hidden size-5 sm:block"

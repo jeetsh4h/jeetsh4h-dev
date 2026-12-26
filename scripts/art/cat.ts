@@ -1,4 +1,4 @@
-import type { Paths } from "./cast";
+import type { Paths } from "./cast.ts";
 type Band = [y: number, halfWidth: number];
 function bands(x: number, rows: Band[]): string {
   return rows

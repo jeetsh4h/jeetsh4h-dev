@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./figures.css";
+@import "./sprite.css";
 @import "./ride.css";
 @import "./hero.css";
 @import "./pointers.css";
@@ -235,15 +236,16 @@
   }
 }
 
-body:has(main[data-diary]) footer::before {
-  content: "";
+/* It keeps the diary company. */
+.footer-cat {
+  --px: 3px;
   position: absolute;
   bottom: 100%;
   right: 12%;
-  width: 100px;
-  height: 100px;
-  transform: translateY(36px);
+  width: calc(18 * var(--px));
+  height: calc(28 * var(--px));
   pointer-events: none;
-  background: url("/cat.png") center / contain no-repeat;
-  image-rendering: pixelated;
+}
+body:not(:has(main[data-diary])) .footer-cat {
+  display: none;
 }

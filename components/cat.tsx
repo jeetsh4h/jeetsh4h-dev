@@ -8,20 +8,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import {
-  BLINK,
-  BODY,
-  CENTRES,
-  EYES,
-  HALF_BLINK,
-  HALF_PUPILS,
-  HEAD,
-  MAX_TRAVEL,
-  PUPIL,
-  TAIL,
-} from "./cat-drawing";
-import { ME } from "./jeet";
-import { layer } from "./person";
+import Sprite from "./sprite";
 import { prefersReducedMotion } from "./figures/use-play-on-view";
 
 type Pose = {
@@ -132,17 +119,26 @@ export function usePet() {
   return [pose, petting] as const;
 }
 
+/** Where the pupils rest, and how far they go. */
+const EYES = [325, 379],
+  EYE_LEVEL = -10;
+const MAX_TRAVEL = { x: 5, y: 2 };
 const resting = { x: -4, y: 2 };
+/** Moves something by whole pixels of the drawing. */
+const by = (x: number, y: number) => ({
+  transform: `translate(calc(${x} * var(--px)), calc(${y} * var(--px)))`,
+});
 function useGaze() {
-  const ref = useRef<SVGGElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [look, setLook] = useState(resting);
 
   useEffect(() => {
     const cat = ref.current;
     const header = cat?.closest("header");
-    const drawing = cat?.ownerSVGElement;
+    const drawing = cat?.parentElement;
     const taxi = drawing?.querySelector(".bridge-taxi");
-    if (!cat || !header || !drawing || !taxi || prefersReducedMotion()) return;
+    const eyes = cat?.querySelector<HTMLElement>(".cat-open > .sprite");
+    if (!header || !drawing || !taxi || !eyes || prefersReducedMotion()) return;
     const fine = window.matchMedia("(any-pointer: fine)");
     let pointer: PointerEvent | null = null;
     let idle: number;
@@ -150,17 +146,13 @@ function useGaze() {
     let current = resting;
 
     function watch() {
-      const matrix = cat?.getScreenCTM();
-      const box = pointer ? null : taxi?.getBoundingClientRect();
-      if (!matrix) return;
-      const target =
-        pointer ? new DOMPoint(pointer.clientX, pointer.clientY)
-        : box ? new DOMPoint(box.right, box.top + box.height / 2)
-        : null;
-      if (!target) return;
-      const point = target.matrixTransform(matrix.inverse());
-      const dx = point.x - 352,
-        dy = point.y + 10;
+      const middle = eyes!.getBoundingClientRect();
+      const box = pointer ? null : taxi!.getBoundingClientRect();
+      const size = middle.width / 84;
+      const x0 = middle.left + middle.width / 2,
+        y0 = middle.top + middle.height / 2;
+      const dx = ((pointer?.clientX ?? box!.right) - x0) / size,
+        dy = ((pointer?.clientY ?? box!.top + box!.height / 2) - y0) / size;
       const distance = Math.max(60, Math.hypot(dx, dy));
       const x = Math.round((dx * MAX_TRAVEL.x) / distance);
       const y = Math.round((dy * MAX_TRAVEL.y) / distance);
@@ -215,48 +207,44 @@ function useGaze() {
 export default function Cat({ pose }: { pose: Pose | null }) {
   const { ref, look } = useGaze();
   return (
-    <g
+    <div
       ref={ref}
       className="cat"
       data-eyes={pose?.eyes}
     >
-      {layer(TAIL[pose?.flick ? 1 : 0])}
-      {layer(BODY)}
-      <g transform={`translate(0 ${pose?.y ?? 0})`}>
-        {layer(HEAD)}
-        <g className="cat-open">
-          {layer(EYES)}
-          {CENTRES.map(([x, y]) => (
-            <g
+      <Sprite name={pose?.flick ? "cat-tail-flick" : "cat-tail"} />
+      <Sprite name="cat-body" />
+      <div style={by(0, pose?.y ?? 0)}>
+        <Sprite name="cat-head" />
+        <div className="cat-open">
+          <Sprite name="cat-eyes" />
+          {EYES.map((x) => (
+            <div
               key={x}
-              className="cat-pupil"
-              transform={`translate(${x + look.x} ${y + look.y})`}
+              style={by(x + look.x, EYE_LEVEL + look.y)}
             >
-              {layer(PUPIL)}
-            </g>
+              <Sprite name="cat-pupil" />
+            </div>
           ))}
-        </g>
-        <g className="cat-half cat-pupil">
-          {layer(HALF_BLINK)}
-          <g transform={`translate(${Math.max(-4, Math.min(4, look.x))} 0)`}>
-            {layer(HALF_PUPILS)}
-          </g>
-        </g>
-        <g className="cat-blink">{layer(BLINK)}</g>
-        <g
-          className="me"
-          transform="translate(332 -87)"
+        </div>
+        <div className="cat-half">
+          <Sprite name="cat-half" />
+          <div style={by(Math.max(-4, Math.min(4, look.x)), 0)}>
+            <Sprite name="cat-half-pupils" />
+          </div>
+        </div>
+        <Sprite
+          name="cat-blink"
+          className="cat-blink"
+        />
+        <Sprite name="me" />
+        <div
+          className="me-blink"
+          data-blink={pose?.blink}
         >
-          {layer(ME.legs)}
-          {layer(ME.happy)}
-          <g
-            className="me-blink"
-            data-blink={pose?.blink}
-          >
-            {layer(ME.blinking)}
-          </g>
-        </g>
-      </g>
-    </g>
+          <Sprite name="me-blink" />
+        </div>
+      </div>
+    </div>
   );
 }

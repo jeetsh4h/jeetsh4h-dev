@@ -510,14 +510,17 @@ export const RAT = {
     [S, 8, 11, 2, 2],
     [S, 11, 11, 2, 2],
   ]),
-  slice: ratty([
-    ...Array.from(
-      { length: 10 },
-      (_, i): Rect => [L, 19 + i, 8 - Math.ceil(i / 2), 1, i + 1],
-    ),
-    ["#c98a54", 29, 2, 2, 11],
-    ["red", 23, 7, 2, 2],
-    ["red", 26, 5, 2, 2],
-    ["red", 26, 9, 2, 2],
-  ]),
+  /** It bumps along the ground. */
+  slice: [0, -1].map((y) =>
+    ratty([
+      ...Array.from(
+        { length: 10 },
+        (_, i): Rect => [L, 19 + i, 8 + y - Math.ceil(i / 2), 1, i + 1],
+      ),
+      ["#c98a54", 29, 2 + y, 2, 11],
+      ["red", 23, 7 + y, 2, 2],
+      ["red", 26, 5 + y, 2, 2],
+      ["red", 26, 9 + y, 2, 2],
+    ]),
+  ),
 };

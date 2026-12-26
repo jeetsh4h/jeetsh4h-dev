@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
-import { vars } from "../person";
+import { vars } from "../sprite";
 import { Figure, FigureButton } from "./figure";
 import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
 

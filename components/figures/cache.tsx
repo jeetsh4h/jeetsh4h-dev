@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { Figure, FigureButton } from "./figure";
 import { usePlayOnView } from "./use-play-on-view";
-import { CAT_SIT } from "../cast";
-import Person from "../person";
+import Sprite from "../sprite";
 
 /* Real output from the team's tests: the same attack on the same prompt
    (Llama 3.2 1B, inversion, first layer), with and without KV-Cloak. */
@@ -34,8 +33,8 @@ export default function Cache() {
     >
       <div className="relative rounded-md border border-border bg-card px-4 pb-1 pt-4 text-sm sm:px-5">
         {!isProtected && (
-          <div className="absolute bottom-0 right-4 h-14 w-9">
-            <Person sprite={CAT_SIT} />
+          <div className="absolute bottom-0 right-4 h-14 w-9 [--px:2px]">
+            <Sprite name="cat-sit" />
           </div>
         )}
         <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-3">

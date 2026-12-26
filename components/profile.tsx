@@ -1,14 +1,20 @@
+import { preload } from "react-dom";
 import { IconFileCv, IconFileText } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button-variants";
 import { ABOUT } from "@/lib/content/about";
 import { SOCIALS } from "@/lib/content/socials";
+import dark from "@/app/art/dark.png";
+import light from "@/app/art/light.png";
 import Bridge from "./bridge";
 import ThemeToggle from "./theme-toggle";
 import Text from "./text";
 import LinkedText from "./linked-text";
 
 export default function Profile() {
+  for (const [scheme, { src }] of Object.entries({ dark, light }))
+    preload(src, { as: "image", media: `(prefers-color-scheme: ${scheme})` });
+
   return (
     <header className="relative">
       <div className="absolute right-0 top-0 z-20">

@@ -9,36 +9,29 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import {
-  BELL,
-  BELL_POST,
-  CAR,
-  CAST,
-  DOORWAYS,
-  FLOURISH,
-  INSIDE,
-  LIFT,
-  SHELL,
-  type Who,
-} from "./cast";
 import { hurry } from "./motion";
-import Person, { layer, vars } from "./person";
+import Sprite, { Person, vars } from "./sprite";
 
-/** Where everyone sits, and which door they use. Jeet gets the front. */
-const SEATS: Record<Who, [x: number, door: number]> = {
-  jeet: [167, 4],
-  mat: [43, 1],
-  cane: [21, 1],
-  gi: [-1, 0],
-  laptop: [105, 3],
-  senior: [83, 3],
-  cat: [58, 2],
-  umbrella: [145, 5],
-  student: [123, 4],
+/** Where everyone sits, which door they use, and how far up they sit to look
+    out of the window. Drawn oldest first, so Jeet is always aboard. */
+const SEATS = {
+  jeet: { x: 167, door: 4, lift: 0 },
+  mat: { x: 43, door: 1, lift: 0 },
+  cane: { x: 21, door: 1, lift: 0 },
+  gi: { x: -1, door: 0, lift: 4 },
+  laptop: { x: 105, door: 3, lift: 3 },
+  senior: { x: 83, door: 3, lift: 0 },
+  cat: { x: 58, door: 2, lift: 8 },
+  umbrella: { x: 145, door: 5, lift: 0 },
+  student: { x: 123, door: 4, lift: 0 },
 };
-/** Drawn oldest first, so Jeet is always aboard. */
+export type Who = keyof typeof SEATS;
 const ORDER = Object.keys(SEATS) as Who[];
-const doorOf = (who: Who) => DOORWAYS[SEATS[who][1]] - 5;
+
+/** Three carriages, with two doors each. */
+const CARRIAGE = 62;
+const DOORWAYS = [15, 37, 77, 99, 139, 161];
+const doorOf = (who: Who) => DOORWAYS[SEATS[who].door] - 5;
 
 type State = "done" | "waiting" | "go" | "gone";
 
@@ -178,24 +171,13 @@ function useTrain() {
 
 /** Calls the train back. It is part of the platform, so it is always there. */
 function Bell({ call }: { call: () => void }) {
-  const flourish = (
-    <svg
-      viewBox="0 0 21 3"
-      shapeRendering="crispEdges"
-    >
-      {layer(FLOURISH)}
-    </svg>
-  );
   return (
     <div className="bell">
-      <svg
-        viewBox="0 0 19 39"
-        shapeRendering="crispEdges"
-        aria-hidden="true"
-      >
-        {layer(BELL_POST)}
-        <g className="ringer">{layer(BELL)}</g>
-      </svg>
+      <Sprite name="bell-post" />
+      <Sprite
+        name="bell"
+        className="ringer"
+      />
       <button
         type="button"
         aria-label="Call the train back"
@@ -205,9 +187,9 @@ function Bell({ call }: { call: () => void }) {
           className="prompt"
           aria-hidden="true"
         >
-          {flourish}
+          <Sprite name="flourish" />
           CALL
-          {flourish}
+          <Sprite name="flourish" />
         </span>
       </button>
     </div>
@@ -227,12 +209,7 @@ function Train({
       className="train"
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 186 34"
-        shapeRendering="crispEdges"
-      >
-        {layer(INSIDE)}
-      </svg>
+      <Sprite name="inside" />
       {riders.map((who, i) => {
         const timing = styleFor(who, i);
         return (
@@ -241,15 +218,15 @@ function Train({
             className={`who inside ${timing ? "new walks" : ""}`}
             style={{
               ...vars({
-                "--x": SEATS[who][0],
-                "--y": 4 + (LIFT[who] ?? 0),
+                "--x": SEATS[who].x,
+                "--y": 4 + SEATS[who].lift,
                 // All of the cat fits in a window.
                 "--tuck": who === "cat" ? 0 : 3,
               }),
               ...timing,
             }}
           >
-            <Person sprite={CAST[who]} />
+            <Person name={who} />
           </div>
         );
       })}
@@ -262,12 +239,7 @@ function Train({
           />
         )),
       )}
-      <svg
-        viewBox="0 0 186 34"
-        shapeRendering="crispEdges"
-      >
-        {layer(SHELL)}
-      </svg>
+      <Sprite name="shell" />
     </div>
   );
 }
@@ -291,7 +263,7 @@ export function Stop({
     : ORDER.filter((who) => !EARLY.includes(who));
   // The one in the middle clears the shared door before the other two move.
   const timing = (i: number, who: Who) => {
-    const start = SEATS[who][0] + [0, 0, 3][i];
+    const start = SEATS[who].x + [0, 0, 3][i];
     return vars({
       "--start": start,
       "--door": doorOf(who),
@@ -308,7 +280,7 @@ export function Stop({
       className={`stop boards ${boarding.length ? "" : "passes"}`}
       // On a phone, the carriage they get into is the one you see.
       style={vars({
-        "--car": Math.floor(SEATS[riders[0]][0] / CAR) * CAR,
+        "--car": Math.floor(SEATS[riders[0]].x / CARRIAGE) * CARRIAGE,
       })}
     >
       {children}
@@ -327,10 +299,7 @@ export function Stop({
               aria-hidden="true"
               style={timing(i, who)}
             >
-              <Person
-                sprite={CAST[who]}
-                outside
-              />
+              <Person name={who} />
             </div>
           ))}
         </div>

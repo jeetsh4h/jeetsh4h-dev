@@ -35,7 +35,7 @@ function JobRows({ jobs }: { jobs: ExperienceItem[] }) {
         >
           <div>
             <h3 className="text-lg font-bold leading-snug">{job.company}</h3>
-            <p className="text-balance text-sm text-subtext">{job.role}</p>
+            <p className="mt-1 text-balance text-sm text-subtext">{job.role}</p>
             <JobText job={job} />
           </div>
           <p className={sectionMetaClassName}>{formatPeriod(job.period)}</p>

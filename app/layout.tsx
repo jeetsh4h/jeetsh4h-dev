@@ -97,8 +97,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex min-h-dvh flex-col">
-            <div className="flex flex-1 flex-col">{children}</div>
+          <div className="flex min-h-dvh flex-col print:block">
+            <div className="flex flex-1 flex-col print:block">{children}</div>
             <Footer className="mt-16" />
           </div>
         </ThemeProvider>

@@ -39,12 +39,19 @@ const OUT: Partial<Record<Who, number>> = {
 const RIDERS = SPOTS.map(([who]) => who).filter((who) => !EARLY.includes(who));
 
 /** What I do on the bench, one after the other. */
-const LATELY: [doing: SpriteName, words: string][] = [
+const LATELY: [doing: SpriteName, words: string, link?: string][] = [
   ["jeet-game", "may you win all your 50/50s"],
+  ["jeet-headphones", "Weird\u00a0Fishes/\u200bArpeggi"],
   ["jeet-football", "força barça"],
+  ["jeet-headphones", "The\u00a0Adults Are\u00a0Talking"],
   ["jeet-navi", "devilwalk\u00a01, s1mple\u00a01"],
   ["jeet-chime", "fa ri doo la see ma net"],
-  ["jeet-book", "any book suggestions?"],
+  ["jeet-headphones", "Where\u00a0the Money\u00a0Flows"],
+  [
+    "jeet-book",
+    "any book suggestions?",
+    `${SOCIALS.find(({ label }) => label === "Email")!.href}?subject=book%20suggestion`,
+  ],
 ];
 
 const timing = (who: Who, x: number) => {
@@ -86,7 +93,7 @@ export default function LastStop({ children }: { children: ReactNode }) {
   const [who, setWho] = useState<Who>("jeet");
   const [lately, setLately] = useState(0);
   const [rat, setRat] = useState(false);
-  const [prop, doing] = LATELY[lately];
+  const [prop, doing, link] = LATELY[lately];
 
   /** Whoever the mouse is next to looks at it. */
   const lookAt = ({ currentTarget, clientX }: PointerEvent<HTMLElement>) => {
@@ -167,8 +174,13 @@ export default function LastStop({ children }: { children: ReactNode }) {
                     <span className="walker">
                       <Person name="jeet" />
                     </span>
-                    <span className="sitting">
+                    <span
+                      key={lately}
+                      className={`sitting ${prop === "jeet-headphones" ? "listening" : ""}`}
+                    >
                       <Person name={prop} />
+                      <Sprite name="music" />
+                      <Sprite name="music" />
                     </span>
                   </>
                 : <Person name={name} />}
@@ -180,7 +192,7 @@ export default function LastStop({ children }: { children: ReactNode }) {
               <div
                 key={name + lately}
                 className="who bubble pointer-events-none"
-                aria-hidden="true"
+                aria-hidden={name !== "jeet" || !link}
                 // Next to the lamp there is only room on the other side.
                 data-flip={x > 40 && x < 110}
                 style={vars({
@@ -193,7 +205,18 @@ export default function LastStop({ children }: { children: ReactNode }) {
                     : 4,
                 })}
               >
-                <Note>{name === "jeet" ? doing : words}</Note>
+                <Note>
+                  {name !== "jeet" ?
+                    words
+                  : link ?
+                    <a
+                      href={link}
+                      className="pointer-events-auto relative underline decoration-current/40 underline-offset-4 before:absolute before:-inset-3 hover:decoration-current"
+                    >
+                      {doing}
+                    </a>
+                  : doing}
+                </Note>
               </div>
             ),
           )}

@@ -494,6 +494,12 @@ button.who {
     scale: -1 1;
   }
 }
+@media (width < 24rem) {
+  .note {
+    left: calc(3 * var(--px));
+    font-size: 0.75rem;
+  }
+}
 @media (min-width: 40rem) {
   .note {
     font-size: 0.9375rem;
@@ -534,6 +540,41 @@ button.who {
 .leaves .sitting {
   position: absolute;
   inset: 0;
+}
+/* Headphones on: a few nods, and a couple of notes float off. */
+.sitting > .sprite {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listening .person > .sprite {
+    animation: walk 0.7s steps(1) 7;
+  }
+  .listening > .sprite {
+    left: calc(16 * var(--px));
+    top: calc(3 * var(--px));
+    animation: float 1.4s steps(1) 3;
+  }
+  .listening > .sprite + .sprite {
+    left: calc(-3 * var(--px));
+    animation-delay: 0.7s;
+  }
+}
+@keyframes float {
+  0%,
+  25%,
+  50% {
+    visibility: visible;
+  }
+  25% {
+    transform: translate(var(--px), calc(-3 * var(--px)));
+  }
+  50% {
+    transform: translateY(calc(-6 * var(--px)));
+  }
+  75%,
+  100% {
+    visibility: hidden;
+  }
 }
 .leaves[data-state="go"] .bubble {
   animation: show 0s 4s both;

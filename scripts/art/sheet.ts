@@ -12,15 +12,18 @@ import {
   INSIDE,
   JEET_SITTING,
   LAMP,
+  LISTENING,
+  MUSIC,
   PROPS,
   RAT,
   SHELL,
+  Z,
   draw,
   type Sprite,
 } from "./cast.ts";
 import * as cat from "./cat.ts";
 import { ME } from "./me.ts";
-import { THEMES, paletteOf } from "./palette.ts";
+import { type THEMES, paletteOf } from "./palette.ts";
 
 type Layer = readonly [string, string][];
 type Frame = {
@@ -28,8 +31,8 @@ type Frame = {
   family?: string;
   x?: number;
   y?: number;
-  /** A line in the page's colour, to keep it apart from what is behind. */
-  outlined?: boolean;
+  /** Lines around everything, from the inside out. */
+  around?: string[];
 };
 type Box = [x: number, y: number, w: number, h: number];
 /** Without a box, a drawing is cut to what is painted. */
@@ -50,8 +53,13 @@ const person = ({ body, stand, stride, out }: Sprite): Drawing => ({
 const each = <T>(things: Record<string, T>, to: (thing: T) => Drawing) =>
   Object.entries(things).map(([name, thing]) => [name, to(thing)] as const);
 
+const GLOW = ["eyes-near", "eyes-around", "eyes-around"];
+
 const DRAWINGS: Record<string, Drawing> = {
   cities: one([bridge.CITIES], "bridge"),
+  ...Object.fromEntries(
+    bridge.LIGHTS.map((wave, i) => [`lights-${i}`, one([wave], "night")]),
+  ),
   front: one(
     [bridge.CLOUDS, bridge.REFLECTIONS, bridge.LANDMARKS, bridge.BRIDGE],
     "bridge",
@@ -66,9 +74,13 @@ const DRAWINGS: Record<string, Drawing> = {
   "cat-tail-flick": one([cat.TAIL[1]]),
   "cat-body": one([cat.BODY]),
   "cat-head": one([cat.HEAD]),
-  "cat-eyes": one([cat.EYES]),
+  "cat-eyes": {
+    frames: [{ layers: [cat.EYES], family: "eyes", around: GLOW }],
+  },
   "cat-pupil": one([cat.PUPIL], "pupil"),
-  "cat-half": one([cat.HALF_BLINK]),
+  "cat-half": {
+    frames: [{ layers: [cat.HALF_BLINK], family: "eyes", around: GLOW }],
+  },
   "cat-half-pupils": one([cat.HALF_PUPILS], "pupil"),
   "cat-blink": one([cat.BLINK]),
   me: one([ME.legs, ME.happy], undefined, 332, -87),
@@ -82,6 +94,12 @@ const DRAWINGS: Record<string, Drawing> = {
       frames: [{ layers: [JEET_SITTING.stand, JEET_SITTING.body, draw(prop)] }],
     })).map(([prop, drawing]) => [`jeet-${prop}`, drawing]),
   ),
+  "jeet-headphones": {
+    box: BODY,
+    frames: LISTENING.map((nod) => ({ layers: [JEET_SITTING.stand, nod] })),
+  },
+  music: one([MUSIC]),
+  z: one([Z]),
   dog: person(DOG),
   "dog-tail": one([DOG_TAIL]),
   // Both pairs of legs, with the slice down and then up.
@@ -90,7 +108,8 @@ const DRAWINGS: Record<string, Drawing> = {
     frames: RAT.slice.flatMap((slice) =>
       [RAT.stand, RAT.stride].map((legs) => ({
         layers: [RAT.body, legs, slice],
-        outlined: true,
+        // In the page's colour, to keep it apart from the legs behind it.
+        around: ["background"],
       })),
     ),
   },
@@ -140,18 +159,18 @@ function* cells(d: string): Generator<[number, number]> {
 }
 
 /** Colour names by position, so both themes come from the same picture. */
-function paint({ layers, family, x = 0, y = 0, outlined }: Frame) {
+function paint({ layers, family, x = 0, y = 0, around = [] }: Frame) {
   const picture = new Map<string, string>();
   for (const [tone, d] of layers.flat())
     for (const [cx, cy] of cells(d))
       picture.set(`${cx + x},${cy + y}`, family ? `${family}-${tone}` : tone);
-  if (outlined)
+  for (const line of around)
     for (const key of [...picture.keys()]) {
       const [cx, cy] = key.split(",").map(Number);
       for (const dx of [-1, 0, 1])
         for (const dy of [-1, 0, 1]) {
           const next = `${cx + dx},${cy + dy}`;
-          if (!picture.has(next)) picture.set(next, "background");
+          if (!picture.has(next)) picture.set(next, line);
         }
     }
   return picture;
@@ -221,13 +240,16 @@ export const SIZE = { width: WIDTH, height };
 
 /** One byte per pixel, and the colours they stand for. The first is nothing. */
 export function paintSheet(theme: keyof typeof THEMES) {
-  const palette = paletteOf(THEMES[theme]);
+  const palette = paletteOf(theme);
   const colours = ["#000000"];
   const pixels = new Uint8Array(WIDTH * height);
   for (const [key, tone] of sheet) {
     const [x, y] = key.split(",").map(Number);
+    // Fixed colours need no palette, and the train shares some of the people's.
     const hex =
-      tone.match(/#.*/)?.[0] ?? palette[tone] ?? palette[tone.split("-")[1]];
+      tone.match(/#.*/)?.[0] ??
+      (tone in palette ? palette[tone] : palette[tone.split("-")[1]]);
+    if (hex === null) continue;
     if (!hex) throw new Error(`No colour called ${tone}`);
     let i = colours.indexOf(hex, 1);
     if (i < 0) i = colours.push(hex) - 1;

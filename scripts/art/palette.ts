@@ -6,6 +6,7 @@ type Theme = {
   note: string;
   bulb: string;
   lit: string;
+  eyes: string;
   snow: string;
   pink: string;
   teal: string;
@@ -23,6 +24,7 @@ export const THEMES = {
     note: "#f5bde6",
     bulb: "#eed49f",
     lit: "#eed49f",
+    eyes: "#ffe08f",
     snow: "#cad3f5",
     pink: "#f5bde6",
     teal: "#8bd5ca",
@@ -38,6 +40,7 @@ export const THEMES = {
     note: "#a72c84",
     bulb: "#df8e1d",
     lit: "#ffd970",
+    eyes: "#ffd970",
     // White snow would vanish on a white page.
     snow: "#7ba3f0",
     pink: "#ea76cb",
@@ -59,14 +62,20 @@ const mix = (over: string, percent: number, under: string) => {
     .join("")}`;
 };
 
-export function paletteOf(theme: Theme): Record<string, string> {
-  const { background, primary, accent, bulb, snow } = theme;
+/** Null is for what only shows after dark. */
+export function paletteOf(
+  name: keyof typeof THEMES,
+): Record<string, string | null> {
+  const theme: Theme = THEMES[name];
+  const { background, primary, accent, bulb, snow, eyes } = theme;
+  const atNight = (colour: string) => (name === "dark" ? colour : null);
+  const rope = mix(primary, 48, background);
   return {
     ...theme,
     // Far to near, fading into the page with distance.
     far: mix(primary, 16, background),
     mid: mix(primary, 30, background),
-    rope: mix(primary, 48, background),
+    rope,
     shade: mix(primary, 68, background),
     main: primary,
     lamp: theme.lit,
@@ -90,6 +99,14 @@ export function paletteOf(theme: Theme): Record<string, string> {
     "train-rope": mix(primary, 38, background),
     "train-shade": mix(primary, 26, background),
     "train-mid": mix(primary, 18, background),
+
+    // The cat's eyes, and the light they throw around them.
+    "eyes-lamp": eyes,
+    "eyes-shade": mix(primary, 68, background),
+    "eyes-near": atNight(mix(eyes, 42, rope)),
+    "eyes-around": atNight(mix(eyes, 18, rope)),
+    "night-lamp": atNight(bulb),
+    "night-glow": atNight(mix(bulb, 45, background)),
 
     "pupil-far": mix(primary, 28, "#11111b"),
     "note-lamp": theme.note,

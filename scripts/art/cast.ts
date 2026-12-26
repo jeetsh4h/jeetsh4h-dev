@@ -186,8 +186,8 @@ const HAIR = "#191424",
   JEANS = "#444a70",
   TEETH = "#fbf6ee",
   SHOES = "#c9b9a7";
-const me = (y: number): Rect[] => [
-  [BAG, 2, y + 11, 3, 7],
+/** The head on its own, so it can nod. */
+const myHead = (y: number): Rect[] => [
   [HAIR, 6, y, 5],
   [HAIR, 5, y + 1, 8],
   [HAIR, 4, y + 2, 10, 5],
@@ -204,6 +204,10 @@ const me = (y: number): Rect[] => [
   [EYES, 7, y + 7],
   [EYES, 10, y + 7],
   [TEETH, 7, y + 9, 3],
+];
+const me = (y: number): Rect[] => [
+  [BAG, 2, y + 11, 3, 7],
+  ...myHead(y),
   [JACKET, 4, y + 11, 10, 7],
   [JUMPER, 7, y + 11, 4, 8],
   [SKIN, 4, y + 17, 2, 2],
@@ -227,6 +231,32 @@ const JEET: Sprite = {
   ]),
   out: [],
 };
+const headphones = (y: number): Rect[] => [
+  ["blue", 6, y - 1, 5],
+  ["blue", 4, y, 2, 2],
+  ["blue", 11, y, 2, 2],
+  ["blue", 3, y + 2, 1, 4],
+  ["blue", 13, y + 2, 1, 4],
+  ["blue", 12, y + 5, 3, 4],
+  ["white", 13, y + 6, 1, 2],
+];
+/** Nodding along: up, then down. */
+export const LISTENING = [0, 1].map((nod) =>
+  draw([...me(4), ...myHead(4 + nod), ...headphones(4 + nod)]),
+);
+export const MUSIC = draw([
+  ["blue", 2, 0, 3],
+  ["blue", 2, 1, 1, 5],
+  ["blue", 4, 1, 1, 2],
+  ["blue", 0, 5, 3, 2],
+]);
+export const Z = draw([
+  [P, 0, 0, 5],
+  [P, 3, 1],
+  [P, 2, 2],
+  [P, 1, 3],
+  [P, 0, 4, 5],
+]);
 export const JEET_SITTING: Sprite = {
   body: draw(me(4)),
   stand: draw([

@@ -468,21 +468,33 @@ class Pixels {
 }
 
 /** Buildings standing on `base`: [x, width, height]. */
-function skyline(
-  art: Pixels,
-  base: number,
-  tone: Tone,
-  list: number[][],
-  lit = false,
-) {
-  list.forEach(([x, w, h], building) => {
+function skyline(art: Pixels, base: number, tone: Tone, list: number[][]) {
+  for (const [x, w, h] of list) {
     art.box(x, base - h, w, h, tone);
-    if (!lit) return;
-    for (let row = 0; row * 4 + 6 < h; row++)
-      for (let col = 0; col * 3 + 3 < w; col++)
-        if ((building * 5 + row * 3 + col * 7) % 5 === 0)
-          art.dot(x + 1 + col * 3, base - h + 3 + row * 4, "glow");
+    for (let y = base - h + 3; y < Math.min(base - 3, ROAD - 3); y += 4)
+      for (let column = x + 1; column < x + w - 1; column += 3)
+        windows.push([column, y, tone]);
+  }
+}
+/** Every window in the city, and how far away its building is. */
+const windows: [x: number, y: number, tone: Tone][] = [];
+
+/** After dark people come home and switch the lights on, a few at a time. */
+const WAVES = 5;
+function drawLights(cities: Pixels) {
+  const waves = Array.from({ length: WAVES }, () => new Pixels());
+  windows.forEach(([x, y, tone], i) => {
+    // Somebody else's building is in the way.
+    if (cities.at(x, y) !== tone) return;
+    const luck = (i * 0.75488) % 1;
+    if (luck < 0.42)
+      waves[Math.floor((luck / 0.42) * WAVES)].dot(
+        x,
+        y,
+        tone === "mid" || i % 4 === 0 ? "lamp" : "glow",
+      );
   });
+  return waves.map((art) => art.paths());
 }
 
 function drawCities() {
@@ -532,24 +544,18 @@ function drawCities() {
   }
   art.box(363, 8, 1, 12, "rope");
   // The shores.
-  skyline(
-    art,
-    ROAD,
-    "far",
-    [
-      [0, 9, 30],
-      [28, 8, 38],
-      [70, 9, 34],
-      [79, 8, 24],
-      [466, 9, 34],
-      [476, 8, 46],
-      [500, 9, 40],
-      [520, 8, 30],
-    ],
-    true,
-  );
+  skyline(art, ROAD, "far", [
+    [0, 9, 30],
+    [28, 8, 38],
+    [70, 9, 34],
+    [79, 8, 24],
+    [466, 9, 34],
+    [476, 8, 46],
+    [500, 9, 40],
+    [520, 8, 30],
+  ]);
   art.snow(MIDDLE, "frost");
-  return art.paths();
+  return art;
 }
 
 function drawLandmarks() {
@@ -865,7 +871,9 @@ function drawAgain() {
   return art.paths();
 }
 
-export const CITIES = drawCities();
+const cities = drawCities();
+export const CITIES = cities.paths();
+export const LIGHTS = drawLights(cities);
 const landmarks = drawLandmarks();
 const towers = drawTowers();
 export const LANDMARKS = landmarks.paths();

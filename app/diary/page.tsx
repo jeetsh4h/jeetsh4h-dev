@@ -3,39 +3,18 @@ import type { Metadata } from "next";
 import DiaryPreview from "@/components/diary-preview";
 import { getPublishedDiaryEntries } from "@/lib/diary/entries";
 import PageNav from "@/components/page-nav";
+import { DIARY } from "@/lib/content/seo";
+import { sharing } from "@/lib/sharing";
 
 export const metadata: Metadata = {
-  title: "Diary",
-  description:
-    "The diary of Jeet Shah, where I write about whatever is on my mind.",
+  ...DIARY,
   alternates: {
     canonical: "/diary",
     types: {
       "application/rss+xml": "/rss.xml",
     },
   },
-  openGraph: {
-    title: "Diary | Jeet Shah",
-    description:
-      "The diary of Jeet Shah, where I write about whatever is on my mind.",
-    url: "/diary",
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Jeet Shah | Software Engineer, Columbia MSCS",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Diary | Jeet Shah",
-    description:
-      "The diary of Jeet Shah, where I write about whatever is on my mind.",
-    images: ["/twitter-image"],
-  },
+  openGraph: sharing({ ...DIARY, url: "/diary" }),
   robots: {
     index: true,
     follow: true,

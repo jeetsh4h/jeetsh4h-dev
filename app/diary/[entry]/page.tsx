@@ -10,7 +10,8 @@ import {
   getPublishedDiaryEntrySlugs,
   type PublishedDiaryEntry,
 } from "@/lib/diary/entries";
-import { SEO } from "@/lib/content/seo";
+import { DIARY, SEO } from "@/lib/content/seo";
+import { sharing } from "@/lib/sharing";
 import { dateStringToIsoDateTime } from "@/lib/diary/metadata";
 
 type DiaryEntryPageProps = {
@@ -64,7 +65,7 @@ export async function generateMetadata({
   const modifiedTime = dateStringToIsoDateTime(entry.updatedAt);
 
   return {
-    title,
+    title: `${title} | ${DIARY.title}`,
     description: entry.description,
     alternates: {
       canonical: url,
@@ -74,29 +75,15 @@ export async function generateMetadata({
       index: true,
       follow: true,
     },
-    openGraph: {
+    openGraph: sharing({
       title,
       description: entry.description,
       url,
       type: "article",
       publishedTime,
       modifiedTime,
-      authors: ["Jeet Shah"],
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: entry.description,
-      images: ["/twitter-image"],
-    },
+      authors: [SEO.url],
+    }),
   };
 }
 

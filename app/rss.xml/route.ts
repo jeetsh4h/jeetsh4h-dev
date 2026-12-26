@@ -1,5 +1,5 @@
 import { getPublishedDiaryEntries } from "@/lib/diary/entries";
-import { SEO } from "@/lib/content/seo";
+import { DIARY, SEO } from "@/lib/content/seo";
 import {
   dateStringToIsoDateTime,
   type PublishedDiaryEntrySummary,
@@ -53,14 +53,12 @@ export function buildRssXml(entries: readonly RssEntry[]) {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    `    <title>${escapeXml("Jeet Shah Diary")}</title>`,
+    `    <title>${escapeXml(DIARY.title)}</title>`,
     `    <link>${escapeXml(`${SEO.url}/diary`)}</link>`,
     `    <atom:link href="${escapeXml(
       `${SEO.url}/rss.xml`,
     )}" rel="self" type="application/rss+xml" />`,
-    `    <description>${escapeXml(
-      "Writing by Jeet Shah on software engineering, systems, web interfaces, and research.",
-    )}</description>`,
+    `    <description>${escapeXml(DIARY.description)}</description>`,
     lastUpdatedAt ?
       `    <lastBuildDate>${rfc822Date(lastUpdatedAt)}</lastBuildDate>`
     : "",

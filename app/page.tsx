@@ -14,10 +14,6 @@ import { SOCIALS } from "@/lib/content/socials";
 import { dateStringToIsoDateTime } from "@/lib/diary/metadata";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: SEO.title,
-  },
-  description: SEO.description,
   alternates: {
     canonical: "/",
   },

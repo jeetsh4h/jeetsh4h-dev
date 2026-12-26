@@ -3,11 +3,17 @@ import PdfLinks from "@/components/pdf-links";
 import Link from "next/link";
 import PDFViewer from "@/components/pdf-viewer";
 import ThemeToggle from "@/components/theme-toggle";
+import { sharing } from "@/lib/sharing";
 import { CV_DOWNLOAD_FILENAME, CV_PATH } from "@/lib/cv";
 
+const about = {
+  title: "Jeet Shah’s CV",
+  description: "My CV, to read here or download.",
+};
+
 export const metadata: Metadata = {
-  title: "CV",
-  description: "Jeet Shah's CV as an embeddable PDF viewer.",
+  ...about,
+  openGraph: sharing({ ...about, url: "/pdf" }),
   robots: {
     index: false,
     follow: true,
@@ -20,7 +26,7 @@ export default function PDFPage() {
       id="main-content"
       className="h-dvh flex flex-col"
     >
-      <h1 className="sr-only">Jeet Shah’s CV</h1>
+      <h1 className="sr-only">{about.title}</h1>
       <nav
         aria-label="Page navigation"
         className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs font-mono md:p-4"

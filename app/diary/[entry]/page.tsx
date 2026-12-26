@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 
-import PageNav from "@/components/page-nav";
+import PageNav, { BackLink } from "@/components/page-nav";
 import Text from "@/components/text";
 import { Badge } from "@/components/ui/badge";
 
@@ -167,6 +167,9 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
 
         <div className="diary-prose space-y-6">
           <Component />
+        </div>
+        <div className="mt-10">
+          <BackLink to="diary" />
         </div>
       </article>
     </main>

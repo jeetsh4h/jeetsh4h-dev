@@ -51,26 +51,27 @@ export default async function Page() {
     "@type": "CollegeOrUniversity",
     name: institution,
   }));
-  const knowsAbout = [...new Set(["Software engineering", ...SEO.areas])];
 
   const personSchema = {
     "@type": "Person",
     "@id": `${SEO.url}/#person`,
     name: ABOUT.name,
+    alternateName: "jeetsh4h",
     url: SEO.url,
     jobTitle: ABOUT.role,
     description: SEO.description,
-    sameAs: SOCIALS.filter(
-      (link) =>
-        link.href.startsWith("http://") || link.href.startsWith("https://"),
-    ).map((link) => link.href),
+    sameAs: [
+      ...SOCIALS.map(({ href }) => href).filter((href) =>
+        href.startsWith("https://"),
+      ),
+      "https://huggingface.co/jeetsh4h",
+    ],
     homeLocation: {
       "@type": "Place",
       name: ABOUT.location,
     },
     ...(affiliation ? { affiliation } : {}),
     alumniOf,
-    knowsAbout,
   };
 
   const websiteSchema = {

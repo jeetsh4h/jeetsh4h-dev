@@ -39,14 +39,8 @@ function Section({
     >
       <h2
         id={id + "-heading"}
-        className="border-b border-border pb-3 text-xl font-bold tracking-tight sm:text-2xl"
+        className="section-heading border-b border-border pb-3 text-xl font-bold tracking-tight sm:text-2xl"
       >
-        <span
-          aria-hidden="true"
-          className="mr-2.5 font-normal text-primary-readable"
-        >
-          $
-        </span>
         {title}
       </h2>
       {children}

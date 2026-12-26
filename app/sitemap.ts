@@ -11,9 +11,15 @@ import {
 type SitemapEntry = Pick<PublishedDiaryEntrySummary, "slug" | "updatedAt">;
 
 async function getCvLastModified() {
-  const stats = await fs.stat(path.join(process.cwd(), "public", "cv.pdf"));
+  // The date printed on the CV. The file's own date changes on every build.
+  const source = await fs.readFile(
+    path.join(process.cwd(), "cv", "cv.tex"),
+    "utf8",
+  );
+  const date = source.match(/Last updated: (\w+ \d+, \d{4})/)?.[1];
+  if (!date) throw new Error("cv/cv.tex has no “Last updated” date.");
 
-  return stats.mtime;
+  return new Date(`${date} UTC`);
 }
 
 export function buildSitemapEntries({

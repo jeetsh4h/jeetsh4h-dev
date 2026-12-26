@@ -15,7 +15,6 @@ export interface SeoContent {
   description: string;
   url: string;
   updatedAt: DateString;
-  areas: string[];
 }
 
 export interface SocialLink {

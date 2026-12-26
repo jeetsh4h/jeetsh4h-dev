@@ -33,9 +33,6 @@ export const metadata: Metadata = {
   },
   description: SEO.description,
   metadataBase: new URL(SEO.url),
-  alternates: {
-    canonical: "/",
-  },
   authors: [{ name: "Jeet Shah", url: SEO.url }],
   creator: "Jeet Shah",
   publisher: "Jeet Shah",

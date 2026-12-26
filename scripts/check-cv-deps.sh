@@ -19,17 +19,6 @@ REQUIRED_TEX_FILES=(
   needspace.sty
 )
 
-ARCH_PACKAGES=(
-  texlive-bin
-  texlive-binextra
-  texlive-basic
-  texlive-xetex
-  texlive-latex
-  texlive-latexrecommended
-  texlive-latexextra
-  texlive-fontsrecommended
-)
-
 missing=0
 
 for cmd in "${REQUIRED_COMMANDS[@]}"; do
@@ -74,7 +63,7 @@ if (( missing != 0 )); then
 
 Install the CV build dependencies on CachyOS/Arch with:
 
-  paru -S --needed ${ARCH_PACKAGES[*]}
+  pnpm cv:install-deps:cachyos
 
 Then run:
 

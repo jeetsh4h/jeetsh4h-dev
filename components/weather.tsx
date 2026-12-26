@@ -163,7 +163,7 @@ export default function Weather() {
     const style = getComputedStyle(pen.canvas);
     const weather = createWeather();
     const taxi = pen.canvas.parentElement
-      ?.querySelector(".bridge-taxi")
+      ?.querySelector("svg")
       ?.getAnimations()[0];
 
     let start = 0;

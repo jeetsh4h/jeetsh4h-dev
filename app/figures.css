@@ -176,28 +176,30 @@
 }
 
 /* The taxi crosses whatever stretch of the bridge is on screen, once, in under
-   five seconds. --taxi goes from 0 to 1, because Firefox cannot
-   animate from one variable to another, and rounding keeps it on the pixel grid. */
+   five seconds. --taxi goes from 0 to 1, because Firefox cannot animate from
+   one variable to another, and rounding keeps it on the pixel grid. It runs on
+   the whole drawing and both cabs follow it: Firefox stops painting animations
+   on anything out of view, and one of the cabs always is. */
 @property --taxi {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
 }
 .bridge {
-  --taxi-from: 68;
+  --taxi-from: 98;
   --taxi-to: 267;
   --taxi-time: 3.2s;
 }
 @media (min-width: 40rem) {
   .bridge {
-    --taxi-from: 40;
+    --taxi-from: 96;
     --taxi-to: 344;
     --taxi-time: 4s;
   }
 }
 @media (min-width: 60rem) {
   .bridge {
-    --taxi-from: -22;
+    --taxi-from: 44;
     --taxi-to: 444;
     --taxi-time: 4.6s;
   }
@@ -221,9 +223,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bridge-taxi {
-    animation: bridge-drive var(--taxi-time) 0.3s
-      cubic-bezier(0.3, 0.3, 0.45, 1) both;
+  .bridge > svg {
+    animation: bridge-drive var(--taxi-time) 0.3s cubic-bezier(0.45, 0, 0.5, 1)
+      both;
   }
   .bridge-again {
     animation: figure-appear 1ms calc(var(--taxi-time) + 0.6s) both;

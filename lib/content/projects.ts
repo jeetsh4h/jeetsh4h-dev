@@ -65,10 +65,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     title: "Jyeshthanubandh",
     description:
-      "FLAME University and the Pimpri-Chinchwad Police worked together on this app for senior citizens. I worked on signing in with a phone number and getting the Android app out on Google Play, where it has over 10,000 downloads.",
+      "FLAME University and the Pimpri-Chinchwad Police worked together on this app for senior citizens. I worked on signing in with a phone number and getting the Android app out on the Play Store, where it has over 10,000 downloads.",
     links: [
       {
-        label: "Google Play",
+        label: "Play Store",
         href: "https://play.google.com/store/apps/details?id=com.Jyeshthanubandh.pcmc_app",
       },
     ],

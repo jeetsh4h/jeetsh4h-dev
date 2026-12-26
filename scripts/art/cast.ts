@@ -12,6 +12,7 @@ type Paint =
   | "red"
   | "white"
   | "curls"
+  | "hair"
   | `#${string}`;
 export type Paths = [Paint, string][];
 type Rect = [Paint | " ", number, number, number?, number?];
@@ -54,9 +55,9 @@ function person(
   out: Rect[] = [],
   head: Rect[] = [
     [P, 6, 6, 6, 6],
-    [R, 6, 5, 6, 2],
-    [R, 5, 6, 2, 3],
-    [R, 11, 6],
+    ["hair", 6, 5, 6, 2],
+    ["hair", 5, 6, 2, 3],
+    ["hair", 11, 6],
   ],
   shirt: Paint = P,
 ): Sprite {
@@ -187,7 +188,8 @@ const HAIR = "#191424",
   BAG = "#7fc4b8",
   JEANS = "#444a70",
   TEETH = "#fbf6ee",
-  SHOES = "#fbf6ee";
+  SHOES = "#fbf6ee",
+  SOLES = "#cbb795";
 /** The head on its own, so it can nod. */
 const myHead = (y: number): Rect[] => [
   ["curls", 6, y, 5],
@@ -203,8 +205,8 @@ const myHead = (y: number): Rect[] => [
   [HAIR, 6, y + 4, 4],
   [HAIR, 6, y + 5],
   [FRAMES, 5, y + 6, 7, 3],
-  [SKIN, 6, y + 7, 2],
-  [SKIN, 9, y + 7, 2],
+  [SKIN, 6, y + 7, 2, 2],
+  [SKIN, 9, y + 7, 2, 2],
   [SKIN, 8, y + 8],
   [TEETH, 7, y + 9, 3],
 ];
@@ -222,17 +224,21 @@ const JEET: Sprite = {
   body: draw(me(2)),
   stand: draw([
     [JEANS, 5, 21, 8, 2],
-    [JEANS, 5, 23, 3, 4],
-    [JEANS, 10, 23, 3, 4],
-    [SHOES, 5, 27, 3],
-    [SHOES, 10, 27, 3],
+    [JEANS, 5, 23, 3, 3],
+    [JEANS, 10, 23, 3, 3],
+    [SHOES, 5, 26, 3],
+    [SHOES, 10, 26, 3],
+    [SOLES, 5, 27, 3],
+    [SOLES, 10, 27, 3],
   ]),
   stride: draw([
     [JEANS, 5, 21, 8, 2],
-    [JEANS, 4, 23, 3, 4],
-    [JEANS, 11, 23, 3, 4],
-    [SHOES, 3, 27, 3],
-    [SHOES, 12, 27, 3],
+    [JEANS, 4, 23, 3, 3],
+    [JEANS, 11, 23, 3, 3],
+    [SHOES, 3, 26, 3],
+    [SHOES, 12, 26, 3],
+    [SOLES, 3, 27, 3],
+    [SOLES, 12, 27, 3],
   ]),
   out: [],
 };
@@ -266,10 +272,12 @@ export const JEET_SITTING: Sprite = {
   body: draw(me(4)),
   stand: draw([
     [JEANS, 4, 22, 10, 2],
-    [JEANS, 4, 24, 3, 3],
-    [JEANS, 11, 24, 3, 3],
-    [SHOES, 3, 27, 4],
-    [SHOES, 11, 27, 4],
+    [JEANS, 4, 24, 3, 2],
+    [JEANS, 11, 24, 3, 2],
+    [SHOES, 3, 26, 4],
+    [SHOES, 11, 26, 4],
+    [SOLES, 3, 27, 4],
+    [SOLES, 11, 27, 4],
   ]),
   stride: [],
   out: [],

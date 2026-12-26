@@ -76,7 +76,7 @@ export const RESEARCH: ResearchItem[] = [
       "I presented my work on INSAT-3D satellite data at the NCVPRIPG 2023 Student Research Symposium at IIT Jodhpur.",
     links: [
       {
-        label: "Symposium program",
+        label: "Symposium programme",
         href: "https://web.archive.org/web/20260518190046/https://events.iitj.ac.in/ncvpripg2023/srs.html",
       },
       {

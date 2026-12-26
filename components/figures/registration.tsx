@@ -24,7 +24,7 @@ const crowd = (i: number) => ({
 /** Finishing order decides whether you get a mat or a place in the queue. */
 const placed = (place: number) =>
   place < SPOTS ?
-    { x: 145 + place * 66, y: 17, scale: 1.6 }
+    { x: 143 + place * 66, y: 13, scale: 2 }
   : { x: 10 + (place - SPOTS) * 15.8, y: 152, scale: 1 };
 
 function shuffled() {
@@ -93,7 +93,7 @@ export default function Registration() {
         <defs>
           <path
             id="knight"
-            d="M3 0h5v5h-5zM1 6h9v6h-9zM1 14h9v2h-9zM2 16h3v6h-3zM6 16h3v6h-3z"
+            d="M3 0h5v5h-5zM4 5h3v1h-3zM1 6h9v6h-9zM1 14h9v2h-9zM2 16h3v6h-3zM6 16h3v6h-3z"
           />
         </defs>
         {[0, 1, 2].map((spot) => (
@@ -138,7 +138,12 @@ export default function Registration() {
               />
               <path
                 d="M1 12h9v2h-9z"
-                className={isIn ? "fill-warning" : "fill-secondary"}
+                className={
+                  isIn ? "fill-warning"
+                  : places ?
+                    "fill-none"
+                  : "fill-secondary"
+                }
               />
             </g>
           );

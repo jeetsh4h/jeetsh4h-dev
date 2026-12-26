@@ -22,11 +22,27 @@ const COLOURS: Record<string, string> = {
   r: "#222a5c",
   s: "#4a2a20",
   t: "#a4574f",
+  u: "curls",
 };
 
 const read = (art: string, top = 0): Paths => {
   const paths = new Map<string, string>();
-  art.split("\n").forEach((row, y) => {
+  const rows = art.split("\n");
+  /** Hair with nothing over it or next to it catches the light. */
+  const edged = rows.map((row, y) =>
+    y + top > 26 ?
+      row
+    : row.replace(/[abc]/g, (hair, x: number) =>
+        (
+          [rows[y - 1]?.[x], row[x - 1], row[x + 1]].every(
+            (next) => next && next !== ".",
+          )
+        ) ?
+          hair
+        : "u",
+      ),
+  );
+  edged.forEach((row, y) => {
     for (const { 0: run, index: x } of row.matchAll(/([a-zA-Z])\1*/g)) {
       const colour = COLOURS[run[0]];
       paths.set(

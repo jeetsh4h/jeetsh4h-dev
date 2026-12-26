@@ -125,7 +125,7 @@ export const TAIL: Paths[] = [0, -1].map((i) => [
     "mid",
     Array.from({ length: 48 }, (_, j) => {
       const t = j / 47;
-      const x = Math.round(435 + 44 * Math.sin(t * 2.1) + i * 4 * t),
+      const x = Math.round(435 + 36 * Math.sin(t * 2.1) + i * 4 * t),
         y = Math.round(58 - 70 * t);
       return `M${x - 7} ${y - 5}h14v10h-14Z`;
     }).join(""),

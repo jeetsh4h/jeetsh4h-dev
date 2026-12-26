@@ -22,6 +22,8 @@ REQUIRED_TEX_FILES=(
   tabularx.sty
   titlesec.sty
   soul.sty
+  fancyhdr.sty
+  needspace.sty
   texgyrepagella-regular.otf
   texgyrepagella-bold.otf
   texgyrepagella-italic.otf

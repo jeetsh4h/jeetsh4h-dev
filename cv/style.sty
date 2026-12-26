@@ -1,0 +1,66 @@
+% One look for the résumé and the CV: the website's typeface and purple, and
+% section names that stand on a line like its headings do.
+\ProvidesPackage{style}
+\RequirePackage[letterpaper,hmargin=0.7in,top=0.5in,bottom=0.6in]{geometry}
+\RequirePackage{fontspec,enumitem,xcolor,microtype,needspace,fancyhdr,hyperref}
+
+% No ligatures, so that copied and parsed text keeps its letters.
+\setmainfont{AtkinsonHyperlegibleNext}[
+  Path=fonts/,Extension=.otf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic,
+  RawFeature={-liga,-clig}]
+\newfontfamily\signfont{AtkinsonHyperlegibleMono-ExtraBold}[
+  Path=fonts/,Extension=.otf,LetterSpace=-5]
+
+\definecolor{ink}{HTML}{1E1E2E}
+\definecolor{muted}{HTML}{5C5F77}
+\definecolor{purple}{HTML}{6A28C7}
+\definecolor{track}{HTML}{BCC0CC}
+\hypersetup{colorlinks=true,allcolors=purple,pdfauthor={Jeet Shah}}
+
+\AtBeginDocument{\color{ink}\fontsize{9.7}{12.4}\selectfont}
+\setlength{\parindent}{0pt}
+\raggedright
+\raggedbottom
+% Paragraphs never split over two pages.
+\interlinepenalty=10000
+\setlist[itemize]{leftmargin=1.1em,labelsep=.5em,itemsep=1.2pt,topsep=1.5pt,
+  parsep=0pt,partopsep=0pt,label=\textcolor{purple}{\textbullet}}
+
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+% \masthead{who or what for}{where}
+\newcommand{\masthead}[2]{%
+  {\signfont\fontsize{29}{29}\selectfont\color{purple}Jeet Shah}\hfill
+  \parbox[b]{3.6in}{\raggedleft #1\\\textcolor{muted}{#2}}\par
+  \vspace{7pt}
+  \href{mailto:jeetsh4h@gmail.com}{jeetsh4h@gmail.com}\hfill
+  \href{https://jeetsh4h.dev}{jeetsh4h.dev}\hfill
+  \href{https://github.com/jeetsh4h}{github.com/jeetsh4h}\hfill
+  \href{https://www.linkedin.com/in/jeetsh4h}{linkedin.com/in/jeetsh4h}\par}
+
+% The skip under a heading has a length of its own, so that whatever comes
+% first can tell and adds nothing.
+\newlength{\underheading}
+\setlength{\underheading}{4.51pt}
+\newcommand{\heading}[1]{\par\addvspace{10pt}\needspace{4\baselineskip}%
+  {\signfont\fontsize{12.5}{12.5}\selectfont\color{purple}\smash{#1}\par}%
+  \nobreak\vskip 4pt
+  {\color{track}\hrule height 0.9pt}%
+  \nobreak\vskip\underheading}
+\newcommand{\gap}{\par
+  \ifdim\lastskip=\underheading\else\addvspace{5pt}\needspace{3\baselineskip}\fi}
+
+% \position{where}{what}{when}
+\newcommand{\position}[3]{\gap\textbf{#1}, #2\hfill\mbox{\textcolor{muted}{#3}}\par\nobreak}
+% \project{name}{address}{what is there}
+\newcommand{\project}[3]{\gap\textbf{#1}\hfill\href{#2}{#3}\par\nobreak}
+\newcommand{\made}[1]{\textcolor{muted}{#1}\par\nobreak}
+
+\newlength{\skillwidth}
+\setlength{\skillwidth}{1.05in}
+\newcommand{\skill}[2]{\par\hangindent\skillwidth
+  \makebox[\skillwidth][l]{\textbf{#1}}#2\par\vskip 1pt}

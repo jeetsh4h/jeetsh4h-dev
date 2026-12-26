@@ -44,7 +44,8 @@ Commit the sheets it writes. A test fails when they are out of date.
 ## CV Build
 
 Requires a local TeX Live installation with `latexmk`, `xelatex`, and the
-OpenType fonts used by `cv/cv.tex`.
+packages listed in `scripts/check-cv-deps.sh`. The CV and the résumé share one
+look, `cv/style.sty`, and its fonts are in `cv/fonts`.
 
 ```bash
 pnpm cv:check-deps

@@ -40,7 +40,7 @@ jobs:
           path: |
             public/cv.pdf
             public/resume.pdf
-          key: ${{ runner.os }}-documents-${{ hashFiles('cv/**/*.tex', 'cv/**/*.bib', 'scripts/*cv*.sh', '.github/docker/latex-cv/Dockerfile') }}
+          key: ${{ runner.os }}-documents-${{ hashFiles('cv/**', 'scripts/*cv*.sh', '.github/docker/latex-cv/Dockerfile') }}
 
       - name: Log in to GHCR
         if: steps.cache-pdf.outputs.cache-hit != 'true'

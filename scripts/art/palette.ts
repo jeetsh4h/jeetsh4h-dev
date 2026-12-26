@@ -14,6 +14,8 @@ type Theme = {
   blue: string;
   white: string;
   red: string;
+  /** The edge of black hair, so it stays off a dark page. */
+  curls: string;
 };
 
 export const THEMES = {
@@ -32,6 +34,7 @@ export const THEMES = {
     blue: "#8aadf4",
     white: "#f4eef8",
     red: "#ed8796",
+    curls: "#4c4274",
   },
   light: {
     background: "#eff1f5",
@@ -49,6 +52,7 @@ export const THEMES = {
     blue: "#5b8def",
     white: "#d3d8e6",
     red: "#d20f39",
+    curls: "#191424",
   },
 } satisfies Record<string, Theme>;
 
@@ -105,6 +109,8 @@ export function paletteOf(
     "eyes-shade": mix(primary, 68, background),
     "eyes-near": atNight(mix(eyes, 42, rope)),
     "eyes-around": atNight(mix(eyes, 18, rope)),
+    // Half of the kaali-peeli is as dark as the page.
+    "cab-edge": atNight(mix(rope, 62, background)),
     "night-lamp": atNight(bulb),
     "night-glow": atNight(mix(bulb, 45, background)),
 

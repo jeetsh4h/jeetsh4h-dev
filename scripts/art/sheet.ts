@@ -66,7 +66,11 @@ const DRAWINGS: Record<string, Drawing> = {
   ),
   towers: one([bridge.TOWERS_IN_FRONT], "bridge"),
   aftermath: one([bridge.AFTERMATH], "bridge"),
-  "cab-mumbai": one([bridge.CABS.mumbai], "bridge"),
+  "cab-mumbai": {
+    frames: [
+      { layers: [bridge.CABS.mumbai], family: "bridge", around: ["cab-edge"] },
+    ],
+  },
   "cab-new-york": one([bridge.CABS.newYork], "bridge"),
   again: one([bridge.TAXI_AGAIN], "bridge"),
 

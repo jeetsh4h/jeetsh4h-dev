@@ -1,0 +1,8 @@
+/* Motion for components/figures. Base styles are the finished state, so
+   reduced motion only has to skip the animation. */
+
+@keyframes figure-appear {
+  from {
+    opacity: 0;
+  }
+}

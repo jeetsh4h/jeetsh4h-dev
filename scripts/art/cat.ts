@@ -11,21 +11,38 @@ const mirror = (d: string) =>
     /M(-?\d+) (-?\d+)h(-?\d+)v(\d+)h-\d+Z/g,
     (_, x, y, w, h) => `M${704 - Number(x) - Number(w)} ${y}h${w}v${h}h-${w}Z`,
   );
-const ear = [
-  [299, -70, 5, 50],
-  [297, -67, 10, 49],
-  [296, -64, 15, 49],
-  [295, -59, 22, 44],
-  [295, -54, 28, 40],
-  [295, -49, 34, 34],
-  [295, -44, 40, 30],
-  [295, -39, 46, 25],
-]
-  .map(([x, y, w, h]) => `M${x} ${y}h${w}v${h}h-${w}Z`)
-  .join("");
-const inner =
-  "M302 -57h3v27h-3ZM305 -53h4v21h-4ZM309 -49h5v13h-5ZM314 -45h5v6h-5Z";
-export const BODY: Paths = [["mid", "M336 20h99v5h8v5h6v9h5v12h3v25H336Z"]];
+/** One row of pixels at a time, for slopes and curves. */
+function rows(
+  top: number,
+  bottom: number,
+  edges: (y: number) => [left: number, right: number],
+): string {
+  return Array.from({ length: bottom - top }, (_, i) => {
+    const [left, right] = edges(top + i).map(Math.round);
+    return `M${left} ${top + i}h${right - left}v1h-${right - left}Z`;
+  }).join("");
+}
+/** How far a circle reaches sideways, at a distance above or below its middle. */
+const reach = (radius: number, away: number) =>
+  Math.sqrt(Math.max(0, radius ** 2 - away ** 2));
+
+const EAR_TIP = [4, 3, 2, 2, 1, 1, 1];
+/** Down at 45 degrees, then flaring into the top of the head. */
+const ear = rows(-70, -20, (y) => [
+  295 + (EAR_TIP[y + 70] ?? 0),
+  374 + y + Math.max(0, y + 58) ** 2 / 32,
+]);
+const inner = rows(-59, -30, (y) => [302, 319 - Math.max(1, Math.abs(y + 45))]);
+const HAUNCH = 36;
+export const BODY: Paths = [
+  [
+    "mid",
+    rows(20, 76, (y) => [
+      336,
+      457 - HAUNCH + reach(HAUNCH, Math.min(0, y + 0.5 - 20 - HAUNCH)),
+    ]),
+  ],
+];
 export const HEAD: Paths = [
   [
     "rope",
@@ -120,14 +137,24 @@ export const HALF_BLINK: Paths = [
     ),
   ],
 ];
-export const TAIL: Paths[] = [0, -1].map((i) => [
-  [
-    "mid",
-    Array.from({ length: 48 }, (_, j) => {
-      const t = j / 47;
-      const x = Math.round(435 + 36 * Math.sin(t * 2.1) + i * 4 * t),
-        y = Math.round(58 - 70 * t);
-      return `M${x - 7} ${y - 5}h14v10h-14Z`;
-    }).join(""),
-  ],
-]);
+const TAIL_RADIUS = 6.5;
+/** A circle drawn along a curve, so it is as wide all the way up. */
+export const TAIL: Paths[] = [0, -1].map((flick) => {
+  const curve = Array.from({ length: 200 }, (_, i) => {
+    const t = i / 199;
+    return [436 + 35.25 * Math.sin(t * 2.1) + flick * 4 * t, 58 - 68.5 * t];
+  });
+  return [
+    [
+      "mid",
+      rows(-17, 58, (y) => {
+        const near = curve.filter(
+          ([, at]) => Math.abs(y + 0.5 - at) < TAIL_RADIUS,
+        );
+        const side = (way: 1 | -1) =>
+          near.map(([x, at]) => x + way * reach(TAIL_RADIUS, y + 0.5 - at));
+        return [Math.min(...side(-1)), Math.max(...side(1))];
+      }),
+    ],
+  ];
+});

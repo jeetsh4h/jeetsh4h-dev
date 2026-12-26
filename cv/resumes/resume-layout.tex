@@ -1,43 +1,91 @@
-% Shared typography for the role-specific, one-page application résumés.
-\documentclass[letterpaper,10pt]{article}
-\usepackage{fontspec}
-\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX,RawFeature={-liga,-clig}]
-\usepackage[margin=0.55in]{geometry}
-\usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{soul}
-\usepackage{hyperref}
-\usepackage{microtype}
-\usepackage{titlesec}
-\definecolor{linkblue}{HTML}{3657D6}
-\hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,pdfauthor={Jeet Shah}}
-\setul{0.18ex}{0.45pt}
-\setulcolor{linkblue}
-\let\originalhref\href
-\renewcommand{\href}[2]{\originalhref{#1}{\textcolor{linkblue}{\ul{#2}}}}
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=0.68in,top=0.52in,bottom=0.52in]{geometry}
+\usepackage{fontspec,enumitem,xcolor,hyperref,microtype}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,RawFeature={-liga,-clig}]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\definecolor{ink}{HTML}{1A2028}
+\definecolor{navy}{HTML}{183B57}
+\definecolor{link}{HTML}{205D79}
+\definecolor{line}{HTML}{A9B9C3}
+\hypersetup{colorlinks=true,urlcolor=link,pdfauthor={Jeet Shah},pdftitle={Jeet Shah - \resumetitle},pdfsubject={Summer 2027 Internships}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\emergencystretch=1em
 \raggedright
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
-\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing{\section}{0pt}{6pt}{3pt}
-\newcommand{\entry}[3]{\textbf{#1}\hfill\textit{#2}\par #3\par}
-\newcommand{\project}[2]{\textbf{#1}\hfill #2\par}
-% Plain-text metadata is also read by the website's resume catalog.
-\newcommand{\resumemetadata}[3]{%
-  \def\resumetitle{#1}%
-  \def\resumeupdated{#2}%
-  \hypersetup{pdftitle={Jeet Shah - #1 Resume},pdfsubject={#3 Updated #2}}%
-}
-\newcommand{\resumeheader}[1][\resumetitle]{%
-  \begin{center}
-    {\fontsize{23}{25}\selectfont\bfseries Jeet Shah}\\[3pt]
-    #1\\[4pt]
-    \href{mailto:jeetsh4h@gmail.com}{jeetsh4h@gmail.com} \enspace|\enspace
-    \href{https://jeetsh4h.dev}{jeetsh4h.dev} \enspace|\enspace
-    \href{https://github.com/jeetsh4h}{github.com/jeetsh4h} \enspace|\enspace
-    \href{https://www.linkedin.com/in/jeetsh4h}{linkedin.com/in/jeetsh4h}
-  \end{center}
-}
+\setlist[itemize]{leftmargin=1.24em,labelsep=.55em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}%
+  {\sffamily\bfseries\fontsize{10.2}{12}\selectfont\color{navy}\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}%
+  \hspace{9pt}{\color{line}\leaders\hrule height 3.4pt depth -2.95pt\hfill\kern0pt}\par\nobreak\vspace{4pt}}
+\newcommand{\position}[3]{\textbf{#1}, \textit{#2}\hfill #3\par}
+\newcommand{\project}[3]{\textbf{#1}\hfill\href{#2}{#3}\par}
+\newcommand{\gap}{\par\addvspace{5.5pt}}
+\newcommand{\skill}[2]{\par\makebox[1.05in][l]{\textbf{#1}}#2\par}
+\begin{document}
+\color{ink}\fontsize{10.8}{12.5}\selectfont
+{\fontsize{29}{31}\selectfont\bfseries Jeet Shah}\hfill New York, NY\par
+\vspace{4pt}
+\href{mailto:jeetsh4h@gmail.com}{jeetsh4h@gmail.com}\hfill
+\href{https://jeetsh4h.dev}{jeetsh4h.dev}\hfill
+\href{https://github.com/jeetsh4h}{github.com/jeetsh4h}\hfill
+\href{https://www.linkedin.com/in/jeetsh4h}{linkedin.com/in/jeetsh4h}\par
+\heading{Education}
+\position{Columbia University}{M.S. in Computer Science}{Expected Dec 2027}
+Incoming Teaching Assistant, Discrete Mathematics (Spring 2027)\par
+Teaching Assistant, AI in Context (Fall 2026)\par
+\gap
+\position{FLAME University}{B.Sc. (Hons.) in Computer Science}{May 2025}
+GPA 3.77/4.00\par
+\heading{Experience}
+\position{Voltek AI}{Software Engineer (part-time)}{Oct 2024 -- Aug 2026}
+\begin{itemize}
+\item Cut lookups from 3--20 seconds to under 500 ms by moving process data into three indexed PostgreSQL tables.
+\item Led frontend development for Nanoloy’s battery research dashboard, used by 10--15 people.
+\item Integrated document search and citations into a Next.js research assistant.
+\item Wrote and tested FastAPI endpoints for experiment tagging and access control.
+\end{itemize}
+\gap
+\position{Elevate Fitness}{Software Engineer (part-time)}{Dec 2025 -- Aug 2026}
+\begin{itemize}
+\item Built and launched Movynn with one other engineer. The React Native fitness booking app reached 500+~downloads across the \href{https://apps.apple.com/in/app/movynn/id6767674156}{App Store} and \href{https://play.google.com/store/apps/details?id=elevate.fitness.movynn}{Google Play}, with about 100 monthly active users.
+\item Added payment and refund checks in Convex to reconcile ticket bookings with Razorpay.
+\item Implemented Sign in with Apple, session recovery and account deletion.
+\end{itemize}
+\gap
+\position{Columbia Software Solutions}{Software Engineer (student organization)}{Oct 2026 -- Present}
+\begin{itemize}
+\item Building a \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/pull/2}{registration system} for free martial arts classes in New York City. Used PostgreSQL transactions to prevent overbooking and \href{https://github.com/columbiasoftwaresolutions/santas-knights-events/commit/719ea12e6b70dab760df3cd60b2416982a0ce058}{tested} 30 simultaneous requests for three spots.
+\end{itemize}
+\heading{Projects and Open Source}
+\project{LLM Cache Performance}{https://networks-for-ai-coms6998-hw.github.io/project-shadows/}{Team dashboard}
+Built a vLLM connector for a Columbia course team project. Batching the protection step in PyTorch cut average cache protection and recovery time from 156.6 to 38.3 ms on synthetic 1,024-token Llama 3.1 8B caches.\par
+\gap
+\project{Nilakan}{https://nilakan.jeetsh4h.workers.dev/editor}{Playground}
+Co-designed with Prof. Aamod Sane and Prajas Naik. Wrote the TypeScript parser, static checker and interpreter, and built a browser playground with variable tracing and graphics replay.\par
+\gap
+\project{Ladybird}{https://github.com/LadybirdBrowser/ladybird/pull/8009}{Merged May 13, 2026 · PR \#8009}
+Added “Open in New Window” to the link menu in both Qt and AppKit.\par
+\ifdefined\systemsresume
+\gap
+\project{Microsoft PowerToys}{https://github.com/microsoft/PowerToys/pull/52951}{Open PR \#52951}
+Moved the Find My Mouse spotlight to the Windows compositor, cutting median spotlight lag from 59.1 to 10.5 ms in a local dual-monitor test.\par
+\fi
+\heading{Research}
+\textbf{Jeet Shah}, Kaushik Gopalan and Bipasha Paul Shukla.
+\href{https://doi.org/10.1007/978-3-032-48955-5_25}{Precipitation Nowcasting Using ConvLSTM with INSAT-3D Satellite Data Over the Indian Subcontinent}.
+\textit{CVIP 2025}, Part IV, Springer CCIS 2927, pp. 338--350. Published online 22 Dec 2026.\par
+\gap
+\position{FLAME University}{Research Assistant, Centre for Interdisciplinary AI}{Jan 2024 -- May 2025}
+For my \href{https://github.com/jeetsh4h/DISS384}{thesis}, I used ConvLSTM to cut six-hour rainfall forecast RMSE by 30.7\% over an optical flow baseline.\par
+\gap
+\ifdefined\systemsresume\else
+\position{Space Applications Centre, ISRO}{Research Intern}{May 2023 -- Aug 2023}
+Trained ConvLSTM models to forecast rainfall from INSAT-3D satellite imagery.\par
+\gap
+\fi
+\textbf{Weather4Cast}\hfill \href{https://arxiv.org/abs/2412.00451}{2024 preprint}\quad \href{https://arxiv.org/abs/2511.11197}{2025 preprint}\par
+Co-authored two preprints. Our team won the 2024 core challenge and placed second in cumulative rainfall in 2025.\par
+
+\heading{Technical Skills}
+\skill{Languages}{TypeScript, JavaScript, Python, SQL, C++}
+\skill{Frameworks}{React, Next.js, React Native, FastAPI, PyTorch, vLLM}
+\skill{Data and tools}{PostgreSQL, Supabase, Convex, Docker, GitHub Actions, Linux, pytest, Playwright}
+\end{document}

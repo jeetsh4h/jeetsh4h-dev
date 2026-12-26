@@ -213,7 +213,7 @@
   {M.S. Computer Science}
   {New York, NY}
 \begin{itemize}
-  \item Pathway: Network Systems. Current coursework: Operating Systems I, Computer Networks, Analysis of Algorithms.
+  \item Pathway: Network Systems. Coursework: Operating Systems I, Computer Networks, Analysis of Algorithms.
 \end{itemize}
 
 \datedentry
@@ -234,7 +234,8 @@
   {Software Engineer}
   {
     \begin{itemize}
-      \item Building a free martial-arts class aggregator for Santa's Knights using Next.js and Supabase through a student-run organization that builds free, custom software for nonprofits and small businesses in New York City.
+      \item Shipped a Next.js and Supabase directory of free martial arts classes for Santa's Knights in New York City.
+      \item Used PostgreSQL transactions to prevent overbooking and tested 30 simultaneous requests for three spots.
     \end{itemize}
   }
 
@@ -257,7 +258,7 @@
   {Software Engineer (Part-time)}
   {
     \begin{itemize}
-      \item Led frontend development for an internal battery-research platform used by 10--100 \href{https://www.nanoloy.com}{Nanoloy} users.
+      \item Led frontend development for an internal battery-research platform used by 10--15 \href{https://www.nanoloy.com}{Nanoloy} users.
       \item Redesigned PostgreSQL process storage from process-specific, join-heavy tables to three indexed canonical tables with transactional writes and backfill validation, reducing observed material-query latency from 3--20 seconds to under 500 ms.
       \item Built the Next.js orchestration layer for a battery-research assistant supporting OpenAI, Anthropic, Gemini, and xAI, with internal-document retrieval, web search, citations, streamed responses, and chat history.
       \item Co-maintained NDAX and Neware ingestion pipelines, including file reconciliation and defensive parsing for incomplete file sets.
@@ -332,11 +333,17 @@
 \cvsection{8}{Teaching and Writing Experience}
 \experienceentry
   {Columbia University}
+  {Spring 2027}
+  {Incoming Teaching Assistant, Discrete Mathematics}
+  {}
+
+\experienceentry
+  {Columbia University}
   {Fall 2026}
   {Teaching Assistant}
   {
     \begin{itemize}
-      \item Hold office hours, grade coursework, facilitate discussions, and support assignments for COMS2702 (AI in Context), a course with approximately 180 enrolled students.
+      \item Held office hours, graded coursework, facilitated discussions, and supported assignments for COMS2702 (AI in Context), a course with approximately 180 enrolled students.
     \end{itemize}
   }
 
@@ -361,6 +368,12 @@
   }
 
 \cvsection{8}{Publications and Presentations}
+\researchlabel{Conference Paper}
+
+\textbf{Jeet Shah}, Kaushik Gopalan and Bipasha Paul Shukla.
+\href{https://doi.org/10.1007/978-3-032-48955-5_25}{Precipitation Nowcasting Using ConvLSTM with INSAT-3D Satellite Data Over the Indian Subcontinent}.
+\textit{CVIP 2025}, Part IV, Springer CCIS 2927, pp. 338--350. Published online 22 Dec 2026. Presented at IIT Ropar.
+
 \researchlabel{Preprints}
 
 Bhuskute, A., Gopalan, K., \& \textbf{Shah, J.} (2025).
@@ -389,16 +402,6 @@ Supervisor: Kaushik Gopalan.
 
 \researchlabel{Conference Presentation}
 
-\textbf{Shah, J.}, Gopalan, K., \& Shukla, B. P. (2025).
-\href{https://docs.google.com/spreadsheets/d/1Gks_2rXhL25L8i9UvlmlGgsrd5H_BH57RFZFV-cOLKI/edit?gid=345563849\#gid=345563849}
-{Precipitation Nowcasting Using ConvLSTM with INSAT-3D Satellite Data over the Indian Subcontinent}.
-\textit{10th International Conference on Computer Vision and Image Processing, IIT Ropar}.
-\begin{itemize}
-  \item Presented work based on my undergraduate thesis (mentioned above).
-\end{itemize}
-
-\vspace{3pt}
-
 \textbf{Shah, J.}, Gopalan, K., \& Shukla, B. P. (2023).
 \href{https://events.iitj.ac.in/ncvpripg2023/srs.html}
 {Precipitation Nowcasting with OLR Data Using Optical Flow and Machine Learning}.
@@ -420,7 +423,19 @@ Supervisor: Kaushik Gopalan.
   {Nilakan Programming Language}
   {\href{https://nilakan.jeetsh4h.workers.dev}{Website}}
   {Research collaboration · Public documentation and playground · TypeScript · Chevrotain · Monaco · Playwright}
-  {Co-designed the language with Prof. Aamod Sane and own its implementation, working with Prajas Naik (450+ commits; 45k+ lines of TypeScript; 80+ test files). The language uses Python-like syntax and indentation-based blocks. My work spans the parser, static checks, interpreter, runtime diagnostics, CLI, documentation, browser playground, and cross-browser tests. Built with Codex and Claude Code through T3 Code; reviewed generated code and wrote/curated the test suite, checking meaningful edge cases.}
+  {Co-designed the language with Prof. Aamod Sane and Prajas Naik. I own its implementation (450+ commits; 45k+ lines of TypeScript; 80+ test files). The language uses Python-like syntax and indentation-based blocks. My work spans the parser, static checks, interpreter, runtime diagnostics, CLI, documentation, browser playground, and cross-browser tests. Built with Codex and Claude Code through T3 Code; reviewed generated code and wrote/curated the test suite, checking meaningful edge cases.}
+
+\projectentry
+  {vLLM Cache Connector}
+  {\href{https://networks-for-ai-coms6998-hw.github.io/project-shadows/}{Team dashboard}}
+  {Columbia course team project · Python · PyTorch}
+  {Built the vLLM cache connector. Batching the cache protection step in PyTorch cut average protection and recovery time from 156.6 to 38.3 ms on synthetic 1,024-token Llama 3.1 8B caches.}
+
+\projectentry
+  {Microsoft PowerToys}
+  {\href{https://github.com/microsoft/PowerToys/pull/52951}{Open pull request}}
+  {C++ · Windows}
+  {Moved the Find My Mouse spotlight to the Windows compositor, reducing median spotlight lag from 59.1 to 10.5 ms in a local dual-monitor test.}
 
 \projectentry
   {INSAT-3D Nowcasting Toolkit}
@@ -438,7 +453,7 @@ Supervisor: Kaushik Gopalan.
   {Personal Website and Diary}
   {\href{https://github.com/jeetsh4h/jeetsh4h-dev}{Repository}}
   {Next.js · TypeScript · MDX · LaTeX · GitHub Actions}
-  {Built a Next.js portfolio and file-based MDX diary with terminal and PDF views, generated Open Graph images, automated Vitest checks, and a deployment pipeline that compiles this LaTeX CV.}
+  {Built a Next.js portfolio and file-based MDX diary with generated résumé PDFs, Open Graph images, automated Vitest checks, and a deployment pipeline that compiles this LaTeX CV.}
 
 \projectentry
   {Jyeshthanubandh}
@@ -550,7 +565,7 @@ Completed an introductory program covering financial statements and ratios, busi
 \end{tabularx}
 
 \fancyfoot[C]{%
-  \raisebox{2\baselineskip}[0pt][0pt]{\footnotesize\color{muted}Last updated: November 6, 2026}%
+  \raisebox{2\baselineskip}[0pt][0pt]{\footnotesize\color{muted}Last updated: December 25, 2026}%
 }
 
 \end{document}

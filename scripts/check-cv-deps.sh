@@ -10,6 +10,11 @@ REQUIRED_COMMANDS=(
 REQUIRED_TEX_FILES=(
   article.cls
   fontspec.sty
+  microtype.sty
+  texgyretermes-regular.otf
+  texgyretermes-bold.otf
+  texgyretermes-italic.otf
+  texgyreheros-bold.otf
   geometry.sty
   xcolor.sty
   enumitem.sty

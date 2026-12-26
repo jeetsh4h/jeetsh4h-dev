@@ -42,16 +42,6 @@ export const RESEARCH: ResearchItem[] = [
   },
   {
     title:
-      "A conditional Generative Adversarial network model for the Weather4Cast 2024 Challenge",
-    year: "2024",
-    citationAuthors:
-      "Atharva Deshpande, Kaushik Gopalan, Jeet Shah, and Hrishikesh Simu",
-    kind: "preprint",
-    summary: "Our team (kaubega) won the core challenge at Weather4Cast 2024.",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2412.00451" }],
-  },
-  {
-    title:
       "Precipitation Nowcasting Using ConvLSTM with INSAT-3D Satellite Data over the Indian Subcontinent",
     year: "2025",
     citationAuthors: "Jeet Shah",
@@ -65,6 +55,16 @@ export const RESEARCH: ResearchItem[] = [
         href: "https://github.com/jeetsh4h/DISS384",
       },
     ],
+  },
+  {
+    title:
+      "A conditional Generative Adversarial network model for the Weather4Cast 2024 Challenge",
+    year: "2024",
+    citationAuthors:
+      "Atharva Deshpande, Kaushik Gopalan, Jeet Shah, and Hrishikesh Simu",
+    kind: "preprint",
+    summary: "Our team (kaubega) won the core challenge at Weather4Cast 2024.",
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2412.00451" }],
   },
   {
     title:

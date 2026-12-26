@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import { Crafty_Girls, JetBrains_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Crafty_Girls } from "next/font/google";
 import Footer from "@/components/footer";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
@@ -10,7 +10,7 @@ import { ABOUT } from "@/lib/content/about";
 import { SEO } from "@/lib/content/seo";
 import { sharing } from "@/lib/sharing";
 
-const jetbrainsMono = JetBrains_Mono({
+const atkinson = Atkinson_Hyperlegible_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
@@ -82,7 +82,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${jetbrainsMono.variable} ${craftyGirls.variable} antialiased bg-background text-foreground selection:bg-accent selection:text-accent-foreground`}
+        className={`${atkinson.variable} ${craftyGirls.variable} antialiased bg-background text-foreground selection:bg-accent-readable selection:text-accent-foreground`}
       >
         <a
           href="#main-content"

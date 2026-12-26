@@ -9,8 +9,6 @@ export const buttonVariants = cva(
           "bg-primary text-primary-foreground border-transparent hover:bg-primary-foreground hover:text-primary hover:border-primary",
         outline:
           "relative bg-card text-accent-readable border-border hover:z-10 hover:border-accent",
-        tertiary:
-          "border-border bg-card text-accent-readable shadow-sm hover:bg-accent hover:text-accent-foreground",
       },
       size: { default: "h-8 px-2.5", lg: "h-9 px-2.5", "icon-lg": "size-9" },
     },

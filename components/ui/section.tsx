@@ -1,6 +1,8 @@
 import * as React from "react";
 
 import { IconChevronRight } from "@tabler/icons-react";
+import { Stop } from "../stop";
+import type { Who } from "../cast";
 
 /**
  * Two-column row used by every homepage section: a narrow meta gutter
@@ -24,25 +26,30 @@ function formatPeriod(period: string) {
 
 function Section({
   id,
-  title = id,
+  boarding = [],
   children,
 }: {
   id: string;
-  title?: string;
+  /** Who gets on the train here. With nobody waiting, it passes through. */
+  boarding?: Who[];
   children: React.ReactNode;
 }) {
+  const heading = (
+    <h2
+      id={id + "-heading"}
+      className="big"
+    >
+      {id}
+    </h2>
+  );
+
   return (
     <section
       id={id}
       aria-labelledby={id + "-heading"}
-      className="scroll-mt-8 space-y-6"
+      className="scroll-mt-24 space-y-10"
     >
-      <h2
-        id={id + "-heading"}
-        className="section-heading border-b border-border pb-3 text-xl font-bold tracking-tight sm:text-2xl"
-      >
-        {title}
-      </h2>
+      <Stop boarding={boarding}>{heading}</Stop>
       {children}
     </section>
   );

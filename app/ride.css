@@ -1,0 +1,745 @@
+/* Pixels are places and people, in the site's purple. */
+:root {
+  --lit: #eed49f;
+}
+.light {
+  --lit: #ffd970;
+}
+.paint-far,
+.bridge-far {
+  fill: color-mix(in srgb, var(--primary) 16%, var(--background));
+}
+.paint-mid,
+.bridge-mid {
+  fill: color-mix(in srgb, var(--primary) 30%, var(--background));
+}
+.paint-rope,
+.bridge-rope {
+  fill: color-mix(in srgb, var(--primary) 48%, var(--background));
+}
+.paint-shade,
+.bridge-shade {
+  fill: color-mix(in srgb, var(--primary) 68%, var(--background));
+}
+.paint-main,
+.bridge-main {
+  fill: var(--primary);
+}
+.paint-lamp {
+  fill: var(--lit);
+}
+.paint-pink {
+  fill: var(--p-pink);
+}
+.paint-teal {
+  fill: var(--p-teal);
+}
+.paint-peach {
+  fill: var(--p-peach);
+}
+.paint-blue {
+  fill: var(--p-blue);
+}
+.paint-white {
+  fill: var(--p-white);
+}
+.paint-red {
+  fill: var(--p-red);
+}
+/* The train stands back so you can see who gets on. */
+.train > svg .paint-main {
+  fill: color-mix(in srgb, var(--primary) 46%, var(--background));
+}
+.train > svg .paint-shade {
+  fill: color-mix(in srgb, var(--primary) 26%, var(--background));
+}
+.train > svg .paint-rope {
+  fill: color-mix(in srgb, var(--primary) 38%, var(--background));
+}
+.train > svg .paint-mid {
+  fill: color-mix(in srgb, var(--primary) 18%, var(--background));
+}
+:root {
+  --p-pink: #f5bde6;
+  --p-white: #f4eef8;
+  --p-teal: #8bd5ca;
+  --p-peach: #f5a97f;
+  --p-blue: #8aadf4;
+  --p-red: #ed8796;
+}
+.light {
+  --p-pink: #ea76cb;
+  --p-white: #d3d8e6;
+  --p-teal: #3fae9f;
+  --p-peach: #f08a4b;
+  --p-blue: #5b8def;
+  --p-red: #d20f39;
+}
+:root,
+.dark {
+  --track: #494d64;
+}
+.light {
+  --track: #bcc0cc;
+}
+
+/* The heading is a station sign. It stands on the track and never moves. */
+.big {
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  color: var(--primary);
+}
+.stop {
+  --px: 2px;
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+@media (width < 24rem) {
+  .stop {
+    --px: 1.5px;
+  }
+}
+@media (min-width: 68rem) {
+  .stop {
+    --px: 3px;
+  }
+}
+.stop::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  top: 100%;
+  width: 100vw;
+  height: 3px;
+  background: var(--track);
+}
+.stop .big {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  transform-origin: 0 100%;
+}
+/* Where the train stops, at the end of the row, 186 art pixels long. */
+.yard {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(186 * var(--px));
+  height: calc(34 * var(--px));
+}
+/* The train comes out from behind the sign, so the word is always readable. */
+.boards {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  padding-bottom: 0;
+}
+.boards .big {
+  padding-bottom: 0.3rem;
+  font-size: clamp(1.75rem, 8.6vw, min(1.4rem + 3.2vw, 3.75rem));
+}
+.platform {
+  position: relative;
+  flex: 1;
+  container-type: inline-size;
+  clip-path: inset(-14rem -100vw 0 -0.25rem);
+}
+.platform .yard {
+  --from: min(-100cqw, -186 * var(--px));
+  left: max(
+    calc(-1 * var(--car) * var(--px)),
+    100% - (186 + var(--beside, 22)) * var(--px)
+  );
+}
+@media (min-width: 80rem) {
+  .stop {
+    --beside: 0;
+  }
+}
+@media (40rem <= width < 80rem) {
+  .leaves .yard {
+    right: calc(22 * var(--px));
+  }
+}
+.leaves .yard {
+  --from: calc(-256 * var(--px));
+}
+@media (min-width: 80rem) {
+  .leaves .yard {
+    clip-path: inset(-14rem -100vw 0 calc(-64 * var(--px)));
+  }
+}
+.train > svg,
+.who svg:not(.note svg) {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+.train {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.train > svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.door {
+  bottom: calc(4 * var(--px));
+  left: calc(var(--x) * var(--px));
+  width: calc(4 * var(--px));
+  height: calc(25 * var(--px));
+  position: absolute;
+  background:
+    linear-gradient(var(--lit), var(--lit)) 50% calc(3 * var(--px)) /
+      calc(2 * var(--px)) calc(11 * var(--px)) no-repeat,
+    color-mix(in srgb, var(--primary) 38%, var(--background));
+  /* Closes the hairline between two doors on in-between screen sizes. */
+  box-shadow: 0 0 0 0.5px
+    color-mix(in srgb, var(--primary) 38%, var(--background));
+}
+/* Everybody, in art pixels: --x from the left and --y off the platform. */
+.who {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(18 * var(--px));
+  height: calc(28 * var(--px));
+  transform: translate(
+    calc(var(--x) * var(--px)),
+    calc(var(--y, 0) * -1 * var(--px))
+  );
+}
+.who svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stride {
+  opacity: 0;
+}
+/* Sitting down, you only see what the window shows. */
+.inside {
+  clip-path: inset(0 calc(var(--tuck, 3) * var(--px)));
+}
+@keyframes untuck {
+  to {
+    clip-path: none;
+  }
+}
+@keyframes tuck {
+  to {
+    clip-path: inset(0 calc(var(--tuck, 3) * var(--px)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .leaves[data-state="waiting"] :is(.front, .bubble) {
+    visibility: hidden;
+  }
+}
+/* Without the train, nobody waits for it. */
+@media (prefers-reduced-motion: reduce) {
+  .boards .front {
+    visibility: hidden;
+  }
+}
+/* The trip goes from -1 (not here yet) through 0 (at the platform) to 1 (gone).
+   It is a plain number because Firefox cannot animate from a variable, and it
+   is rounded on every frame, so the train stays on the pixel grid. */
+@property --trip {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+[data-state="go"] .train {
+  visibility: visible;
+  transform: translateX(
+    round(
+      nearest,
+      max(0, var(--trip)) * 100vw + max(0, -1 * var(--trip)) * var(--from),
+      var(--px)
+    )
+  );
+  animation:
+    pull-in 1100ms cubic-bezier(0.18, 0.65, 0.24, 1) both,
+    depart 940ms var(--leave, 2980ms) cubic-bezier(0.55, 0, 0.88, 0.6) forwards;
+}
+[data-state="go"] .door {
+  animation:
+    slide 200ms 1100ms steps(4) both,
+    slide 200ms calc(var(--leave, 2980ms) - 300ms) steps(4) reverse forwards;
+}
+.boards .front {
+  --x: var(--start);
+}
+.boards:is([data-state="done"], [data-state="gone"]) .front {
+  visibility: hidden;
+}
+.boards[data-state="go"] .front {
+  animation:
+    board 320ms var(--at) steps(var(--distance)) both,
+    hide 0s calc(var(--at) + 440ms) forwards;
+}
+.boards[data-state="go"] .front > svg {
+  animation: step-up 120ms calc(var(--at) + 320ms) steps(4) forwards;
+}
+.boards[data-state="go"] .inside.new {
+  clip-path: none;
+  transform: translateX(calc(var(--x) * var(--px)));
+  translate: 0 calc(-4 * var(--px));
+  animation:
+    show 0s calc(var(--at) + 440ms) both,
+    seat 220ms calc(var(--at) + 440ms) steps(11) backwards,
+    tuck 0s calc(var(--at) + 660ms) forwards;
+}
+.boards[data-state="go"] .inside.new > svg {
+  animation: settle 220ms calc(var(--at) + 440ms) steps(max(1, var(--y) - 4))
+    forwards;
+}
+.leaves[data-state="go"] .inside {
+  animation:
+    untuck 0s var(--at) forwards,
+    unseat 0.45s var(--at) steps(var(--aisle)) both,
+    hide 0s calc(var(--at) + 0.45s) forwards;
+}
+.leaves[data-state="go"] .front {
+  animation:
+    appear 0s calc(var(--at) + 0.45s) both,
+    alight var(--walk) calc(var(--at) + 0.45s) backwards;
+}
+.leaves[data-state="go"] .inside > svg {
+  animation: unsettle 0.45s var(--at) steps(max(1, var(--y) - 4)) both;
+}
+[data-state="go"] .walks .stand {
+  animation: step var(--stride) var(--at) steps(1) var(--steps);
+}
+[data-state="go"] .walks .stride {
+  animation: stride var(--stride) var(--at) steps(1) var(--steps);
+}
+@keyframes pull-in {
+  from {
+    --trip: -1;
+  }
+}
+@keyframes depart {
+  to {
+    --trip: 1;
+    visibility: hidden;
+  }
+}
+@keyframes slide {
+  from {
+    transform: none;
+  }
+  /* Safari rounds the very end down a step, and the door stays in the way. */
+  99%,
+  to {
+    transform: translateX(calc(var(--way) * 4 * var(--px)));
+  }
+}
+@keyframes board {
+  to {
+    transform: translateX(calc(var(--door) * var(--px)));
+  }
+}
+@keyframes step-up {
+  to {
+    transform: translateY(calc(-4 * var(--px)));
+  }
+}
+@keyframes settle {
+  to {
+    transform: translateY(calc((4 - var(--y)) * var(--px)));
+  }
+}
+@keyframes seat {
+  from {
+    transform: translateX(calc(var(--door) * var(--px)));
+  }
+}
+@keyframes unseat {
+  to {
+    transform: translate(
+      calc(var(--door) * var(--px)),
+      calc(var(--y) * -1 * var(--px))
+    );
+  }
+}
+@keyframes unsettle {
+  to {
+    transform: translateY(calc((var(--y) - 4) * var(--px)));
+  }
+}
+@keyframes alight {
+  from {
+    transform: translate(calc(var(--door) * var(--px)), calc(-4 * var(--px)));
+    animation-timing-function: steps(4);
+  }
+  10% {
+    transform: translate(calc(var(--door) * var(--px)), 0);
+    animation-timing-function: steps(
+      max(1, var(--x) - var(--door), var(--door) - var(--x))
+    );
+  }
+}
+/* One pair of legs is always on screen. */
+@keyframes step {
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes stride {
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Unlike show, this keeps the keyboard off them too. */
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Nobody is waiting, so it goes straight through. */
+.passes[data-state="go"] .train {
+  transform: translateX(
+    round(nearest, var(--from) + (100vw - var(--from)) * var(--trip), var(--px))
+  );
+  animation: pass 1.7s linear both;
+}
+.passes[data-state="go"] .door {
+  animation: none;
+}
+@keyframes pass {
+  to {
+    --trip: 1;
+    visibility: hidden;
+  }
+}
+/* A tap hurries the train, even through whoever stands in front of it. */
+[data-state="go"] .train {
+  cursor: var(--hand);
+}
+[data-state="go"] .yard > :not(.train, .early, .dog) {
+  pointer-events: none;
+}
+
+/* The bell stands next to the train, or at its end on a phone. */
+.bell {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: calc(19 * var(--px));
+  height: calc(39 * var(--px));
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  > button {
+    position: absolute;
+    inset: 0;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Big enough for a thumb. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -0.5rem -0.5rem 0;
+    }
+  }
+}
+/* On a phone it borrows some of the margin. */
+@media (width < 40rem) {
+  .bell {
+    right: -0.875rem;
+  }
+}
+@media (min-width: 80rem) {
+  .bell {
+    right: calc(-22 * var(--px));
+  }
+}
+/* A sign, once you are close enough to use it. */
+.prompt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.25rem);
+  width: 42px;
+  translate: -50% 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--secondary-readable);
+  opacity: 0;
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    path {
+      fill: currentColor;
+    }
+  }
+  > :last-child {
+    scale: 1 -1;
+  }
+}
+.bell > button:focus-visible > .prompt {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .bell > button:hover > .prompt {
+    opacity: 1;
+  }
+}
+/* Without a mouse it always shows, but by the last stop you know. */
+@media (hover: none) {
+  .boards .prompt {
+    opacity: 1;
+  }
+}
+[data-state="go"] .prompt {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .bell > button {
+    display: none;
+  }
+}
+
+/* Small signs of life. */
+@media (prefers-reduced-motion: no-preference) {
+  .bell:has(> button:is(:hover, :focus-visible)) .ringer {
+    animation: ring 0.16s steps(1) 3;
+  }
+  button.who:not(.dog):is(:hover, :focus-visible) > svg {
+    animation: hop 0.42s steps(5);
+  }
+}
+@keyframes ring {
+  0% {
+    transform: translateX(-1px);
+  }
+  50% {
+    transform: translateX(1px);
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(calc(-5 * var(--px)));
+  }
+}
+.turns[data-left="true"] > svg {
+  scale: -1 1;
+}
+button.who {
+  cursor: pointer;
+  background: none;
+}
+
+/* A handwritten note. The arrow drops from the first word onto somebody. */
+.note {
+  position: absolute;
+  left: calc(8 * var(--px));
+  bottom: calc(100% - var(--gap, 5) * var(--px));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  /* Never wider than what is left of the page. */
+  max-width: min(14rem, (178 - var(--x)) * var(--px) + 1rem);
+  text-align: left;
+  text-wrap: balance;
+  line-height: 1.25;
+  font-size: 0.8125rem;
+  pointer-events: none;
+}
+.note svg {
+  width: 1.75rem;
+  height: auto;
+  margin: 0.2rem 0 0 -0.55rem;
+}
+[data-flip="true"] > .note {
+  max-width: min(14rem, 100vw - 1.75rem - (176 - var(--x)) * var(--px));
+  left: auto;
+  right: calc(8 * var(--px));
+  align-items: flex-end;
+  text-align: right;
+
+  > svg {
+    margin: 0.2rem -0.55rem 0 0;
+    scale: -1 1;
+  }
+}
+@media (min-width: 40rem) {
+  .note {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note-arrow {
+    stroke-dasharray: 1 2;
+    animation: figure-draw 0.8s 0.25s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+  .note-head {
+    stroke-dasharray: 1 2;
+    animation: figure-draw 0.2s 1s ease-out both;
+  }
+}
+
+/* The end of the line: a lamp and a bench. */
+.leaves .prop {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--x) * var(--px));
+}
+.leaves .bench {
+  width: calc(48 * var(--px));
+}
+.leaves .lamp {
+  width: calc(14 * var(--px));
+}
+.leaves .front,
+.leaves .bubble {
+  --x: var(--spot);
+}
+@media (width < 40rem) {
+  .leaves .front,
+  .leaves .bubble {
+    --x: var(--phone, var(--spot));
+  }
+}
+.leaves .early {
+  visibility: visible !important;
+  animation: none !important;
+}
+.leaves .sitting {
+  position: absolute;
+  inset: 0;
+}
+.leaves[data-state="go"] .bubble {
+  animation: show 0s 4s both;
+}
+.leaves[data-state="go"] .walker {
+  animation: hide 0s calc(var(--at) + 0.55s + var(--walk)) forwards;
+}
+.leaves[data-state="go"] .sitting {
+  animation: show 0s calc(var(--at) + 0.55s + var(--walk)) both;
+}
+.leaves:not([data-state="go"]) .walker {
+  opacity: 0;
+}
+.walker {
+  position: absolute;
+  inset: 0;
+}
+/* Here people stand under the heading, with room for their notes. */
+@media (width < 80rem) {
+  .leaves {
+    padding-bottom: calc(28 * var(--px) + 5rem);
+  }
+}
+
+/* Once the train is out of the way, somebody takes dinner home. */
+.rat {
+  position: absolute;
+  left: calc(50% - 50vw);
+  bottom: 0;
+  width: calc(32 * var(--px));
+  height: calc(13 * var(--px));
+  cursor: var(--hand);
+  transform: translateX(
+    round(
+      nearest,
+      var(--trip) * (100vw + 32 * var(--px)) - 32 * var(--px),
+      var(--px)
+    )
+  );
+  animation: scurry 4s 1s linear both;
+
+  /* Keeps it apart from the legs behind it. */
+  .edge {
+    stroke: var(--background);
+    stroke-width: 2;
+  }
+
+  .stand {
+    animation: step 0.2s steps(1) infinite;
+  }
+  .stride {
+    animation: stride 0.2s steps(1) infinite;
+  }
+  .slice {
+    animation: tug 0.4s steps(1) infinite;
+  }
+}
+@media (min-width: 40rem) {
+  .rat {
+    animation-duration: 6s;
+  }
+}
+@media (min-width: 68rem) {
+  .rat {
+    animation-duration: 7.5s;
+  }
+}
+@keyframes scurry {
+  to {
+    --trip: 1;
+  }
+}
+@keyframes tug {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+/* On paper everybody has arrived. */
+@media print {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .train,
+  .rat,
+  .bell,
+  .boards .front,
+  .leaves .walker {
+    display: none;
+  }
+  .leaves :is(.front, .bubble) {
+    visibility: visible !important;
+  }
+  .stop {
+    break-after: avoid;
+  }
+}

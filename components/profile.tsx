@@ -1,42 +1,46 @@
 import { IconFileCv, IconFileText } from "@tabler/icons-react";
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button-variants";
 import { ABOUT } from "@/lib/content/about";
 import { SOCIALS } from "@/lib/content/socials";
 import Bridge from "./bridge";
 import ThemeToggle from "./theme-toggle";
+import Text from "./text";
 import LinkedText from "./linked-text";
-import DiaryCta from "./diary-cta";
 
-export default function Profile({ latestEntry }: { latestEntry?: string }) {
+export default function Profile() {
   return (
-    <header>
-      <div className="flex items-start justify-between gap-2">
-        <h1 className="text-[clamp(2.125rem,10.9vw,3.125rem)] font-bold leading-tight tracking-[-0.06em] text-primary [text-shadow:0_0_2rem_var(--glow)] md:text-6xl lg:text-[4.125rem]">
-          {ABOUT.name}
-        </h1>
+    <header className="relative">
+      <div className="absolute right-0 top-0 z-20">
         <ThemeToggle />
       </div>
-      <div className="mt-1 grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 min-[54rem]:grid-cols-[minmax(0,1fr)_21.25rem]">
+      <div
+        id="main-content"
+        className="relative z-10 lg:max-w-[min(38rem,calc(50%+3.5rem))] lg:pt-8"
+      >
+        <h1 className="text-[min(12vw,3.5rem,(100vw-7.5rem)/5)] font-extrabold leading-none tracking-[-0.07em] text-primary sm:text-7xl lg:text-[6.25rem]">
+          {ABOUT.name}
+        </h1>
+        <p className="mt-3 text-[clamp(1rem,4.6vw,1.375rem)] font-semibold text-secondary-readable lg:mt-6">
+          {ABOUT.role}
+        </p>
+        <p className="mt-2 max-w-[52ch] text-sm leading-relaxed sm:text-base sm:leading-relaxed">
+          <Text>{ABOUT.availability}</Text>
+        </p>
+        <p className="mt-3 text-sm leading-relaxed sm:text-base sm:leading-relaxed">
+          <LinkedText
+            text={ABOUT.bio}
+            links={ABOUT.textLinks}
+          />
+        </p>
         <div>
-          <p className="text-[clamp(0.875rem,4vw,1.125rem)] font-semibold text-secondary-readable">
-            {ABOUT.role}
-          </p>
-          <p className="mt-1 text-balance text-sm sm:text-base">
-            {ABOUT.availability}
-          </p>
-          <p className="mt-4 max-w-[66ch] text-sm leading-relaxed sm:text-base sm:leading-relaxed">
-            <LinkedText
-              text={ABOUT.bio}
-              links={ABOUT.textLinks}
-            />
-          </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-2 min-[24rem]:gap-x-4 lg:gap-x-6">
             <a
               href="/resume.pdf"
-              className={buttonVariants({
-                size: "lg",
-                className: "h-10 px-3 text-sm",
-              })}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "h-10 px-3 text-sm",
+              )}
             >
               <IconFileText aria-hidden="true" />
               Résumé
@@ -48,7 +52,7 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
               <a
                 key={href}
                 href={href}
-                className="inline-flex min-h-11 min-w-6 items-center justify-center gap-1.5 text-[0.8125rem] text-primary-readable underline-offset-4 hover:underline sm:text-sm"
+                className="bracketed inline-flex min-h-11 min-w-6 items-center justify-center gap-1.5 text-[0.8125rem] text-primary-readable underline-offset-4 hover:underline sm:text-sm"
               >
                 <Icon
                   className="hidden size-5 sm:block"
@@ -59,11 +63,8 @@ export default function Profile({ latestEntry }: { latestEntry?: string }) {
             ))}
           </div>
         </div>
-        <div className="mt-5 flex justify-center overflow-x-clip max-sm:-mx-[30px] max-sm:-mb-3 max-sm:mt-2 max-sm:scale-85 min-[54rem]:mt-0 min-[54rem]:overflow-visible">
-          <DiaryCta latestTitle={latestEntry} />
-        </div>
       </div>
-      <div className="mt-3">
+      <div className="mt-36 sm:mt-60 lg:mt-5">
         <Bridge />
       </div>
     </header>

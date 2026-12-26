@@ -4,7 +4,7 @@ import { IconMarkdown } from "@tabler/icons-react";
 /** The diary link, with the latest title scribbled on a page behind it. */
 export default function DiaryCta({ latestTitle }: { latestTitle?: string }) {
   return (
-    <div className="relative isolate h-32 w-[21.25rem] shrink-0">
+    <div className="relative isolate h-[128px] w-[340px] shrink-0 max-[23.5rem]:[zoom:0.82]">
       <svg
         viewBox="0 0 340 128"
         aria-hidden="true"
@@ -47,14 +47,14 @@ export default function DiaryCta({ latestTitle }: { latestTitle?: string }) {
 
       <Link
         href="/diary"
-        className="group absolute left-25 top-6 block h-24 w-36 rounded-sm"
+        className="group absolute left-[100px] top-[24px] block h-24 w-36 rounded-sm"
       >
         {latestTitle && (
           <span
             aria-hidden="true"
             className="diary-page absolute left-3 top-8 block w-36 rotate-3 rounded-sm bg-paper px-3 pb-2.5 pt-4.5 font-hand text-[0.8125rem] font-semibold leading-tight text-paper-foreground transition-transform duration-300 ease-out group-hover:translate-y-2 group-hover:rotate-5 group-focus-visible:translate-y-2 motion-reduce:transition-none"
           >
-            <span className="line-clamp-2">{latestTitle}</span>
+            <span className="line-clamp-2 text-balance">{latestTitle}</span>
           </span>
         )}
         <span className="relative inline-flex -rotate-6 items-center gap-2 whitespace-nowrap border border-border bg-card px-3 py-1.5 text-lg text-accent-readable transition-transform duration-300 ease-out group-hover:rotate-0 group-focus-visible:rotate-0 motion-reduce:transition-none">

@@ -162,16 +162,10 @@ export default function Weather() {
     if (!pen || prefersReducedMotion()) return;
     const style = getComputedStyle(pen.canvas);
     const weather = createWeather();
-    const taxi = pen.canvas.parentElement
-      ?.querySelector("svg")
-      ?.getAnimations()[0];
-
-    let start = 0;
+    const start = performance.now();
     let steps = 0;
     let request = requestAnimationFrame(function tick(now) {
       request = requestAnimationFrame(tick);
-      // Keeps time with the taxi, which sets off before this script loads.
-      start ||= now - Number(taxi?.currentTime ?? 0);
       // Catches up on slow screens, so it always ends on time.
       const owed = Math.floor((now - start) / 1000 / FRAME) - steps;
       if (owed < 1) return;

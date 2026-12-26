@@ -38,7 +38,7 @@ export default function Experience() {
             figure={job.figure}
           >
             <EntryTitle>{job.company}</EntryTitle>
-            <p className="mt-1 text-sm text-subtext">{job.role}</p>
+            <p className="mt-1 text-balance text-sm text-subtext">{job.role}</p>
             <p className="text-sm text-subtext">{formatPeriod(job.period)}</p>
             <JobText job={job} />
           </FeaturedEntry>
@@ -48,7 +48,7 @@ export default function Experience() {
       {more.length > 0 && (
         <SectionDisclosure
           closedLabel={`${more.length} other roles`}
-          openLabel="hide other roles"
+          openLabel="show fewer roles"
         >
           <ol className="space-y-8">
             {more.map((job) => (
@@ -60,7 +60,9 @@ export default function Experience() {
                   <h3 className="font-bold leading-snug text-primary-readable">
                     {job.company}
                   </h3>
-                  <p className="text-sm text-subtext">{job.role}</p>
+                  <p className="text-balance text-sm text-subtext">
+                    {job.role}
+                  </p>
                   <JobText job={job} />
                 </div>
                 <p className={sectionMetaClassName}>

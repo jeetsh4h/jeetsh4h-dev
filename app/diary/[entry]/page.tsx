@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import PageNav from "@/components/page-nav";
+import Text from "@/components/text";
 import { Badge } from "@/components/ui/badge";
 
 import {
@@ -124,7 +125,6 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
 
   return (
     <main
-      id="main-content"
       data-diary
       className="flex-1 font-mono"
     >
@@ -134,7 +134,10 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
       />
       <PageNav back="diary" />
 
-      <article className="mx-auto max-w-3xl px-6 pb-12 pt-3 md:pb-16 md:pt-6">
+      <article
+        id="main-content"
+        className="mx-auto max-w-3xl px-6 pb-12 pt-3 md:pb-16 md:pt-6"
+      >
         <header className="mb-10 space-y-5 border-l-2 border-accent pl-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{formatEntryDate(entry.publishedAt)}</Badge>
@@ -146,7 +149,7 @@ export default async function DiaryEntryPage({ params }: DiaryEntryPageProps) {
             {entry.title}
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {entry.description}
+            <Text>{entry.description}</Text>
           </p>
           {entry.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">

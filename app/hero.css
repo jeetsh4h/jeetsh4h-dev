@@ -1,0 +1,285 @@
+/* The header drawing. --pixel is one of its pixels and --focus the pixel kept
+   in the middle, so narrow screens crop to the two bridges. Every colour is
+   the theme's purple, fading into the page with distance. */
+.bridge {
+  --pixel: 1.333px;
+  --focus: 240;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  --rain: var(--accent);
+  --snow: var(--foreground);
+  height: calc(106 * var(--pixel));
+
+  > svg,
+  > canvas {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--focus) * var(--pixel));
+    width: calc(528 * var(--pixel));
+    max-width: none;
+  }
+  /* Cropped at the sides, but the cat may stick out of the top. */
+  clip-path: inset(calc(-100 * var(--pixel)) 0 0);
+
+  > svg {
+    overflow: visible;
+  }
+}
+@media (min-width: 40rem) {
+  .bridge {
+    --pixel: 2.5px;
+    --focus: 280;
+  }
+}
+@media (min-width: 60rem) {
+  .bridge {
+    --pixel: 3px;
+    --focus: 262;
+  }
+}
+/* Always wider than the window, so it never ends in mid-air. */
+@media (min-width: 98rem) {
+  .bridge {
+    --pixel: 4px;
+  }
+}
+@media (min-width: 131rem) {
+  .bridge {
+    --pixel: 5px;
+    margin-top: 7rem;
+  }
+}
+@media (min-width: 163rem) {
+  .bridge {
+    --pixel: 6px;
+    margin-top: 12rem;
+  }
+}
+@media (min-width: 196rem) {
+  .bridge {
+    --pixel: 8px;
+    margin-top: 23rem;
+  }
+}
+
+.bridge-lamp {
+  fill: var(--warning);
+}
+.bridge-glow {
+  fill: color-mix(in srgb, var(--warning) 45%, var(--background));
+}
+.bridge-water {
+  fill: color-mix(in srgb, var(--accent) 28%, var(--background));
+}
+.bridge-snow {
+  fill: var(--snow);
+}
+.bridge-frost {
+  fill: color-mix(in srgb, var(--snow) 45%, var(--background));
+}
+.bridge-wet {
+  fill: color-mix(in srgb, var(--rain) 70%, var(--primary));
+}
+.bridge-ink {
+  fill: #11111b;
+}
+.bridge-sign,
+.bridge-y {
+  fill: #f9c22e;
+}
+.bridge-k {
+  fill: #11111b;
+}
+.bridge-w {
+  fill: #cad3f5;
+}
+.bridge-l {
+  fill: #fff3c4;
+}
+.bridge-r {
+  fill: #ed8796;
+}
+
+/* White snow would vanish on a white page, so it turns blue there. */
+.light .bridge {
+  --snow: #7ba3f0;
+}
+
+/* The taxi crosses whatever stretch of the bridge is on screen, once, in under
+   five seconds. --taxi goes from 0 to 1, because Firefox cannot animate from
+   one variable to another, and rounding keeps it on the pixel grid. It runs on
+   the whole drawing and both cabs follow it: Firefox stops painting animations
+   on anything out of view, and one of the cabs always is. */
+@property --taxi {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.bridge {
+  --taxi-from: 98;
+  --taxi-to: 267;
+  --taxi-time: 3.2s;
+}
+@media (min-width: 40rem) {
+  .bridge {
+    --taxi-from: 96;
+    --taxi-to: 344;
+    --taxi-time: 4s;
+  }
+}
+@media (min-width: 78rem) {
+  .bridge {
+    --taxi-from: 44;
+    --taxi-to: 444;
+    --taxi-time: 4.6s;
+  }
+}
+@media (min-width: 98rem) {
+  .bridge {
+    --taxi-to: 436;
+  }
+}
+.bridge-taxi {
+  transform: translateX(
+    calc(
+      1px *
+        round(
+          var(--taxi-from) + (var(--taxi-to) - var(--taxi-from)) * var(--taxi),
+          1
+        )
+    )
+  );
+}
+.bridge-again {
+  transform: translateX(calc(var(--taxi-to) * 1px));
+}
+.bridge-road {
+  position: absolute;
+  inset: calc(50 * var(--pixel)) 0 calc(12 * var(--pixel));
+  -webkit-tap-highlight-color: transparent;
+}
+.bridge-road:focus-visible {
+  outline-offset: -4px;
+}
+.bridge:has(.bridge-road:is(:hover, :focus-visible)) .bridge-again {
+  transform: translate(calc(var(--taxi-to) * 1px), -1px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bridge > svg {
+    animation: bridge-drive var(--taxi-time) 0.3s cubic-bezier(0.45, 0, 0.5, 1)
+      both;
+  }
+  .bridge-aftermath {
+    animation: figure-appear 3.5s 1.2s steps(6) backwards;
+  }
+  .bridge[data-parked] :is(svg, .bridge-aftermath) {
+    animation-play-state: paused;
+  }
+  .bridge[data-driving="true"] .bridge-again {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .bridge-again,
+  .bridge-road {
+    display: none;
+  }
+}
+@keyframes bridge-drive {
+  from {
+    --taxi: 0;
+  }
+  to {
+    --taxi: 1;
+  }
+}
+
+/* Watching the taxi. */
+.cat-pupil .paint-far {
+  fill: color-mix(in srgb, var(--primary) 28%, #11111b);
+}
+.bridge {
+  --cat-x: 0;
+}
+.cat {
+  transform: translateX(calc(var(--cat-x) * 1px));
+}
+/* So both ears fit. */
+@media (width < 43rem) {
+  .bridge {
+    --cat-x: -16;
+  }
+}
+@media (width < 40rem) {
+  .bridge {
+    --cat-x: -49;
+  }
+}
+@media (width < 23.5rem) {
+  .bridge {
+    --cat-x: -57;
+  }
+}
+.cat-pet {
+  position: absolute;
+  left: calc(50% + (288 + var(--cat-x) - var(--focus)) * var(--pixel));
+  top: calc(-90 * var(--pixel));
+  width: calc(128 * var(--pixel));
+  height: calc(133 * var(--pixel));
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-pet:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.cat-half,
+.cat-blink,
+.me-blink,
+.cat[data-eyes="half"] .cat-open,
+.cat[data-eyes="shut"] .cat-open {
+  visibility: hidden;
+}
+.cat[data-eyes="half"] .cat-half,
+.cat[data-eyes="shut"] .cat-blink,
+.me-blink[data-blink] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat:not([data-eyes]) .cat-open {
+    animation: eyes-open 7s 2s steps(1) infinite;
+  }
+  .cat:not([data-eyes]) .cat-blink {
+    animation: eyes-shut 7s 2s steps(1) infinite;
+  }
+  .cat:not([data-eyes]) .me-blink {
+    animation: eyes-shut 5.3s 1s steps(1) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .bridge canvas {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .cat-pet {
+    display: none;
+  }
+}
+/* Not opacity: while that is animated, browsers blur the whole drawing. */
+@keyframes eyes-open {
+  50% {
+    visibility: hidden;
+  }
+  52.5% {
+    visibility: visible;
+  }
+}
+@keyframes eyes-shut {
+  50% {
+    visibility: visible;
+  }
+  52.5% {
+    visibility: hidden;
+  }
+}

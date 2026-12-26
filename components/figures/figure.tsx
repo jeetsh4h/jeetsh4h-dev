@@ -26,7 +26,7 @@ export function Figure({
       <div className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4">
         <p
           aria-live="polite"
-          className="flex-1 basis-40 text-xs leading-relaxed text-subtext"
+          className="flex-1 basis-40 text-balance text-xs leading-relaxed text-subtext"
         >
           {note}
         </p>

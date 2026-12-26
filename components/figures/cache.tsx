@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Figure, FigureButton } from "./figure";
 import { usePlayOnView } from "./use-play-on-view";
+import { CAT_SIT } from "../cast";
+import Person from "../person";
 
 /* Real output from the team's tests: the same attack on the same prompt
    (Llama 3.2 1B, inversion, first layer), with and without KV-Cloak. */
@@ -30,19 +32,28 @@ export default function Cache() {
         </div>
       }
     >
-      <div className="rounded-md border border-border bg-card px-4 pb-1 pt-4 text-sm sm:px-5">
+      <div className="relative rounded-md border border-border bg-card px-4 pb-1 pt-4 text-sm sm:px-5">
+        {!isProtected && (
+          <div className="absolute bottom-0 right-4 h-14 w-9">
+            <Person sprite={CAT_SIT} />
+          </div>
+        )}
         <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-3">
           <dt className="text-subtext">you ask</dt>
           <dd>{PROMPT}</dd>
           <dt className="text-subtext">they read</dt>
-          <dd
-            aria-live="polite"
-            className="min-h-21 sm:min-h-17 break-words text-secondary-readable"
-          >
-            <bdi>{isProtected ? SCRAMBLED : PROMPT}</bdi>
+          {/* Both take the same room, so the buttons stay under your finger. */}
+          <dd className="grid min-h-21 grid-cols-[minmax(0,1fr)] break-words text-secondary-readable *:[grid-area:1/1]">
+            <bdi
+              aria-hidden="true"
+              className="invisible"
+            >
+              {SCRAMBLED}
+            </bdi>
+            <bdi aria-live="polite">{isProtected ? SCRAMBLED : PROMPT}</bdi>
           </dd>
         </dl>
-        <div className="-mx-2 flex border-t border-border pt-1">
+        <div className="-mx-2 mt-3 flex border-t border-border pt-1">
           <FigureButton
             pressed={!isProtected}
             onClick={() => setProtected(false)}

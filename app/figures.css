@@ -45,6 +45,19 @@
   }
 }
 
+@keyframes figure-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes figure-window {
+  from {
+    opacity: 0;
+    transform: translate(-2rem, -1rem) scale(0.9);
+  }
+}
+
 /* The header drawing. --pixel is one of its pixels and --focus the pixel kept
    in the middle, so narrow screens crop to the two bridges. Every colour is
    the theme's purple, fading into the page with distance. */

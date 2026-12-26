@@ -7,8 +7,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { prefersReducedMotion } from "./figures/use-play-on-view";
-import { hurry } from "./motion";
+import { hurry, prefersReducedMotion } from "./motion";
 import Note from "./note";
 import Sprite, { Person, vars, type SpriteName } from "./sprite";
 import { Bell, EARLY, SEATS, Train, doorOf, useTrain, type Who } from "./stop";
@@ -168,7 +167,7 @@ export default function LastStop({ children }: { children: ReactNode }) {
                 key={name}
                 type="button"
                 className={`who front ${me ? "" : "turns"} ${EARLY.includes(name) ? "early" : "walks"} ${EARLY.includes(name) ? "max-sm:hidden" : ""}`}
-                aria-label={me ? `Me, ${doing}` : words}
+                aria-label={me ? `Me, ${doing}` : `Passenger, ${words}`}
                 onPointerEnter={() => setWho(name)}
                 onFocus={() => setWho(name)}
                 onClick={() => {
@@ -242,7 +241,10 @@ export default function LastStop({ children }: { children: ReactNode }) {
             <Sprite name="rat" />
           </div>
         )}
-        <Bell call={call} />
+        <Bell
+          call={call}
+          to="the last stop"
+        />
       </div>
       <p className="flex flex-wrap items-center gap-x-4 text-lg sm:gap-x-6">
         <span className="font-bold text-primary-readable max-sm:basis-full">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import art from "@/app/art/art.json";
-import { prefersReducedMotion } from "./figures/use-play-on-view";
+import { prefersReducedMotion } from "./motion";
 
 /** The header drawing, its road and its waterline. */
 const WIDTH = 528,

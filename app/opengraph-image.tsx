@@ -26,7 +26,7 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* The dark theme from globals.css and figures.css, since neither the variables
+/* The dark theme from globals.css and scripts/art/palette.ts, since neither the variables
    nor color-mix() reach an image. */
 const INK = "#24273a";
 const RAIN = "#8aadf4";

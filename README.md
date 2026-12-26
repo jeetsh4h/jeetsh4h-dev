@@ -5,14 +5,10 @@
 1. Add a project in `lib/content/projects.ts` or a role in `lib/content/experience.ts`. Array order controls display order. Set `featured: true` to show it before the disclosure. Featured items can name a `figure`, a small interactive drawing. Leave it out unless there is something real to show.
 2. Edit the introduction, bio links and availability in `lib/content/about.ts`. The other profile data lives beside it. Keep overlapping claims in sync with the documents below.
 3. Run `pnpm diary:new` for a draft. Follow [Diary Entries](#diary-entries) to publish. The latest published entry appears on the homepage automatically.
-4. Change the palette in `app/globals.css`, section headings in `components/ui/section.tsx`, or one section in its matching component. Figures live in `components/figures/`: add the file, list it in `index.tsx` and add its name to `FigureName` in `lib/content/types.ts`. Their motion is in `app/figures.css`. The Mumbai to New York drawing is `components/bridge-drawing.ts`: landmarks are typed out in characters, so changing a character changes a pixel. Order sections in `app/page.tsx`.
+4. Change the palette in `app/globals.css`, section headings in `components/ui/section.tsx`, or one section in its matching component. Figures live in `components/figures/`: add the file, list it in `index.tsx` and add its name to `FigureName` in `lib/content/types.ts`. Their motion is in `app/figures.css`. For anything in pixels, see [Drawings](#drawings). Order sections in `app/page.tsx`.
 5. Review [content dates](#manual-date-maintenance), build the documents and run `pnpm verify`.
 
 ## Attribution
-
-**Diary cat**
-
-- https://luizmelo.itch.io/pet-cat-pack
 
 **Figure sources**
 
@@ -31,6 +27,19 @@ pnpm install --frozen-lockfile
 pnpm cv:build
 pnpm dev
 ```
+
+## Drawings
+
+Everything in pixels is cut from one sheet, `app/art/dark.png` or
+`app/art/light.png`. The drawings themselves are typed out in `scripts/art`,
+and the colours for each theme are in `scripts/art/palette.ts`. After changing
+either, or a mouse pointer in `scripts/draw-pointers.mjs`:
+
+```sh
+pnpm art
+```
+
+Commit the sheets it writes. A test fails when they are out of date.
 
 ## CV Build
 

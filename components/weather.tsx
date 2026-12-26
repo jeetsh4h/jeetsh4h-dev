@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  CLOUD_COLUMNS,
-  HEIGHT,
-  ROAD,
-  ROOFS,
-  WATER,
-  WIDTH,
-} from "./bridge-drawing";
+import art from "@/app/art/art.json";
 import { prefersReducedMotion } from "./figures/use-play-on-view";
+
+/** The header drawing, its road and its waterline. */
+const WIDTH = 528,
+  HEIGHT = 106,
+  ROAD = 76,
+  WATER = 88;
+const ROOFS = art.roofs;
+const CLOUDS = art.clouds.map(([x, y, far]) => ({ x, y, far: far === 1 }));
 
 /* Rain over Mumbai and snow over New York, one drawing pixel at a time. It all
    clears within five seconds, so it never needs a pause button (WCAG 2.2.2).
@@ -47,8 +48,8 @@ type Flake = {
 /** Drops land on whatever is below, on the road, or in the sea in front. Each
     keeps to its own strip of cloud, so the rain never clumps. */
 function newDrop(lane: number, delay = 12): Drop {
-  const spot = ((lane + Math.random()) / DROPS.count) * CLOUD_COLUMNS.length;
-  const cloud = CLOUD_COLUMNS[Math.floor(spot)];
+  const spot = ((lane + Math.random()) / DROPS.count) * CLOUDS.length;
+  const cloud = CLOUDS[Math.floor(spot)];
   const far = cloud.far || lane % 2 ? 1 : 0;
   const pick = Math.random();
   const floor =

@@ -1,5 +1,5 @@
 /* Me, drawn as text: one letter is one pixel, and the letters are colours. */
-import type { Paths } from "./cast";
+import type { Paths } from "./cast.ts";
 
 const COLOURS: Record<string, string> = {
   a: "#100d19",

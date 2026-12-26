@@ -6,23 +6,11 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import {
-  BENCH,
-  DOG,
-  DOG_TAIL,
-  LAMP,
-  PROPS,
-  RAT,
-  draw,
-  type Who,
-  CAST,
-  JEET_SITTING,
-} from "./cast";
 import { prefersReducedMotion } from "./figures/use-play-on-view";
 import { hurry } from "./motion";
 import Note from "./note";
-import Person, { layer, vars } from "./person";
-import { Bell, EARLY, SEATS, Train, doorOf, useTrain } from "./stop";
+import Sprite, { Person, vars, type SpriteName } from "./sprite";
+import { Bell, EARLY, SEATS, Train, doorOf, useTrain, type Who } from "./stop";
 import { SOCIALS } from "@/lib/content/socials";
 
 /** Where everyone ends up. Left to right is the order of the doors, so nobody
@@ -51,12 +39,12 @@ const OUT: Partial<Record<Who, number>> = {
 const RIDERS = SPOTS.map(([who]) => who).filter((who) => !EARLY.includes(who));
 
 /** What I do on the bench, one after the other. */
-const LATELY: [prop: keyof typeof PROPS, words: string][] = [
-  ["game", "may you win all your 50/50s"],
-  ["football", "força barça"],
-  ["navi", "devilwalk\u00a01, s1mple\u00a01"],
-  ["chime", "fa ri doo la see ma net"],
-  ["book", "any book suggestions?"],
+const LATELY: [doing: SpriteName, words: string][] = [
+  ["jeet-game", "may you win all your 50/50s"],
+  ["jeet-football", "força barça"],
+  ["jeet-navi", "devilwalk\u00a01, s1mple\u00a01"],
+  ["jeet-chime", "fa ri doo la see ma net"],
+  ["jeet-book", "any book suggestions?"],
 ];
 
 const timing = (who: Who, x: number) => {
@@ -69,7 +57,7 @@ const timing = (who: Who, x: number) => {
     "--walk": `${walk}s`,
     "--steps": steps,
     "--stride": `${(0.45 + walk) / steps}s`,
-    "--aisle": Math.abs(door - SEATS[who][0]),
+    "--aisle": Math.abs(door - SEATS[who].x),
   });
 };
 const SPOT = Object.fromEntries(SPOTS.map(([who, x]) => [who, x])) as Record<
@@ -130,24 +118,18 @@ export default function LastStop({ children }: { children: ReactNode }) {
             riders={RIDERS}
             styleFor={(who) => timing(who, SPOT[who])}
           />
-          <svg
-            className="prop lamp"
-            style={vars({ "--x": 107 })}
-            viewBox="0 0 14 45"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
+          <div
+            className="prop"
+            style={vars({ "--x": 107, "--tall": 45 })}
           >
-            {layer(LAMP)}
-          </svg>
-          <svg
-            className="prop bench"
-            style={vars({ "--x": 122 })}
-            viewBox="0 0 48 28"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
+            <Sprite name="lamp" />
+          </div>
+          <div
+            className="prop"
+            style={vars({ "--x": 122, "--tall": 28 })}
           >
-            {layer(BENCH)}
-          </svg>
+            <Sprite name="bench" />
+          </div>
           <button
             type="button"
             className="who dog"
@@ -155,15 +137,11 @@ export default function LastStop({ children }: { children: ReactNode }) {
             onClick={wag}
             style={vars({ "--x": 151 })}
           >
-            <svg
+            <Sprite
+              name="dog-tail"
               className="tail"
-              viewBox="0 0 18 28"
-              shapeRendering="crispEdges"
-              aria-hidden="true"
-            >
-              {layer(DOG_TAIL)}
-            </svg>
-            <Person sprite={DOG} />
+            />
+            <Person name="dog" />
           </button>
           {SPOTS.map(([name, x, words, onPhone]) => {
             const me = name === "jeet";
@@ -187,24 +165,13 @@ export default function LastStop({ children }: { children: ReactNode }) {
                 {me ?
                   <>
                     <span className="walker">
-                      <Person sprite={CAST.jeet} />
+                      <Person name="jeet" />
                     </span>
                     <span className="sitting">
-                      <Person sprite={JEET_SITTING} />
-                      <svg
-                        viewBox="0 0 18 28"
-                        shapeRendering="crispEdges"
-                        aria-hidden="true"
-                      >
-                        {layer(draw(PROPS[prop]))}
-                      </svg>
+                      <Person name={prop} />
                     </span>
                   </>
-                : <Person
-                    sprite={CAST[name]}
-                    outside
-                  />
-                }
+                : <Person name={name} />}
               </button>
             );
           })}
@@ -232,20 +199,14 @@ export default function LastStop({ children }: { children: ReactNode }) {
           )}
         </div>
         {rat && (
-          <svg
+          <div
             className="rat"
-            viewBox="0 0 32 13"
-            shapeRendering="crispEdges"
             aria-hidden="true"
             onClick={({ currentTarget }) => hurry(currentTarget)}
             onAnimationEnd={() => setRat(false)}
           >
-            <g className="edge">{layer([...RAT.body, ...RAT.slice])}</g>
-            {layer(RAT.body)}
-            <g className="stand">{layer(RAT.stand)}</g>
-            <g className="stride">{layer(RAT.stride)}</g>
-            <g className="slice">{layer(RAT.slice)}</g>
-          </svg>
+            <Sprite name="rat" />
+          </div>
         )}
         <Bell call={call} />
       </div>

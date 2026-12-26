@@ -1,31 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  AFTERMATH,
-  BRIDGE,
-  CABS,
-  CITIES,
-  CLOUDS,
-  HEIGHT,
-  LANDMARKS,
-  MIDDLE,
-  REFLECTIONS,
-  TAXI_AGAIN,
-  TOWERS_IN_FRONT,
-  WIDTH,
-} from "./bridge-drawing";
 import Cat, { usePet } from "./cat";
-import { layer as colour } from "./person";
+import Sprite from "./sprite";
 import Weather from "./weather";
 
-const layer = (paths: [string, string][]) => colour(paths, "bridge");
-
-/** The drive is the only animation on the drawing itself. */
-const driveOf = (svg: SVGSVGElement | null) => svg?.getAnimations()[0];
+/** The drive is the only animation on the scene itself. */
+const driveOf = (scene: HTMLElement | null) => scene?.getAnimations()[0];
 
 export default function Bridge() {
-  const svg = useRef<SVGSVGElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
   const road = useRef<HTMLButtonElement>(null);
   const [pose, petting] = usePet();
   const [driving, setDriving] = useState(true);
@@ -33,7 +17,7 @@ export default function Bridge() {
   const [waiting, setWaiting] = useState(false);
 
   function drive() {
-    const taxi = driveOf(svg.current);
+    const taxi = driveOf(scene.current);
     if (!taxi) return;
     taxi.cancel();
     taxi.playbackRate = 1;
@@ -42,7 +26,7 @@ export default function Bridge() {
 
   // On a short screen the road is below the fold, so the taxi waits for you.
   useEffect(() => {
-    if (!road.current || !driveOf(svg.current)) return;
+    if (!road.current || !driveOf(scene.current)) return;
     let waited = false;
     const observer = new IntersectionObserver(
       ([{ intersectionRatio }]) => {
@@ -53,7 +37,7 @@ export default function Bridge() {
           observer.disconnect();
           if (waited) drive();
           // On a slow connection it can be there before this runs.
-          setDriving(driveOf(svg.current)?.playState !== "finished");
+          setDriving(driveOf(scene.current)?.playState !== "finished");
         }
       },
       { threshold: 0.6 },
@@ -65,7 +49,7 @@ export default function Bridge() {
   /** A tap mid-drive hurries the taxi, and once it is there, sends it again. */
   function tapRoad() {
     if (driving) {
-      driveOf(svg.current)?.updatePlaybackRate(3);
+      driveOf(scene.current)?.updatePlaybackRate(3);
       return;
     }
     drive();
@@ -79,44 +63,42 @@ export default function Bridge() {
       data-driving={driving}
       data-parked={waiting || undefined}
     >
-      <svg
-        ref={svg}
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        shapeRendering="crispEdges"
+      <div
+        ref={scene}
+        className="scene"
         role="img"
         aria-label="Me on top of a giant cat, watching a taxi cross one bridge from rainy Mumbai to snowy New York"
         onAnimationEnd={({ animationName }) => {
           if (animationName === "bridge-drive") setDriving(false);
         }}
       >
-        <defs>
-          <clipPath id="mumbai-side">
-            <path d={`M0 0h${MIDDLE}v${HEIGHT}H0z`} />
-          </clipPath>
-          <clipPath id="new-york-side">
-            <path d={`M${MIDDLE} 0h${MIDDLE}v${HEIGHT}H${MIDDLE}z`} />
-          </clipPath>
-        </defs>
-        {layer(CITIES)}
+        <Sprite name="cities" />
         <Cat pose={pose} />
-        {layer(CLOUDS)}
-        {layer(REFLECTIONS)}
-        {layer(LANDMARKS)}
-        {layer(BRIDGE)}
-        {/* The same drive drawn twice, each half showing its own city's cab. */}
-        <g clipPath="url(#mumbai-side)">
-          <g className="bridge-taxi">{layer(CABS.mumbai)}</g>
-        </g>
-        <g clipPath="url(#new-york-side)">
-          <g className="bridge-taxi">{layer(CABS.newYork)}</g>
-        </g>
-        {layer(TOWERS_IN_FRONT)}
+        <Sprite name="front" />
+        {/* The same drive twice, each half showing its own city's cab. */}
+        <div className="half [clip-path:inset(0_50%_0_0)]">
+          <Sprite
+            name="cab-mumbai"
+            className="bridge-taxi"
+          />
+        </div>
+        <div className="half [clip-path:inset(0_0_0_50%)]">
+          <Sprite
+            name="cab-new-york"
+            className="bridge-taxi"
+          />
+        </div>
+        <Sprite name="towers" />
         {/* Once wet, the streets stay wet through a replay. */}
-        <g className={drives ? undefined : "bridge-aftermath"}>
-          {layer(AFTERMATH)}
-        </g>
-        <g className="bridge-again">{layer(TAXI_AGAIN)}</g>
-      </svg>
+        <Sprite
+          name="aftermath"
+          className={drives ? undefined : "bridge-aftermath"}
+        />
+        <Sprite
+          name="again"
+          className="bridge-again"
+        />
+      </div>
       {!waiting && <Weather key={drives} />}
       <button
         ref={road}

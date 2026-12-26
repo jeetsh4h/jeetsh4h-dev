@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -8,6 +7,7 @@ import {
   useState,
   type PointerEvent,
 } from "react";
+import Sprite from "../sprite";
 import { Figure, FigureButton } from "./figure";
 import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
 
@@ -150,14 +150,9 @@ export default function Spotlight() {
         </div>
         <div className="absolute bottom-[14%] right-[8%] h-[58%] w-[46%] rounded-sm border border-subtext bg-background">
           <div className="h-4 border-b border-subtext bg-card" />
-          <Image
-            src="/cat.png"
-            alt=""
-            width={50}
-            height={50}
-            unoptimized
-            className="absolute bottom-0 right-[18%] size-25 translate-y-9 [image-rendering:pixelated]"
-          />
+          <div className="absolute bottom-0 right-[18%] h-21 w-13.5 [--px:3px]">
+            <Sprite name="cat" />
+          </div>
         </div>
         <div
           ref={light}

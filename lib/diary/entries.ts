@@ -143,31 +143,6 @@ export async function getPublishedDiaryEntrySlugs(
   return entries.map((entry) => entry.slug);
 }
 
-export async function getDiaryEntry(
-  slug: string,
-  options?: DiaryEntrySourceOptions,
-): Promise<DiaryEntry | null> {
-  assertValidSlug(slug);
-
-  const source = resolveDiaryEntrySource(options);
-  const entries = await getAllDiaryEntries(options);
-  const entry = entries.find((candidate) => candidate.slug === slug);
-
-  if (!entry) {
-    return null;
-  }
-
-  const entryModule = await source.importEntryModule(
-    slug,
-    path.join(source.contentDir, `${slug}${MDX_EXTENSION}`),
-  );
-
-  return {
-    ...entry,
-    Component: entryModule.default,
-  };
-}
-
 export async function getPublishedDiaryEntry(
   slug: string,
   options?: DiaryEntrySourceOptions,

@@ -7,7 +7,7 @@ import PageNav from "@/components/page-nav";
 export const metadata: Metadata = {
   title: "Diary",
   description:
-    "Writing by Jeet Shah on software engineering, systems, web interfaces, and research.",
+    "The diary of Jeet Shah, where I write about whatever is on my mind.",
   alternates: {
     canonical: "/diary",
     types: {
@@ -17,15 +17,24 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Diary | Jeet Shah",
     description:
-      "Writing by Jeet Shah on software engineering, systems, web interfaces, and research.",
+      "The diary of Jeet Shah, where I write about whatever is on my mind.",
     url: "/diary",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Jeet Shah | Software Engineer, Columbia MSCS",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Diary | Jeet Shah",
     description:
-      "Writing by Jeet Shah on software engineering, systems, web interfaces, and research.",
+      "The diary of Jeet Shah, where I write about whatever is on my mind.",
+    images: ["/twitter-image"],
   },
   robots: {
     index: true,

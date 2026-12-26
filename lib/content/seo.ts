@@ -2,10 +2,6 @@ import type { SeoContent } from "./types";
 
 export const SITE_TITLE_TEMPLATE = "%s | Jeet Shah";
 
-export function applySiteTitleTemplate(title: string) {
-  return SITE_TITLE_TEMPLATE.replace("%s", title);
-}
-
 export const SEO: SeoContent = {
   title: "Jeet Shah | Software Engineer, Columbia MSCS",
   description:

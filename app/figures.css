@@ -19,6 +19,9 @@
   cursor: pointer;
   background: linear-gradient(var(--input) 0 0) center / 100% 0.375rem no-repeat;
 }
+.figure-range:focus-visible {
+  outline-offset: -4px;
+}
 .figure-range::-webkit-slider-thumb {
   width: 0.75rem;
   height: 1.5rem;
@@ -113,176 +116,6 @@
   }
 }
 
-/* The header drawing. --pixel is one of its pixels and --focus the pixel kept
-   in the middle, so narrow screens crop to the two bridges. Every colour is
-   the theme's purple, fading into the page with distance. */
-.bridge {
-  --pixel: min(1.5px, (100vw - 2.5rem) / 234);
-  --focus: 208;
-  --rain: var(--accent);
-  --snow: var(--foreground);
-  height: calc(106 * var(--pixel));
-
-  > svg,
-  > canvas {
-    position: absolute;
-    left: calc(50% - var(--focus) * var(--pixel));
-    width: calc(528 * var(--pixel));
-    max-width: none;
-  }
-}
-@media (min-width: 40rem) {
-  .bridge {
-    --pixel: 2px;
-    --focus: 236;
-  }
-}
-@media (min-width: 60rem) {
-  .bridge {
-    --focus: 264;
-  }
-}
-.bridge-far {
-  fill: color-mix(in srgb, var(--primary) 16%, var(--background));
-}
-.bridge-mid {
-  fill: color-mix(in srgb, var(--primary) 30%, var(--background));
-}
-.bridge-rope {
-  fill: color-mix(in srgb, var(--primary) 48%, var(--background));
-}
-.bridge-shade {
-  fill: color-mix(in srgb, var(--primary) 68%, var(--background));
-}
-.bridge-main {
-  fill: var(--primary);
-}
-.bridge-lamp {
-  fill: var(--warning);
-}
-.bridge-glow {
-  fill: color-mix(in srgb, var(--warning) 45%, var(--background));
-}
-.bridge-water {
-  fill: color-mix(in srgb, var(--accent) 28%, var(--background));
-}
-.bridge-snow {
-  fill: var(--snow);
-}
-.bridge-frost {
-  fill: color-mix(in srgb, var(--snow) 45%, var(--background));
-}
-.bridge-wet {
-  fill: color-mix(in srgb, var(--rain) 70%, var(--primary));
-}
-.bridge-ink {
-  fill: #11111b;
-}
-.bridge-sign,
-.bridge-y {
-  fill: #f9c22e;
-}
-.bridge-k {
-  fill: #11111b;
-}
-.bridge-w {
-  fill: #cad3f5;
-}
-.bridge-l {
-  fill: #fff3c4;
-}
-.bridge-r {
-  fill: #ed8796;
-}
-
-/* White snow would vanish on a white page, so it turns blue there. */
-.light .bridge {
-  --snow: #7ba3f0;
-}
-
-/* The taxi crosses whatever stretch of the bridge is on screen, once, in under
-   five seconds. --taxi goes from 0 to 1, because Firefox cannot animate from
-   one variable to another, and rounding keeps it on the pixel grid. It runs on
-   the whole drawing and both cabs follow it: Firefox stops painting animations
-   on anything out of view, and one of the cabs always is. */
-@property --taxi {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-.bridge {
-  --taxi-from: 98;
-  --taxi-to: 267;
-  --taxi-time: 3.2s;
-}
-@media (min-width: 40rem) {
-  .bridge {
-    --taxi-from: 96;
-    --taxi-to: 344;
-    --taxi-time: 4s;
-  }
-}
-@media (min-width: 60rem) {
-  .bridge {
-    --taxi-from: 44;
-    --taxi-to: 444;
-    --taxi-time: 4.6s;
-  }
-}
-.bridge-taxi {
-  transform: translateX(
-    calc(
-      1px *
-        round(
-          var(--taxi-from) + (var(--taxi-to) - var(--taxi-from)) * var(--taxi),
-          1
-        )
-    )
-  );
-}
-.bridge-again {
-  transform: translateX(calc(var(--taxi-to) * 1px));
-}
-.bridge:hover .bridge-again {
-  transform: translate(calc(var(--taxi-to) * 1px), -1px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bridge > svg {
-    animation: bridge-drive var(--taxi-time) 0.3s cubic-bezier(0.45, 0, 0.5, 1)
-      both;
-  }
-  .bridge-again {
-    animation: figure-appear 1ms calc(var(--taxi-time) + 0.6s) both;
-  }
-  .bridge-aftermath {
-    animation: figure-appear 3.5s 1.2s steps(6) both;
-  }
-}
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .bridge-again,
-  .bridge button,
-  .bridge canvas {
-    display: none;
-  }
-}
-/* iOS would flash grey over the whole drawing. */
-.bridge button {
-  -webkit-tap-highlight-color: transparent;
-}
-.bridge button:focus-visible {
-  outline-offset: -4px;
-}
-
-@keyframes bridge-drive {
-  from {
-    --taxi: 0;
-  }
-  to {
-    --taxi: 1;
-  }
-}
-
 /* The diary link. The bulb comes on, both arrows draw, and the latest entry
    slides out from under the label. */
 @media (prefers-reduced-motion: no-preference) {
@@ -304,5 +137,24 @@
 @keyframes diary-slide {
   from {
     translate: 0 -1.25rem;
+  }
+}
+
+/* These are drawings, and they need their own colours. */
+@media (forced-colors: active) {
+  [role="group"] [aria-hidden],
+  .stop,
+  .bridge {
+    forced-color-adjust: none;
+  }
+  .figure-range {
+    forced-color-adjust: none;
+    background-image: linear-gradient(GrayText 0 0);
+  }
+  .figure-range::-webkit-slider-thumb {
+    background: Highlight;
+  }
+  .figure-range::-moz-range-thumb {
+    background: Highlight;
   }
 }

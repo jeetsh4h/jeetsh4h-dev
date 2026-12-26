@@ -4,6 +4,7 @@ import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 
 import { sectionMetaClassName, sectionRowClassName } from "./ui/section";
+import Text from "./text";
 import { FIGURES } from "./figures";
 import { ABOUT } from "@/lib/content/about";
 
@@ -31,7 +32,7 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
     <li className={sectionRowClassName}>
       <div className="min-w-0 max-w-[72ch] space-y-2">
         <h3 className="text-[0.9375rem] font-bold leading-snug text-primary-readable">
-          {paper.title}
+          <Text>{paper.title}</Text>
         </h3>
 
         {paper.citationAuthors && (
@@ -41,7 +42,7 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
         )}
 
         <p className="text-sm leading-relaxed text-foreground">
-          {paper.summary}
+          <Text>{paper.summary}</Text>
         </p>
 
         {paper.links && paper.links.length > 0 && (
@@ -52,7 +53,7 @@ function ResearchEntry({ paper }: { paper: ResearchItem }) {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 rounded-sm sm:min-h-8 text-accent-readable underline decoration-accent-readable/30 underline-offset-4 transition-colors hover:decoration-accent-readable"
+                  className="bracketed inline-flex min-h-11 items-center gap-1 rounded-sm sm:min-h-8 text-accent-readable underline decoration-accent-readable/30 underline-offset-4 transition-colors hover:decoration-accent-readable"
                 >
                   {link.label}
                   <IconArrowUpRight

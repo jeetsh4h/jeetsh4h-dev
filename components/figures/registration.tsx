@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
+import { vars } from "../person";
 import { Figure, FigureButton } from "./figure";
 import { prefersReducedMotion, usePlayOnView } from "./use-play-on-view";
 
@@ -37,9 +39,19 @@ export default function Registration() {
   useEffect(() => {
     const still = prefersReducedMotion();
     if (plays === 0 && !still) return;
-    const timer = setTimeout(() => setPlaces(shuffled()), still ? 0 : 450);
+    const timer = setTimeout(
+      () => setPlaces((now) => (still && now) || shuffled()),
+      still ? 0 : 450,
+    );
     return () => clearTimeout(timer);
   }, [plays]);
+
+  // Paper shows how it ends.
+  useEffect(() => {
+    const finish = () => flushSync(() => setPlaces((now) => now || shuffled()));
+    window.addEventListener("beforeprint", finish);
+    return () => window.removeEventListener("beforeprint", finish);
+  }, []);
 
   return (
     <Figure
@@ -59,7 +71,7 @@ export default function Registration() {
         </div>
       }
     >
-      <p className="mb-3 text-sm">
+      <p className="mb-3 text-balance text-sm">
         Park Practice
         <span className="block text-xs text-subtext">
           Tai chi in Riverside Park, the class from the test
@@ -100,11 +112,11 @@ export default function Registration() {
               key={i}
               style={{
                 transform: `translate(${x}px, ${y}px) scale(${scale})`,
-                transitionDelay: places ? `${places[i] * 22}ms` : undefined,
+                ...vars({ "--delay": places && `${places[i] * 22}ms` }),
               }}
               className={cn(
                 places &&
-                  "motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out",
+                  "motion-safe:transition-transform motion-safe:delay-(--delay) motion-safe:duration-700 motion-safe:ease-out",
               )}
             >
               <use

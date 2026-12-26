@@ -1,5 +1,6 @@
 import { EDUCATION } from "@/lib/content/education";
 
+import Text from "./text";
 import {
   formatPeriod,
   sectionMetaClassName,
@@ -12,7 +13,7 @@ function DegreeName({ degree }: { degree: string }) {
   return degree.split(" · ").map((part, index) => (
     <span
       key={`${part}-${index}`}
-      className="block"
+      className="block text-balance"
     >
       {part}
     </span>
@@ -27,7 +28,9 @@ function DetailList({ details }: { details: string[] }) {
   return (
     <ul className="mt-3 max-w-[72ch] list-outside list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-foreground marker:text-muted-foreground">
       {details.map((detail) => (
-        <li key={detail}>{detail}</li>
+        <li key={detail}>
+          <Text>{detail}</Text>
+        </li>
       ))}
     </ul>
   );

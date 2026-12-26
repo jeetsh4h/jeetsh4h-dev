@@ -61,12 +61,17 @@ export default function Forecast() {
   useEffect(() => {
     if (plays === 0 || prefersReducedMotion()) return;
     let next = 0;
-    timer.current = setInterval(() => {
+    const draw = () => {
       setStep(next);
       setDrawn(next);
       if (++next > LAST) clearInterval(timer.current);
-    }, 330);
-    return () => clearInterval(timer.current);
+    };
+    timer.current = setInterval(draw, 330);
+    const first = requestAnimationFrame(draw);
+    return () => {
+      clearInterval(timer.current);
+      cancelAnimationFrame(first);
+    };
   }, [plays]);
 
   const hours = 1 + step / 2;
@@ -146,7 +151,8 @@ export default function Forecast() {
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
               style={{ clipPath: `inset(-2% ${100 - across(drawn)}% -2% -2%)` }}
-              className="absolute inset-0 size-full overflow-visible motion-safe:transition-[clip-path] motion-safe:duration-[330ms] motion-safe:ease-linear [&>path]:[vector-effect:non-scaling-stroke]"
+              // Going back to the start is a cut, not a wipe.
+              className={`absolute inset-0 size-full overflow-visible [&>path]:[vector-effect:non-scaling-stroke] ${drawn ? "motion-safe:transition-[clip-path] motion-safe:duration-[330ms] motion-safe:ease-linear" : ""}`}
             >
               <path
                 d={gap}

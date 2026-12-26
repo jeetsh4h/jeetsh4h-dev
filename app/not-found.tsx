@@ -19,14 +19,14 @@ export default function NotFound() {
           404
         </h1>
 
-        <p className="text-sm text-muted-foreground max-w-sm">
+        <p className="text-sm text-balance text-muted-foreground max-w-sm">
           There is nothing here. Either I moved it or it never existed.
         </p>
 
         <div className="flex items-center gap-3 pt-4 flex-wrap justify-center">
           <Link
             href="/diary"
-            className={buttonVariants({ variant: "tertiary", size: "lg" })}
+            className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             <IconMarkdown className="size-4" />
             <span>diary.md</span>

@@ -1,0 +1,262 @@
+"use client";
+
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import {
+  BLINK,
+  BODY,
+  CENTRES,
+  EYES,
+  HALF_BLINK,
+  HALF_PUPILS,
+  HEAD,
+  MAX_TRAVEL,
+  PUPIL,
+  TAIL,
+} from "./cat-drawing";
+import { ME } from "./jeet";
+import { layer } from "./person";
+import { prefersReducedMotion } from "./figures/use-play-on-view";
+
+type Pose = {
+  at: number;
+  y: number;
+  eyes: "open" | "half" | "shut";
+  blink?: boolean;
+  flick?: boolean;
+};
+/** Your hand comes down, */
+const PRESS: Pose[] = [
+  { at: 0, y: 0, eyes: "half" },
+  { at: 60, y: 1, eyes: "shut" },
+];
+/** it purrs for as long as you stay, */
+const PURR = 110;
+/** and pushes back when you let go. */
+const NUDGE: Pose[] = [
+  { at: 0, y: 0, eyes: "shut" },
+  { at: 70, y: -2, eyes: "shut", blink: true },
+  { at: 140, y: -3, eyes: "shut", blink: true, flick: true },
+  { at: 230, y: -3, eyes: "shut", flick: true },
+  { at: 320, y: -2, eyes: "shut" },
+  { at: 410, y: -1, eyes: "half" },
+  { at: 510, y: 0, eyes: "open" },
+];
+const HELD: Pose = { at: 0, y: 0, eyes: "shut" };
+
+/** Petting never has to wait: another stroke picks up where the last one is. */
+export function usePet() {
+  const [pose, setPose] = useState<Pose | null>(null);
+  const timers = useRef<number[]>([]);
+  const pressedAt = useRef<number | undefined>(undefined);
+
+  const clear = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  const later = (run: () => void, wait: number) =>
+    timers.current.push(window.setTimeout(run, wait));
+  const play = (poses: Pose[], wait = 0) =>
+    poses.forEach((next) => later(() => setPose(next), wait + next.at));
+  useEffect(() => clear, []);
+
+  function press() {
+    clear();
+    pressedAt.current = performance.now();
+    if (prefersReducedMotion()) {
+      setPose(HELD);
+      return;
+    }
+    // Already enjoying it: the eyes stay shut.
+    if (pose?.eyes === "shut") setPose({ at: 0, y: 1, eyes: "shut" });
+    else play(PRESS);
+    const purr = (beat: number) => {
+      setPose({ at: 0, y: beat % 2, eyes: "shut", flick: beat % 16 > 11 });
+      later(() => purr(beat + 1), PURR);
+    };
+    later(() => purr(0), 320);
+  }
+  function release() {
+    if (pressedAt.current === undefined) return;
+    const held = performance.now() - pressedAt.current;
+    pressedAt.current = undefined;
+    clear();
+    if (prefersReducedMotion()) {
+      later(() => setPose(null), 400);
+      return;
+    }
+    // Even the quickest tap gets the whole press.
+    const wait = Math.max(0, 130 - held);
+    if (wait > 70) later(() => setPose(PRESS[1]), wait - 70);
+    play(NUDGE, wait);
+    later(() => setPose(null), wait + 630);
+  }
+
+  // Switching windows can swallow the moment you let go.
+  const letGo = useEffectEvent(release);
+  useEffect(() => {
+    const away = () => letGo();
+    window.addEventListener("blur", away);
+    return () => window.removeEventListener("blur", away);
+  }, []);
+
+  const petting = {
+    onPointerDown: press,
+    onPointerUp: release,
+    onPointerLeave: release,
+    onPointerCancel: release,
+    onContextMenu: (event: MouseEvent) => event.preventDefault(),
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) press();
+    },
+    onKeyUp: (event: KeyboardEvent) => {
+      event.preventDefault();
+      release();
+    },
+    onBlur: release,
+    // Screen readers click without a pointer or a key.
+    onClick: ({ detail }: MouseEvent) => {
+      if (detail) return;
+      press();
+      release();
+    },
+  };
+  return [pose, petting] as const;
+}
+
+const resting = { x: -4, y: 2 };
+function useGaze() {
+  const ref = useRef<SVGGElement>(null);
+  const [look, setLook] = useState(resting);
+
+  useEffect(() => {
+    const cat = ref.current;
+    const header = cat?.closest("header");
+    const drawing = cat?.ownerSVGElement;
+    const taxi = drawing?.querySelector(".bridge-taxi");
+    if (!cat || !header || !drawing || !taxi || prefersReducedMotion()) return;
+    const fine = window.matchMedia("(any-pointer: fine)");
+    let pointer: PointerEvent | null = null;
+    let idle: number;
+    let timer: number | undefined;
+    let current = resting;
+
+    function watch() {
+      const matrix = cat?.getScreenCTM();
+      const box = pointer ? null : taxi?.getBoundingClientRect();
+      if (!matrix) return;
+      const target =
+        pointer ? new DOMPoint(pointer.clientX, pointer.clientY)
+        : box ? new DOMPoint(box.right, box.top + box.height / 2)
+        : null;
+      if (!target) return;
+      const point = target.matrixTransform(matrix.inverse());
+      const dx = point.x - 352,
+        dy = point.y + 10;
+      const distance = Math.max(60, Math.hypot(dx, dy));
+      const x = Math.round((dx * MAX_TRAVEL.x) / distance);
+      const y = Math.round((dy * MAX_TRAVEL.y) / distance);
+      if (x !== current.x || y !== current.y) {
+        current = {
+          x: current.x + Math.sign(x - current.x),
+          y: current.y + Math.sign(y - current.y),
+        };
+        setLook(current);
+      } else if (
+        !drawing?.getAnimations().some((a) => a.playState === "running")
+      ) {
+        clearInterval(timer);
+        timer = undefined;
+      }
+    }
+    function start() {
+      timer ??= window.setInterval(watch, 70);
+    }
+    function leave() {
+      clearTimeout(idle);
+      pointer = null;
+      start();
+    }
+    function follow(event: PointerEvent) {
+      if (
+        !fine.matches ||
+        event.pointerType === "touch" ||
+        (!event.movementX && !event.movementY)
+      )
+        return;
+      pointer = event;
+      clearTimeout(idle);
+      idle = window.setTimeout(leave, 1600);
+      start();
+    }
+    start();
+    drawing.addEventListener("animationstart", start);
+    header.addEventListener("pointermove", follow);
+    header.addEventListener("pointerleave", leave);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(idle);
+      drawing.removeEventListener("animationstart", start);
+      header.removeEventListener("pointermove", follow);
+      header.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return { ref, look };
+}
+
+export default function Cat({ pose }: { pose: Pose | null }) {
+  const { ref, look } = useGaze();
+  return (
+    <g
+      ref={ref}
+      className="cat"
+      data-eyes={pose?.eyes}
+    >
+      {layer(TAIL[pose?.flick ? 1 : 0])}
+      {layer(BODY)}
+      <g transform={`translate(0 ${pose?.y ?? 0})`}>
+        {layer(HEAD)}
+        <g className="cat-open">
+          {layer(EYES)}
+          {CENTRES.map(([x, y]) => (
+            <g
+              key={x}
+              className="cat-pupil"
+              transform={`translate(${x + look.x} ${y + look.y})`}
+            >
+              {layer(PUPIL)}
+            </g>
+          ))}
+        </g>
+        <g className="cat-half cat-pupil">
+          {layer(HALF_BLINK)}
+          <g transform={`translate(${Math.max(-4, Math.min(4, look.x))} 0)`}>
+            {layer(HALF_PUPILS)}
+          </g>
+        </g>
+        <g className="cat-blink">{layer(BLINK)}</g>
+        <g
+          className="me"
+          transform="translate(332 -87)"
+        >
+          {layer(ME.legs)}
+          {layer(ME.happy)}
+          <g
+            className="me-blink"
+            data-blink={pose?.blink}
+          >
+            {layer(ME.blinking)}
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}

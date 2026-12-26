@@ -1,15 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Figure } from "./figure";
-
-type Step = "page" | "menu" | "window";
-
-const NOTES: Record<Step, string> = {
-  page: "Right click the link. Tapping it works too.",
-  menu: "I added the one in the middle.",
-  window: "And there it is.",
-};
 
 function WindowBar({
   title,
@@ -42,91 +35,66 @@ function WindowBar({
 }
 
 export default function ContextMenu() {
-  const [step, setStep] = useState<Step>("page");
-  const link = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
+  const [isOpen, setOpen] = useState(false);
+  const item = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (step !== "menu") return;
-    const dismiss = (event: Event) => {
-      const target = event.target as Node;
-      if (menu.current?.contains(target) || link.current?.contains(target))
-        return;
-      // The new window takes focus while this is still listening in Safari.
-      setStep((current) => (current === "menu" ? "page" : current));
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-    };
-  }, [step]);
-
-  const backToPage = () => {
-    setStep("page");
-    link.current?.focus();
+  const close = () => {
+    // The menu can only take focus once it is back.
+    flushSync(() => setOpen(false));
+    item.current?.focus();
   };
 
   return (
     <Figure
       label="Opening a link in a new window in Ladybird"
-      note={NOTES[step]}
+      note={
+        isOpen ? "And there it is." : (
+          "I added the outlined one. Try clicking it."
+        )
+      }
     >
       <div
         className="relative h-52"
         onKeyDown={(event) => {
-          if (event.key === "Escape" && step !== "page") backToPage();
+          if (event.key === "Escape" && isOpen) close();
         }}
       >
         <div className="absolute inset-0 rounded-md border border-border bg-card">
           <WindowBar title="Ladybird" />
           <p className="px-4 py-4 text-sm">
             A page with{" "}
-            <button
-              ref={link}
-              type="button"
-              aria-expanded={step === "menu"}
-              onClick={() => setStep(step === "menu" ? "page" : "menu")}
-              onContextMenu={(event) => {
-                event.preventDefault();
-                setStep("menu");
-              }}
-              className="-my-3 cursor-pointer py-3 text-accent-readable underline underline-offset-4"
-            >
+            <span className="bg-accent/8 text-accent-readable dark:bg-accent/20 underline underline-offset-4">
               a link
-            </button>{" "}
+            </span>{" "}
             in it.
           </p>
         </div>
-        {step === "menu" && (
-          <div
-            ref={menu}
-            className="absolute left-[min(7.5rem,calc(100%-13rem))] top-21 w-52 rounded border border-border bg-background py-1 text-[0.8125rem] shadow-lg motion-safe:animate-[figure-pop_120ms_ease-out]"
+        <div
+          inert={isOpen}
+          className="figure-menu absolute left-[min(7.5rem,calc(100%-13rem))] top-21 w-52 rounded border border-border bg-background py-1 text-[0.8125rem] shadow-lg"
+        >
+          <p className="px-3 py-1.5 text-muted-foreground">Open in New Tab</p>
+          <button
+            ref={item}
+            type="button"
+            onClick={() => setOpen(true)}
+            className="min-h-9 w-full cursor-pointer rounded-sm px-3 text-left font-semibold text-foreground outline-2 -outline-offset-2 outline-primary hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground"
           >
-            <p className="px-3 py-1.5 text-muted-foreground">Open in New Tab</p>
-            <button
-              type="button"
-              autoFocus
-              onClick={() => setStep("window")}
-              className="min-h-9 w-full cursor-pointer bg-primary px-3 text-left font-semibold text-primary-foreground"
-            >
-              Open in New Window
-            </button>
-            <p className="px-3 py-1.5 text-muted-foreground">Copy URL</p>
-          </div>
-        )}
-        {step === "window" && (
-          <div className="absolute bottom-4 left-12 right-4 top-12 origin-top-left rounded-md border border-primary bg-background shadow-xl motion-safe:animate-[figure-window_260ms_cubic-bezier(.2,.8,.3,1.1)]">
+            Open in New Window
+          </button>
+          <p className="px-3 py-1.5 text-muted-foreground">Copy URL</p>
+        </div>
+        {isOpen && (
+          <div className="figure-window absolute bottom-4 left-12 right-4 top-12 overflow-hidden rounded-md border border-primary bg-background shadow-xl">
             <WindowBar
               title="Ladybird (another one)"
-              onClose={backToPage}
+              onClose={close}
             />
             <svg
               viewBox="0 0 13 12"
               aria-hidden="true"
               shapeRendering="crispEdges"
-              className="mx-auto mt-5 h-20"
+              className="figure-ladybird mx-auto mt-5 h-20"
             >
               <path
                 className="fill-foreground"

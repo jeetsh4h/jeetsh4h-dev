@@ -73,16 +73,41 @@
     stroke-dashoffset: 1.01;
   }
 }
-@keyframes figure-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
+
+/* The new Ladybird window grows out of the menu, then the ladybird walks in. */
+.figure-menu[inert] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .figure-window {
+    transform-origin: 45% 60%;
+    animation: figure-window 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* It starts with its head showing, since Firefox stops painting animations
+     on anything out of view. */
+  .figure-ladybird {
+    animation:
+      figure-crawl 1.2s 260ms steps(12) both,
+      figure-wiggle 200ms 260ms steps(2) 6 alternate;
   }
 }
 @keyframes figure-window {
   from {
     opacity: 0;
-    transform: translate(-2rem, -1rem) scale(0.9);
+    transform: scale(0.45);
+  }
+}
+@keyframes figure-crawl {
+  from {
+    translate: 0 70%;
+  }
+}
+@keyframes figure-wiggle {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
   }
 }
 

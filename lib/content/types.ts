@@ -13,6 +13,8 @@ export interface AboutContent {
 export interface SeoContent {
   title: string;
   description: string;
+  /** Sits under the title when the link is shared, so it need not repeat it. */
+  shareDescription: string;
   url: string;
   updatedAt: DateString;
 }

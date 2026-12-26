@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SEO.title,
-    description: SEO.description,
+    description: SEO.shareDescription,
     url: "/",
     siteName: "Jeet Shah",
     locale: "en_US",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SEO.title,
-    description: SEO.description,
+    description: SEO.shareDescription,
     images: ["/twitter-image"],
   },
 };

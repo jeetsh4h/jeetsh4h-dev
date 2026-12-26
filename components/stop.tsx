@@ -150,6 +150,7 @@ function useTrain() {
   }, []);
 
   return {
+    here: state === "go",
     call: () => {
       if (!visit.current) return;
       if (state === "go") return hurry(visit.current.stop);
@@ -172,7 +173,15 @@ function useTrain() {
 }
 
 /** Calls the train back. It is part of the platform, so it is always there. */
-function Bell({ call, to }: { call: () => void; to: string }) {
+function Bell({
+  call,
+  to,
+  here,
+}: {
+  call: () => void;
+  to: string;
+  here: boolean;
+}) {
   return (
     <div className="bell">
       <Sprite name="bell-post" />
@@ -182,7 +191,7 @@ function Bell({ call, to }: { call: () => void; to: string }) {
       />
       <button
         type="button"
-        aria-label={`Call the train back to ${to}`}
+        aria-label={here ? "Hurry the train" : `Call the train back to ${to}`}
         onClick={call}
       >
         <span
@@ -266,7 +275,7 @@ export function Stop({
   children: ReactNode;
   boarding: Who[];
 }) {
-  const { call, stop } = useTrain();
+  const { here, call, stop } = useTrain();
   const group: Who[] = boarding.length ? boarding : ["laptop", "senior", "cat"];
   // The first one would be in my seat.
   const front = group.slice(1);
@@ -319,6 +328,7 @@ export function Stop({
         </div>
       </div>
       <Bell
+        here={here}
         call={call}
         to={name}
       />

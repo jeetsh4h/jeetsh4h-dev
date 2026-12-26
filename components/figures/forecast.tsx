@@ -57,6 +57,7 @@ export default function Forecast() {
   const [step, setStep] = useState(LAST);
   const [drawn, setDrawn] = useState(LAST);
   const [beside, setBeside] = useState<"flow" | "actual">("flow");
+  const [gliding, setGliding] = useState(false);
   /** Stops the film. */
   const stop = useRef<() => void>(undefined);
   /** From the first touch, the hour is theirs. */
@@ -66,9 +67,11 @@ export default function Forecast() {
     if (plays === 0 || touched.current || prefersReducedMotion()) return;
     let next = 0;
     const draw = () => {
+      setGliding(next > 0 && next <= LAST);
+      if (next > LAST) return clearInterval(timer);
       setStep(next);
       setDrawn(next);
-      if (++next > LAST) clearInterval(timer);
+      next++;
     };
     const timer = setInterval(draw, 330);
     const first = requestAnimationFrame(draw);
@@ -81,6 +84,7 @@ export default function Forecast() {
       stop.current?.();
       setStep(LAST);
       setDrawn(LAST);
+      setGliding(false);
     });
     return () => {
       stop.current?.();
@@ -91,7 +95,7 @@ export default function Forecast() {
   // While it plays, the markers glide along at the end of the lines. Going back
   // to the start is a cut, not a wipe.
   const glides =
-    step === drawn && step > 0 ?
+    gliding ?
       "motion-safe:transition-[clip-path,left,top] motion-safe:duration-[330ms] motion-safe:ease-linear"
     : "";
   const hours = 1 + step / 2;
@@ -213,6 +217,7 @@ export default function Forecast() {
             touched.current = true;
             stop.current?.();
             setDrawn(LAST);
+            setGliding(false);
             setStep(Number(event.target.value));
           }}
           className="figure-range min-w-0 flex-1"

@@ -64,6 +64,8 @@ export interface ExperienceItem {
   period: string;
   description: string[];
   featured?: boolean;
+  /** Featured, but in a short row after the others. */
+  compact?: boolean;
   figure?: FigureName;
   textLinks?: LinkItem[];
 }

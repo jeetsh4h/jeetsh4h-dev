@@ -26,7 +26,7 @@ export default function PDFPage() {
       <h1 className="sr-only">{about.title}</h1>
       <nav
         aria-label="Page navigation"
-        className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm font-mono md:p-4"
+        className="flex flex-wrap items-center justify-between gap-3 px-5 py-2 text-sm font-mono sm:px-7 md:py-4"
       >
         <div className="flex gap-6 text-muted-foreground">
           <Link
@@ -55,7 +55,7 @@ export default function PDFPage() {
       </nav>
       <div
         id="main-content"
-        className="mx-auto min-h-0 w-full max-w-6xl flex-1 px-4 pb-4"
+        className="mx-auto min-h-0 w-full max-w-6xl flex-1 px-5 sm:px-7 pb-4"
       >
         <PDFViewer />
       </div>

@@ -99,7 +99,7 @@ ${layer(TOWERS_IN_FRONT)}${layer(AFTERMATH)}
 
 export default async function OpenGraphImage() {
   const font = await readFile(
-    path.join(process.cwd(), "app/fonts/JetBrainsMono-Bold.ttf"),
+    path.join(process.cwd(), "cv/fonts/AtkinsonHyperlegibleMono-ExtraBold.otf"),
   );
   return new ImageResponse(
     <div
@@ -122,13 +122,18 @@ export default async function OpenGraphImage() {
       />
       <div
         style={{
+          display: "flex",
+          // The gap of a whole letter reads as a hole at this size.
+          gap: 58,
           fontSize: 148,
           lineHeight: 1.2,
           letterSpacing: -9,
           color: COLORS.main,
         }}
       >
-        {ABOUT.name}
+        {ABOUT.name.split(" ").map((word) => (
+          <span key={word}>{word}</span>
+        ))}
       </div>
       <div style={{ fontSize: 40, letterSpacing: -1, color: "#f5bde6" }}>
         {ABOUT.role}
@@ -136,7 +141,7 @@ export default async function OpenGraphImage() {
     </div>,
     {
       ...size,
-      fonts: [{ name: "JetBrains Mono", data: font, weight: 700 }],
+      fonts: [{ name: "Atkinson Hyperlegible Mono", data: font, weight: 800 }],
     },
   );
 }

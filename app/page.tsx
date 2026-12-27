@@ -62,6 +62,7 @@ export default async function Page() {
       ...SOCIALS.map(({ href }) => href).filter((href) =>
         href.startsWith("https://"),
       ),
+      "https://scholar.google.com/citations?user=n6euv4AAAAAJ",
       "https://huggingface.co/jeetsh4h",
     ],
     homeLocation: {

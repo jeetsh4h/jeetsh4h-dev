@@ -104,6 +104,10 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel build --prod
 
+      - name: Note what each page says before the deploy
+        continue-on-error: true
+        run: node scripts/tell-search-engines.mjs before "$RUNNER_TEMP/pages.json"
+
       - name: Deploy Project Artifacts to Vercel
         id: vercel-deploy
         env:
@@ -113,3 +117,7 @@ jobs:
         run: |
           DEPLOYMENT_URL=$(vercel deploy --prebuilt --prod)
           echo "url=$DEPLOYMENT_URL" >> $GITHUB_OUTPUT
+
+      - name: Tell search engines which pages changed
+        continue-on-error: true
+        run: node scripts/tell-search-engines.mjs after "$RUNNER_TEMP/pages.json"

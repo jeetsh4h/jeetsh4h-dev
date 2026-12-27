@@ -17,13 +17,15 @@ Jeet writes everything in `diary/*.mdx`, titles and descriptions included. Never
 
 - Never invent experience, skills, dates or numbers. `cv/cv.tex` is the source of truth. `docs/`, when present, has more; if the two disagree, ask.
 - The same facts appear in `lib/content/`, `cv/cv.tex` and `cv/resume.tex`. Change them together.
-- When homepage content changes, update `updatedAt` in `lib/content/seo.ts`. When the CV changes, update its "Last updated" line, which the sitemap reads.
+- When homepage content changes, update `updatedAt` in `lib/content/seo.ts`. When the CV changes, update the "Last updated" line in `cv/cv.tex` or `cv/resume.tex`, which the sitemap reads.
 - `cv/resume-template.tex` and `cv/letter-template.tex` are for copying. Tailored versions don't go in this repo.
 - CI builds the PDFs in the image from `.github/docker/latex-cv`. After changing it, let "Build LaTeX CV Image" finish on `main`, then rerun the deploy.
 
 ## Search
 
-Only `/`, `/diary`, published entries and `/cv.pdf` are indexed and in the sitemap. `/pdf`, `/resume.pdf` and drafts are not. Structured data must match what the page shows.
+Every page is indexed and in the sitemap, except the 404. Drafts are never built. Structured data must match what the page shows.
+
+Google learns about changes from the dates in the sitemap, so keep them right. Each deploy tells Bing and the other IndexNow search engines which pages changed (`scripts/tell-search-engines.mjs`). Brave only has a form: https://search.brave.com/submit-url.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

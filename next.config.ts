@@ -23,7 +23,11 @@ const nextConfig: NextConfig = {
       {
         source: "/resume.pdf",
         headers: [
-          { key: "X-Robots-Tag", value: "noindex, follow" },
+          { key: "X-Robots-Tag", value: "index, follow" },
+          {
+            key: "Link",
+            value: '<https://jeetsh4h.dev/resume.pdf>; rel="canonical"',
+          },
           {
             key: "Content-Disposition",
             value: 'inline; filename="Jeet_Shah_Resume.pdf"',

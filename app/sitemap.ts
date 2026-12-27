@@ -10,14 +10,14 @@ import {
 
 type SitemapEntry = Pick<PublishedDiaryEntrySummary, "slug" | "updatedAt">;
 
-async function getCvLastModified() {
-  // The date printed on the CV. The file's own date changes on every build.
+async function getPdfLastModified(filename: "cv.tex" | "resume.tex") {
+  // The date written in the source. The file's own date changes on every build.
   const source = await fs.readFile(
-    path.join(process.cwd(), "cv", "cv.tex"),
+    path.join(process.cwd(), "cv", filename),
     "utf8",
   );
   const date = source.match(/Last updated: (\w+ \d+, \d{4})/)?.[1];
-  if (!date) throw new Error("cv/cv.tex has no “Last updated” date.");
+  if (!date) throw new Error(`cv/${filename} has no “Last updated” date.`);
 
   return new Date(`${date} UTC`);
 }
@@ -25,9 +25,11 @@ async function getCvLastModified() {
 function buildSitemapEntries({
   diaryEntries,
   cvLastModified,
+  resumeLastModified,
 }: {
   diaryEntries: readonly SitemapEntry[];
   cvLastModified: Date;
+  resumeLastModified: Date;
 }): MetadataRoute.Sitemap {
   const latestDiaryUpdate =
     diaryEntries
@@ -38,11 +40,22 @@ function buildSitemapEntries({
   return [
     {
       url: SEO.url,
-      lastModified: dateStringToUtcDate(SEO.updatedAt),
+      // The homepage shows the newest diary entry.
+      lastModified: dateStringToUtcDate(
+        latestDiaryUpdate > SEO.updatedAt ? latestDiaryUpdate : SEO.updatedAt,
+      ),
     },
     {
       url: `${SEO.url}/cv.pdf`,
       lastModified: cvLastModified,
+    },
+    {
+      url: `${SEO.url}/pdf`,
+      lastModified: cvLastModified,
+    },
+    {
+      url: `${SEO.url}/resume.pdf`,
+      lastModified: resumeLastModified,
     },
     {
       url: `${SEO.url}/diary`,
@@ -56,13 +69,15 @@ function buildSitemapEntries({
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [diaryEntries, cvLastModified] = await Promise.all([
+  const [diaryEntries, cvLastModified, resumeLastModified] = await Promise.all([
     getPublishedDiaryEntries(),
-    getCvLastModified(),
+    getPdfLastModified("cv.tex"),
+    getPdfLastModified("resume.tex"),
   ]);
 
   return buildSitemapEntries({
     diaryEntries,
     cvLastModified,
+    resumeLastModified,
   });
 }

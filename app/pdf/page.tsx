@@ -12,9 +12,12 @@ const about = {
 
 export const metadata: Metadata = {
   ...about,
+  alternates: {
+    canonical: "/pdf",
+  },
   openGraph: sharing({ ...about, url: "/pdf" }),
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

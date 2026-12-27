@@ -63,6 +63,7 @@ export default async function Page() {
         href.startsWith("https://"),
       ),
       "https://scholar.google.com/citations?user=n6euv4AAAAAJ",
+      "https://orcid.org/0009-0009-3339-9138",
       "https://huggingface.co/jeetsh4h",
     ],
     homeLocation: {

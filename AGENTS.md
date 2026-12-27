@@ -25,7 +25,7 @@ Jeet writes everything in `diary/*.mdx`, titles and descriptions included. Never
 
 Every page is indexed and in the sitemap, except the 404. Drafts are never built. Structured data must match what the page shows.
 
-Google learns about changes from the dates in the sitemap, so keep them right. Each deploy tells Bing and the other IndexNow search engines which pages changed (`scripts/tell-search-engines.mjs`). Brave only has a form: https://search.brave.com/submit-url.
+Google and Bing learn about changes from the dates in the sitemap, so keep them right. Brave only has a form: https://search.brave.com/submit-url.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

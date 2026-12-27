@@ -26,6 +26,21 @@ export const RESEARCH: ResearchItem[] = [
   },
   {
     title:
+      "Weather4cast at NeurIPS 2025 – Multi-task Challenges for Weather and Pollution Pattern Prediction on the Road to Hi-Res Foundation Models",
+    year: "2026",
+    citationAuthors: "Aleksandra Gruca and 19 others, including Jeet Shah",
+    kind: "paper",
+    summary:
+      "The organisers of Weather4Cast wrote this with some of the winning teams. Both of our models are in it (sections 3.1 and 3.4).",
+    links: [
+      {
+        label: "Read the paper",
+        href: "https://proceedings.mlr.press/v276/gruca26b.html",
+      },
+    ],
+  },
+  {
+    title:
       "Computationally-efficient deep learning models for nowcasting of precipitation: A solution for the Weather4cast 2025 challenge",
     year: "2025",
     citationAuthors: "Anushree Bhuskute, Kaushik Gopalan, and Jeet Shah",
